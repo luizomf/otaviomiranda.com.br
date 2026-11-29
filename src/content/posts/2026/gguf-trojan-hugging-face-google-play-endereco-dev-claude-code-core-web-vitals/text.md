@@ -4,6 +4,7 @@ description: 'Uma varredura em 3,27 milhões de repositórios achou cinco modelo
 date: '2026-11-29T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/gguf-trojan-hugging-face-google-play-endereco-dev-claude-code-core-web-vitals.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/gguf-trojan-hugging-face-google-play-endereco-dev-claude-code-core-web-vitals/final.opus'
 ---
 
 ![Cubo de vidro transparente com a palavra GGUF gravada e um pequeno cavalo de Troia de bronze escondido dentro, sobre fundo verde-azulado](./images/gguf-trojan-hugging-face-google-play-endereco-dev-claude-code-core-web-vitals.jpg)
