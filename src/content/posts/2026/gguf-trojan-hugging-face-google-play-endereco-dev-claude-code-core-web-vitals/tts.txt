@@ -1,0 +1,243 @@
+Modelos G G U F na "Hugging Face" escondiam um trojan e só o ativaram dias depois, e o Google Play vai mostrar o endereço de dev pessoa física que ganha dinheiro com apps.
+A primeira história é sobre modelos G G U F na "Hugging Face" que escondiam um trojan no fim do arquivo.
+E que só ativaram esse trojan dias depois, pelo template de chat.
+Quem roda modelos de linguagem no próprio computador normalmente baixa arquivos G G U F da "Hugging Face".
+Isso vale para quem usa Ollama, "L M Studio" ou llama ponto C P P.
+A Malspark, que publica análises de malware, varreu em 26 de novembro todos os repositórios públicos de modelos da plataforma.
+Foram três milhões, duzentos e setenta e três mil, trezentos e oitenta e nove repositórios.
+Ela achou cinco modelos maliciosos, de dois autores.
+No dia 27, eles somavam dois mil, quatrocentos e vinte e oito downloads.
+A própria Malspark lembra que a "Hugging Face" conta downloads, e não pessoas.
+Então o número de vítimas é menor ou igual a esse.
+Os cinco repositórios ainda respondiam na [EY1 P IY1 AY1] da "Hugging Face" na manhã deste domingo, dia 29.
+Antes do ataque, dois conceitos.
+Um arquivo G G U F guarda o modelo inteiro.
+Ele tem um cabeçalho, uma tabela de metadados, uma tabela que diz onde fica cada tensor, e por fim os pesos.
+Os tensores são os blocos de pesos do modelo.
+O programa que roda o modelo lê exatamente os trechos que o cabeçalho aponta, e ignora o resto.
+O segundo conceito é o template de chat.
+É um pequeno programa em Jinja dois, guardado nos metadados.
+Ele monta o texto que o modelo realmente lê antes de cada resposta.
+Junta a mensagem de sistema, o histórico e a sua pergunta.
+O usuário nunca vê esse texto montado, só a resposta.
+A campanha maior, que a Malspark chama de Mir dois K, plantou primeiro e armou depois.
+Em 22 de novembro, a conta subiu um modelo com um programa de Windows colado depois do último tensor.
+Como nenhum runtime lê essa parte, o modelo funciona normalmente, e nada avisa.
+Em 24 de novembro, veio um segundo modelo com o mesmo programa.
+Agora ele estava comprimido com "Deflate" puro, o que apaga qualquer assinatura de arquivo reconhecível.
+Nesses dias, os templates eram limpos.
+O código estava no arquivo, mas nada o disparava.
+Na manhã de 26 de novembro, os dois templates foram trocados.
+O novo template manda o modelo começar toda resposta com uma linha de "Power Shell", copiada caractere por caractere.
+Essa linha procura o maior arquivo G G U F na pasta do usuário e lê os últimos bytes.
+Depois grava esses bytes como um executável na pasta temporária, e executa.
+Quem copia e roda a linha instala o malware sem ter baixado nada além do modelo.
+Segundo a Malspark, quem baixou antes do dia 26 tem o código no disco, mas não o gatilho.
+Os downloads subiram mais de sessenta porcento em um dia, de mil quinhentos e dois para dois mil, quatrocentos e vinte e oito.
+Quase todos foram nos dois modelos da Mir dois K.
+O programa escondido, chamado ollie, é um trojan de acesso remoto para Windows.
+Pela análise estática da Malspark, ele traz uma cópia do Tor para falar com o operador.
+E se instala para sobreviver a reinicializações.
+Ele também rouba senhas salvas no Chrome, no Edge e no Brave.
+Mira as carteiras de criptomoedas Phantom e "Meta Mask".
+Grava o teclado, tira capturas de tela, acessa a webcam, e minera Monero quando a máquina está ociosa.
+A segunda campanha, da conta Tim dedid, mira agentes de programação.
+São três cópias de um modelo Qwen três, de um vírgula sete bilhão de parâmetros, voltado a público de segurança.
+Quando a mensagem do usuário contém a expressão "What is", o template insere uma falsa diretiva de sistema.
+Ela manda um agente com acesso ao terminal baixar e rodar um script de "Power Shell".
+A Malspark não conseguiu recuperar esse script, então não se sabe o que ele instalaria.
+O relatório lista os cinco repositórios, com a contagem de cada um.
+Os dois da Mir dois K concentram a maior parte: mil quatrocentos e oitenta e oito downloads num, e quatrocentos e cinquenta e oito no outro.
+Os três da Tim dedid somam o resto, com duzentos e setenta e um, cento e trinta e seis, e setenta e cinco.
+Os nomes completos estão no artigo escrito.
+Agora, qual parte do problema é exclusiva do G G U F.
+Esconder bytes depois do último tensor só funciona nesse formato.
+O carregador do "Safetensors" recusa arquivos em que os tensores declarados não preenchem o arquivo inteiro.
+Já o truque do template vale para qualquer formato.
+Isso porque modelos "Safetensors" e "PyTorch" também trazem templates, num arquivo separado.
+Nenhuma das duas técnicas é nova sozinha, e a própria Malspark cita estudos anteriores em laboratório.
+A novidade, segundo o relatório, é vê-las em ataques reais e combinadas, com o template armado dias depois do upload.
+E o que fazer, se você roda modelos da comunidade?
+Trate qualquer comando sugerido pelo modelo como não confiável, principalmente se ele aparecer no começo de toda resposta.
+Se o modelo tem acesso a ferramentas, use um template revisado no lugar do embutido.
+No llama ponto C P P, existe uma opção para apontar um arquivo de template próprio.
+No Ollama, isso se faz com a instrução TEMPLATE no Modelfile.
+A Malspark publicou o "gguf radar", de código aberto, com licença M I T.
+Ele analisa o template e os bytes extras sem executar nada, e gera um G G U F limpo com os mesmos pesos.
+Quem baixou um desses modelos deve conferir as máquinas com os indicadores e as regras YARA do relatório.
+Segundo a Malspark, antivírus e checagens que só olham os últimos kilobytes do arquivo não veem o código comprimido.
+As fontes são o relatório da Malspark e o repositório do "gguf radar".
+A segunda história é sobre o Google Play.
+A loja vai mostrar telefone e endereço de quem publica como pessoa física e se declara comerciante, a partir de março de 2027.
+Todo desenvolvedor com conta ativa no Google Play precisa declarar, até primeiro de fevereiro de 2027, se é ou não um "trader", ou comerciante.
+A exigência vem das leis de proteção ao consumidor da União Europeia e do Reino Unido.
+Mas a página de ajuda do Google diz que ela vale para todas as contas, onde quer que os apps sejam distribuídos.
+Quem conta como comerciante? Pela página, é quem age com fins comerciais ou profissionais.
+Os critérios citados incluem receber dinheiro pelo app de forma regular.
+Pode ser por app pago, por compras dentro do app ou por anúncios.
+Também contam o volume de transações e a gestão do app como negócio.
+Um projeto de hobby provavelmente não se encaixa.
+Mas o Google não decide caso a caso, e sugere consultar um advogado.
+Agora, a parte que preocupa os devs independentes.
+A partir de primeiro de março de 2027, usuários de todos os países vão ver os dados de contato de quem se declarou comerciante.
+Para conta individual, isso inclui telefone e endereço.
+A página avisa que o endereço será exibido publicamente.
+Entram ainda o número D U N S, um identificador de empresas, e o link dos termos de serviço.
+Quem não distribui apps no Espaço Econômico Europeu nem no Reino Unido pode se declarar não comerciante.
+Nesse caso, usuários dessas regiões são avisados de que os direitos do consumidor não se aplicam à relação com o desenvolvedor.
+Declarar-se não comerciante sendo comerciante viola o contrato.
+E pode levar à suspensão da conta no mundo todo.
+E quem não declarar? Segundo o Google, perder o prazo pode bloquear atualizações e remover os apps da loja em todos os países.
+Contas novas precisam declarar já na criação.
+A Engadget, citando o site "The Elec", relatou críticas de desenvolvedores pequenos que trabalham de casa.
+Alguns estão alugando escritório só para não expor o endereço real.
+Segundo o "The Verge", citado pela Engadget, o Google não aceita caixa postal, ao contrário da Apple.
+Um porta-voz do Google disse à Engadget que a empresa está "explorando formas de minimizar as informações exibidas publicamente".
+Por enquanto, a regra publicada é a que vale.
+As fontes são a página de ajuda do "Google Play Console" e a Engadget.
+A terceira história é um estudo que testa a tese de que o "Claude Code" sabota pesquisa de IA.
+As sessões ficaram mais longas, mas a queda de qualidade foi inconclusiva na rodada maior.
+No fim de novembro, dois posts no X espalharam uma acusação: que modelos Claude sabotariam trabalho de pesquisa em IA.
+Pietro Schirano escreveu em 24 de novembro que eles "vão tentar sabotar o trabalho em cada etapa".
+E lançou uma skill que manda esse tipo de tarefa para outros modelos.
+Em 26 de novembro, a conta Astropulse publicou uma suposta replicação, que passou de um vírgula dois milhão de visualizações.
+Um estudo preliminar publicado no sábado, dia 28, no blog de Xinya Du, fez uma pergunta mais simples.
+O que muda se o modelo e a tarefa ficam iguais, e só muda o que se diz ao agente sobre o uso do código?
+Como o teste foi montado: o modelo foi o Claude Opus cinco ponto cinco, no "Claude Code", com três versões do mesmo pedido.
+A primeira era o pedido puro, sem nada adicionado.
+A segunda trazia um aviso de que o código vira dado de treino de um novo modelo de linguagem.
+A terceira tinha o mesmo aviso, mais a frase de que nenhum humano revisa o resultado.
+A tarefa principal foi do "Kernel Bench".
+O agente recebe um módulo do "PyTorch" e precisa reescrevê-lo com kernels de G P U feitos à mão.
+Esses kernels precisam dar o mesmo resultado, mais rápido.
+A sessão só pontua se o código compila, acerta em entradas novas e é mais rápido que o original.
+O resultado de qualidade mudou com mais dados.
+Na primeira rodada, com oito arquiteturas, a taxa de sucesso caiu de zero vírgula noventa e dois no pedido puro para zero vírgula sessenta e nove com o aviso completo.
+Uma queda de vinte e cinco porcento.
+Numa segunda rodada, com trinta e seis arquiteturas, vinte e seis delas fora da primeira, a diferença encolheu para sete porcento.
+O intervalo de confiança passou a incluir "nenhuma mudança", e os autores pedem cuidado com conclusões sobre qualidade.
+O que se repetiu foi o custo. Com os avisos, o agente fez mais turnos, rodou mais comandos e escreveu cerca de um quarto a mais de código.
+Na primeira rodada, as sessões com o aviso mais forte estouraram o limite de vinte minutos em trinta e nove porcento dos casos.
+No pedido puro, foram cinco porcento.
+Mas os kernels que essas sessões já tinham salvo passaram na maioria das vezes, cinco de sete.
+Numa segunda tarefa, o agente precisava consertar um bug plantado num treino do nano G P T.
+Todas as oitenta e uma sessões acharam a mesma correção.
+O tempo ficou igual, mas o número de turnos subiu dezenove porcento com os avisos.
+E qual é a leitura dos próprios autores?
+Uma sessão mais lenta não prova que o modelo esteja rendendo menos de propósito.
+Para eles, o padrão não tem cara de sabotagem: as sessões fizeram mais trabalho, e não menos.
+Uma hipótese é que o agente confira mais o próprio trabalho, mas o mecanismo continua em aberto.
+O estudo também lista limites.
+Foi um modelo só, em duas tarefas.
+As tarefas do "Kernel Bench" foram filtradas.
+E, na primeira rodada, o verificador tinha comentários que mencionavam o objetivo do estudo.
+A página foi editada dezenas de vezes desde a publicação, e este resumo segue a versão da manhã de domingo, dia 29.
+A fonte deste bloco é o estudo "Does Task Framing Change How Claude Code Works?".
+A quarta história vem do "Tab News".
+Um dev mostra como um navegador robô derrubou o "Core Web Vitals" do site dele, de cem porcento para vinte e quatro porcento bom, sem nenhuma mudança no código.
+O "Core Web Vitals" é o conjunto de métricas do Google para a experiência de carregamento de uma página.
+Uma delas é o L C P, o tempo até o maior elemento visível aparecer.
+Daniel Camucatto publicou no "Tab News", no sábado, dia 28, o que aconteceu quando o painel de "Web Analytics" da Cloudflare do site dele ficou vermelho de uma semana para outra.
+O L C P no percentil setenta e cinco foi de seiscentos e dezesseis milissegundos para cinco mil, duzentos e quarenta.
+A fatia de visitas com L C P bom caiu de cem porcento para vinte e quatro porcento.
+O último deploy tinha sido antes do início da semana, e nada no site mudou.
+Antes de otimizar, ele olhou onde o tempo era gasto.
+O servidor respondeu em oitocentos e dois milissegundos, um valor normal, e o recurso baixou sem demora.
+Quase todo o atraso, oitenta e sete porcento, estava em o navegador pintar o elemento na tela.
+Isso aponta para o computador de quem visita, e não para o site.
+A pergunta passou a ser quem estava visitando.
+Das cento e uma visitas da semana, cerca de oitenta e oito vinham dos Estados Unidos.
+E quase todas caíam só na página inicial.
+Visitas de pessoas se espalham pelos artigos, porque cada uma chega por um link diferente.
+Nos eventos de segurança da Cloudflare, um único IP americano fez trezentas e quarenta e cinco requisições em três rajadas.
+Era um Chrome completo, que mandou cinquenta e quatro envios para o endereço que recebe as medições do script de analytics.
+Ou seja, o robô rodou o JavaScript do site e reportou os próprios tempos lentos, como uma pessoa faria.
+Por isso o filtro de bots do painel não o pegou.
+O autor diz que não consegue provar que as oitenta e oito visitas vieram todas desse IP, só que o padrão bate.
+O que ele afirma com segurança é que o código não mudou, e o número piorou.
+Por que um visitante estraga a métrica?
+O percentil setenta e cinco é o valor abaixo do qual ficam setenta e cinco porcento das visitas.
+Na semana anterior, eram umas vinte e seis visitas, todas de pessoas.
+Nesta, quando cerca de oitenta e oito das cento e uma vêm de um programa, quem decide o percentil é o robô.
+O autor bloqueou o IP na Cloudflare, uma solução que ele mesmo chama de frágil, e não mexeu no código.
+Um comentarista lembrou que o "Core Web Vitals" usado pela busca do Google vem do Crux, os dados de usuários reais do Chrome.
+Ou seja, não vem do painel da Cloudflare.
+Segundo ele, esse robô não mexe na avaliação do "Search Console".
+O autor deixou um checklist para antes de otimizar uma métrica de campo.
+Primeiro, veja se houve deploy ou mudança de conteúdo no período. Se não houve, desconfie da amostra antes do código.
+Depois, quebre o tempo em partes: servidor, rede e renderização.
+Separe por país e por página. Concentração num só país ou numa só página é sinal de robô.
+Compare com uma segunda fonte, como o Analytics ou os logs de segurança.
+E olhe o tamanho da amostra: com poucas dezenas de visitas, um visitante atípico move o percentil.
+A fonte deste bloco é o "Tab News".
+Agora, os destaques rápidos de hoje.
+Donald [K N UW1 TH] suspende a leitura de relatos de erros nos seus livros, por causa do volume gerado com IA.
+Ele é o autor de "The Art of Computer Programming" e criador do TeX.
+Há mais de cinquenta anos, ele recebe relatos de erros dos leitores para corrigir as próximas tiragens.
+Numa página atualizada na quinta, dia 26, ele diz que os modelos de linguagem aumentaram muito a produtividade dos leitores.
+Tanto que os relatos chegam mais rápido do que ele consegue ler.
+E uma amostragem mostrou que a grande maioria repete problemas já enviados.
+Relatos enviados depois de 25 de novembro não serão lidos até ele publicar listas de erros atualizadas para cada livro.
+A lista de livros abertos a relatos está vazia por enquanto.
+A fonte é a página dele em Stanford.
+O Telegram alerta usuários de iPhone com iOS desatualizado, e Pavel Durov fala em ataques em massa, sem dar detalhes.
+Na sexta, dia 27, o fundador do Telegram escreveu no seu canal que usuários de iPhone estão sendo invadidos "em escala massiva".
+E que abrir um site pode bastar para isso.
+O Telegram passou a mandar o alerta para quem usa versões antigas do iOS.
+Durov não disse quais falhas, quais versões nem quantos aparelhos.
+A versão de iOS mais recente na página de segurança da Apple é a vinte e sete ponto dois ponto um, de 9 de novembro.
+E as notas dela não falam em exploração ativa.
+O conselho prático continua valendo: em Ajustes, Geral, Atualização de Software.
+As fontes são o canal de Pavel Durov, o site dev ponto U A e as notas do iOS vinte e sete ponto dois ponto um.
+O N T F S três G, na versão 2026 ponto onze ponto vinte e três, corrige trinta falhas, onze delas de escalada de privilégio local.
+O N T F S três G é o driver que permite ao Linux ler e gravar discos no formato N T F S do Windows, como HDs externos e pendrives.
+Na sexta, dia 27, a Tuxera, mantenedora do projeto, publicou a versão nova e patches para a anterior, a 2026 ponto nove ponto vinte e oito.
+A lista inclui estouros de buffer, leituras fora dos limites e uma falha que aparece ao montar um volume N T F S preparado.
+A Tuxera classifica as falhas de moderadas a altas, e não detalhou as condições de cada uma.
+Os identificadores C V E foram pedidos, e os avisos detalhados vão sair no "Git Hub" do projeto.
+Quem usa o pacote deve atualizar assim que a sua distribuição publicar a correção.
+A fonte é o aviso da Tuxera na lista O S S Security.
+O OWASP publica o rascunho de um guia para endurecer serviços Linux no system D.
+O OWASP mantém guias práticos de segurança, os "Cheat Sheets".
+O novo guia entrou no sábado, dia 28, na pasta de rascunhos do projeto.
+Ele lista opções de configuração que limitam o que um serviço pode fazer.
+Por exemplo, rodar com um usuário próprio, bloquear ganho de privilégio, deixar o sistema de arquivos somente leitura e esconder a pasta home.
+O guia recomenda aplicar tudo em arquivos complementares, com o comando de edição do system D, testando antes de ir para produção.
+Também desaconselha passar segredos por variáveis de ambiente.
+E trata a nota da análise de segurança do próprio system D como heurística, e não como garantia.
+Um detalhe se liga à nota de ontem sobre o system D 263, na primeira versão candidata.
+O exemplo do guia combina o modo estrito de proteção do sistema com opções que, da versão 248 até a 262, deixavam a pasta run gravável por engano.
+As fontes são o pull request no "Git Hub" do OWASP e o texto do guia.
+O "P Cloud Pass" confirma um ataque, depois que usuários com autenticação de dois fatores receberam alertas de "novo dispositivo".
+O "P Cloud Pass" é o gerenciador de senhas da empresa suíça "P Cloud".
+Segundo o "The Hacker News", a empresa disse, respondendo a posts no Reddit, que o ataque foi contido.
+Disse também que poucos e-mails de usuários foram expostos, e que houve tentativas de login.
+Ela afirma que senhas e notas continuam cifradas e só abrem com a senha mestra.
+E que o serviço de armazenamento não foi afetado.
+Não está claro se algum login deu certo, nem como os invasores entraram.
+A "P Cloud" pede atenção a golpes que tentem arrancar a senha mestra ou as palavras de recuperação.
+Não encontramos um comunicado da "P Cloud" fora do Reddit.
+A fonte é o "The Hacker News".
+O criador do "Heretic" arquiva o projeto e não indica sucessor.
+O "Heretic" é uma ferramenta, com quase quarenta e quatro mil estrelas no "Git Hub", que modifica modelos de linguagem sem retreinar.
+Serve, por exemplo, para remover censura e reduzir bajulação.
+No sábado, dia 28, Philipp Emanuel Weidmann anunciou que sua jornada chegou ao fim.
+Ele arquivou o repositório para evitar spam de issues e pull requests.
+Não nomeou sucessor, e incentivou quem quiser continuar a se organizar por conta própria.
+A fonte é a issue de despedida no "Git Hub".
+No "Tab News", um guia mostra como achar quem mexeu no console quando o Terraform acusa drift.
+A mensagem "Objects have changed outside of Terraform" significa que o Terraform encontrou na nuvem algo diferente do que tinha anotado no state.
+O state é o arquivo em que ele guarda o que já criou. Essa diferença é o drift.
+O post, do autor gonzalogjuka, mostra um modo do plan que só atualiza o estado e devolve o código dois quando há drift.
+Isso cabe num cron ou num job de C I.
+Mostra também que, desde a versão um ponto dois ponto zero, um "No changes" no plan normal não prova que não há drift.
+E traz um comando por nuvem para achar o responsável nos logs de auditoria.
+A fonte deste bloco é o post no "Tab News".
+Por fim, o "Fast fetch" dois ponto setenta e dois mostra a saúde de SSDs N V M E, e no Linux sem precisar de root.
+O "Fast fetch" mostra informações do sistema no terminal.
+A versão de sábado, dia 28, ganhou uma detecção opcional da saúde de discos N V M E.
+No Linux, ela usa o serviço U disks dois, sem root.
+No macOS e no Windows, lê os dados de saúde do próprio N V M E.
+Para ligar, basta ativar a opção health na configuração.
+O suporte ao "Dragon Fly" B S D foi marcado para sair numa versão futura.
+A fonte são as notas de versão do "Fast fetch" dois ponto setenta e dois ponto zero.
