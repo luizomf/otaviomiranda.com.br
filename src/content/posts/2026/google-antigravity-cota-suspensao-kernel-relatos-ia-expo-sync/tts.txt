@@ -1,0 +1,196 @@
+Google desfaz a cota quatro vezes maior para agentes do "Antigravity" e diz que a suspensão de conta que viralizou foi falso positivo, e o kernel Linux reescreve o guia de relatos de segurança para a era da IA.
+A primeira história é sobre o Google, que desfez a cota quatro vezes maior para agentes customizados do "Antigravity".
+E que diz que a suspensão de conta que viralizou foi um falso positivo.
+O "Antigravity" é a plataforma de programação com agentes de IA do Google.
+Ela usa os modelos Gemini e tem uma linha de comando própria, chamada A G Y.
+No fim de semana, dois problemas viraram assunto entre desenvolvedores.
+Um tipo de uso passou a gastar quatro vezes mais cota, e cresceu o medo de perder a conta Google inteira.
+O Google respondeu aos dois entre domingo, dia 29, e esta segunda, dia 30.
+Primeiro, a cota que ficou quatro vezes mais cara.
+Na quinta, dia 26, um usuário abriu uma issue no "Git Hub" da linha de comando.
+Ele mostrou que, na versão um ponto cinco ponto dezessete, rodar um agente customizado pelo modo A C P consumia exatamente quatro vezes mais cota.
+Isso valia para a cota semanal e para a cota de cinco horas do Gemini, por token, em comparação com a versão um ponto cinco ponto dezesseis.
+O modo A C P é aquele em que outro programa, como um editor, controla o agente.
+E agente customizado é o que o usuário define num arquivo do projeto, ou instala por um plugin.
+O agente padrão não mudou com isso.
+O teste foi cuidadoso: era um agente sem ferramentas, com um prompt de uma linha, rodado num processo isolado.
+E a cota era lida antes e depois de cada execução.
+Na sexta, dia 27, um mantenedor do projeto respondeu que a mudança era intencional, e não uma regressão.
+Segundo ele, conversas de agentes customizados passaram a ser cobradas como um tipo de requisição com taxa maior.
+A sugestão era rodar sem a opção de agente, e pôr as instruções nos arquivos "Agents" ponto M D ou "Gemini" ponto M D, ou em skills.
+Na madrugada desta segunda, o mesmo mantenedor voltou atrás.
+Ele escreveu que a mudança tinha sido feita "para combater abuso".
+E que as análises internas indicavam pouco impacto para os usuários, mas que "análises não substituem o feedback dos usuários".
+A mudança foi revertida, e ele diz que ninguém precisa atualizar nada.
+Agora, vamos à conta suspensa.
+No sábado, dia 28, o desenvolvedor Noah, que usa o perfil its noah D no X, postou que sua conta Google tinha sido banida.
+A publicação se espalhou, porque para muita gente a mesma conta guarda Gmail, Fotos e a assinatura do Gemini.
+Steve Ruiz, do "tl draw", respondeu que estava "apavorado" de usar a assinatura do Gemini.
+Logan Kilpatrick, do Google, prometeu resolver.
+No domingo, Noah contou que a conta tinha voltado.
+Segundo ele, a causa provável foi uma combinação de sinais de fraude.
+A conta estava parada havia um tempo, e ele tinha ativado um presente com período de teste.
+Ele escreveu que a suspensão não tinha relação direta com o uso do "Antigravity".
+O Google publicou uma explicação na noite de domingo, no perfil oficial "News From Google".
+A empresa diz que o caso foi um erro seu, e que não teve nada a ver com uso de IA.
+Sistemas automáticos procuram sinais de sequestro ou abuso de conta, como um banco faz com acessos suspeitos.
+E às vezes disparam um falso positivo, que o Google diz ser raro.
+O Google também diz que, quando alguém viola as regras de uso do "Antigravity" ou do Gemini, o procedimento padrão é bloquear só aquele serviço.
+Isso depois de avisar o usuário, e sem afetar o resto da conta.
+A empresa afirma que uma conta suspensa temporariamente não tem e-mails, fotos e arquivos apagados.
+E que tudo volta depois da verificação ou do recurso.
+E o que muda, segundo o Google.
+A empresa promete revisar o sistema inteiro, para ter menos falsos positivos e um processo melhor para resolvê-los.
+Promete também ampliar bastante o uso da verificação por SMS nesses casos, a partir desta segunda.
+A ideia é que mais suspensões sejam resolvidas pelo próprio usuário.
+E promete divulgar mais melhorias em breve, segundo Sundar Pichai, CEO do Google.
+Pichai confirmou que foram sinais automáticos de segurança, e não o uso do "Antigravity", que travaram a conta de Noah.
+O episódio lembra um risco que não depende de IA.
+Quando um único login guarda e-mail, fotos, senhas e segundo fator de autenticação, perder o acesso a ele derruba muita coisa de uma vez.
+O site independente "Banned From Google", que não tem ligação com o Google, reúne guias para quem quer se preparar antes.
+Por exemplo, como exportar os dados pelo "Google Takeout", e como listar os sites em que se entra com "Fazer login com o Google".
+As fontes deste bloco são a issue no "Git Hub" da linha de comando do "Antigravity", a explicação do Google no X e o post de Sundar Pichai.
+E também os posts de Noah, Steve Ruiz e Logan Kilpatrick, e o site "Banned From Google".
+A segunda história é sobre o kernel Linux, que reescreveu o guia de relatos de segurança.
+Bug achado com IA vai a público, o reprodutor fica no privado, e quem não responde em sete dias tende a perder o relato.
+O kernel tem um documento que ensina como reportar uma falha de segurança, o "security bugs".
+No domingo, dia 29, Linus Torvalds incorporou à versão sete ponto quatro R C cinco uma série de atualizações desse texto.
+A série foi escrita por Willy Tarreau e revisada por Greg Kroah-Hartman.
+O motivo aparece nas próprias mensagens dos commits.
+A equipe de segurança do kernel recebe relatos demais, muitos feitos com ajuda de IA e fora do formato que ela pede.
+Ao anunciar o R C cinco, Linus disse que as atualizações de documentação desta semana servem "principalmente para tentar acalmar alguns dos leitores de IA".
+Ele também notou "muitas" correções pequenas em caminhos de erro.
+São do tipo que os modelos de linguagem são bons em achar, e que raramente acontecem na prática.
+Na edição de sexta, contamos do pull do ext quatro com a maioria das correções feitas por IA.
+Primeiro ponto: bug achado com IA é tratado em público.
+A regra já existia, e dizia que quem usou IA para achar um bug deve tratá-lo como público.
+O texto novo explica o porquê.
+A equipe recebe relatos duplicados em pouco tempo, muitas vezes no mesmo dia.
+Quando um modelo acha um bug, outros acham junto, e alguém pode já estar tentando explorá-lo.
+Para a equipe, manter segredo então não protege ninguém, e um embargo só atrasa a correção.
+O guia agora diz que isso vale mesmo quando o bug está dentro do modelo de ameaças do kernel.
+Ou seja, quando é de fato uma falha de segurança.
+Só a correção e a descrição vão a público, e quem segue o procedimento "nunca será culpado" por isso.
+O reprodutor, o programa que dispara o bug, nunca deve ir para uma lista pública.
+Ele vai em uma mensagem separada, só para os mantenedores.
+Há outras regras novas no guia.
+Quem reporta pela primeira vez manda um relato só, e espera a confirmação de que está no formato certo antes de mandar os outros.
+A equipe diz que a maioria dos primeiros relatos precisa de ajuste, e que os mesmos erros se repetem em todos.
+Anexos binários também estão fora.
+Arquivos zip, tar, binários e P D Fs nunca são aceitos.
+Um reprodutor grande vai como código-fonte em texto, e imagens de sistema de arquivos dão lugar a scripts que as geram.
+Outra regra trata da correção, que precisa se aplicar.
+A maior parte das respostas da equipe é sobre o formato do patch, e o guia agora dá um método.
+De preferência, o relato vai como carta de apresentação de uma série de patches gerada pela ferramenta do git para isso.
+E a correção vai como resposta ao relato.
+Tem também a regra dos sete dias sem resposta.
+Entre cinco e dez porcento das perguntas feitas a quem reportou nunca são respondidas.
+Agora, relatos com pedidos sem resposta por sete dias "provavelmente serão descartados".
+E o crédito pode ir para outra pessoa que reportar o mesmo bug.
+No sentido contrário, quem não teve resposta dos mantenedores espera uma semana e reenvia, com a equipe de segurança em cópia e sem anexos.
+Por fim, o guia explica que mandar em privado uma correção que vai ser pública de qualquer jeito só a atrasa.
+O mantenedor perde as ferramentas de sempre, como C I e revisão automática nas listas, e tem trabalho extra.
+O guia ganhou ainda uma seção para mantenedores que recebem relatos, já que alguns vão receber o primeiro agora.
+Ela começa com "não entre em pânico, você não está sozinho".
+O texto lembra que relatos gerados por IA costumam soar assustadores.
+Pede para ficar nos fatos técnicos, e convida a procurar a equipe de segurança a qualquer dúvida.
+Para quem usa um assistente de IA para caçar bugs, a parte que já existia continua valendo.
+O assistente deve ler o guia e o modelo de ameaças, e trabalhar numa árvore de código atualizada.
+Deve provar que o bug é real, testar um reprodutor e propor uma correção testada.
+E o relato deve ser em texto puro, curto e sem Markdown.
+As fontes deste bloco são os commits e o texto atualizado do guia no repositório do kernel, e o anúncio do sete ponto quatro R C cinco no L W N.
+A terceira história vem do TabNews.
+Um dev mostra como o sync do seu app Expo caiu de quatorze chamadas para uma, e como uma transação do Drizzle virava mil commits.
+O autor do perfil orion radar está construindo o Dueto, um app de rotina e agenda compartilhada feito com Expo e "React Native".
+No domingo, dia 29, ele publicou no TabNews o que encontrou ao medir a sincronização do app.
+O app é offline-first, ou seja, pensado primeiro para funcionar sem conexão.
+A tela lê e grava só no banco local do próprio celular, um [EH1 S] [K Y UW1] [EH1 L] Lite.
+E um processo em segundo plano, o sync, conversa com o servidor, que é um "Supabase".
+Nesse desenho, marcar uma tarefa como feita sem internet é instantâneo.
+A linha fica marcada como pendente no banco local, e sobe quando a conexão volta.
+Os identificadores são gerados no próprio aparelho, no formato U U I D versão sete.
+E apagar algo só marca a data de exclusão, sem remover a linha.
+Primeira armadilha: quatorze chamadas para descobrir que nada mudou.
+A primeira versão buscava as mudanças com uma chamada por tabela.
+Somavam-se chamadas para o grupo, para cada agenda compartilhada e para os membros.
+Ele juntou tudo numa única função de sync dentro do Postgres.
+Segundo as medições dele, num ciclo sem mudança, as chamadas caíram de quatorze para uma.
+Com um registro novo, caíram de quinze para duas.
+E o tráfego de subida num ciclo sem mudança caiu de cerca de dezessete kilobytes para cerca de um vírgula sete kilobyte.
+Ele também passou a enviar cada linha como array, e as datas em milissegundos.
+Com isso, um registro caiu de 453 para 206 bytes sem compressão.
+Com gzip, a diferença quase sumiu: 56 contra 52 bytes.
+A conclusão do autor é que o peso estava no número de chamadas, cada uma levando o token J W T nos cabeçalhos.
+Segunda armadilha: a transação que não era transação.
+Esta é a lição que mais vale para quem usa o Drizzle, um O R M de "Type Script", junto com o [EH1 S] [K Y UW1] [EH1 L] Lite do Expo.
+O driver do Drizzle para esse banco é síncrono.
+O código dele abre a transação, chama a função que o programador passou, e dá commit logo que ela retorna.
+Ele não espera nenhuma "Promise".
+Uma função assíncrona devolve o controle, na forma de uma "Promise", no primeiro "await".
+Então, com uma função assíncrona dentro da transação do Drizzle, o commit acontece ali.
+E cada linha seguinte vira um commit próprio.
+Num pull de mil linhas, isso dava mil commits, e mil avisos para as telas se redesenharem.
+Tirando o "await" de dentro da transação, ficou um commit e um aviso por tabela.
+Nenhum teste pegou o problema, porque o banco terminava com os mesmos dados.
+Terceira armadilha: o eco da própria escrita.
+A linha que o celular acabava de enviar voltava duas vezes, pelo canal em tempo real do "Supabase" e pelo pull.
+Como a comparação usava "maior ou igual" no campo de data de atualização, a linha era regravada, e a tela renderizava à toa.
+Agora, com a mesma data de atualização, o app só grava se o conteúdo mudou.
+Outro ajuste no mesmo caminho.
+Trezentos eventos de agenda chegando juntos viravam trezentas mensagens em tempo real e trezentos pulls.
+Agora o servidor grava um sinal, e o cliente faz um pull só.
+Por último, lembretes e o "React Compiler".
+Para não tocar lembrete de tarefa já feita, o app calcula cada ocorrência e agenda com um identificador fixo.
+Isso permite rodar o planejamento quantas vezes quiser, com o mesmo resultado.
+Ele usa um teto de quatrocentos agendamentos no Android, e de sessenta no i O S.
+O autor também conta que o "React Compiler" memoizou uma leitura síncrona do storage feita durante a renderização.
+O sintoma era uma lista que só mudava no minuto seguinte.
+E os testes passavam, porque o Jest não roda o compilador.
+A saída foi passar a versão do dado como argumento.
+As fontes deste bloco são o post no TabNews e o código da sessão do Drizzle para o [EH1 S] [K Y UW1] [EH1 L] Lite do Expo.
+Agora, os destaques rápidos de hoje.
+Vinte e um criptógrafos criaram um grupo para revisar quebras de criptografia, em meio a boatos não confirmados sobre IA.
+O grupo se chama "Cryptography Incident Review Group", ou C I R G.
+Ele diz que vai orientar como divulgar uma quebra, como avisar os afetados e como planejar a resiliência.
+A lista inclui Dan Boneh, Matthew Green, Nadia Heninger e Vinod Vaikuntanathan, em caráter pessoal.
+A primeira declaração aparece como "futura".
+Posts nas redes ligaram o grupo a um suposto resultado da Anthropic em criptoanálise.
+Steve Weis, pesquisador de segurança que hoje trabalha na Anthropic e divulgou o site, escreveu que o grupo é independente e não é da Anthropic, segundo a "Cyber Scoop".
+A Anthropic não respondeu à "Cyber Scoop", e nenhuma quebra prática foi confirmada.
+As fontes são o site do C I R G, o post de Steve Weis e a "Cyber Scoop".
+Mais da metade dos sites WordPress roda versões de P H P que ficam sem suporte de segurança em janeiro.
+O P H P oito ponto dois recebe correções de segurança só até 31 de dezembro de 2026, e as versões anteriores já não recebem.
+O WordPress ponto org coleta estatísticas dos sites que checam atualizações.
+Nesses números, cerca de cinquenta e três porcento rodam P H P oito ponto dois ou mais antigo, nesta segunda, dia 30.
+Por exemplo, vinte e dois porcento no oito ponto dois, quatorze porcento no sete ponto quatro, e nove porcento no oito ponto um.
+O WordPress recomenda P H P oito ponto três ou mais novo.
+Quem tem site deve ver a versão no painel da hospedagem, e testar a atualização antes.
+As fontes são as estatísticas do WordPress ponto org, a página de versões suportadas do P H P e os requisitos do WordPress.
+O Open S S L publica correções de segurança nesta terça, dia primeiro.
+As versões quatro ponto um ponto um, quatro ponto zero ponto quatro e três ponto cinco ponto dez saem entre dez da manhã e duas da tarde, no horário de Brasília.
+A falha mais grave é de severidade moderada, segundo o próprio projeto.
+Quem administra servidores pode se preparar para atualizar quando a sua distribuição publicar os pacotes.
+A fonte é o pré-anúncio do Open S S L na lista O S S Security.
+O Apache OpenOffice revelou duas falhas importantes, corrigidas na versão quatro ponto um ponto dezessete.
+Uma fica no módulo de banco de dados H S Q L D B.
+Ela deixa um arquivo de banco preparado criar arquivos com qualquer conteúdo no computador.
+A outra fica na exportação para P D F.
+Ela deixa uma fonte tipográfica C F F preparada escrever fora da memória reservada, o que pode travar o programa ou corromper a memória.
+As duas afetam até a versão quatro ponto um ponto dezesseis.
+A quatro ponto um ponto dezessete saiu em outubro, e os avisos foram publicados no domingo, dia 29.
+As fontes são os dois avisos de segurança na lista O S S Security e o site do OpenOffice.
+O Amazon S três passa a ler as partes de um upload que ainda não terminou.
+No upload "multipart", um arquivo grande sobe em partes separadas.
+Antes, só dava para ler o objeto quando o upload acabava.
+A nova [EY1 P IY1 AY1] "Get Part", anunciada no domingo, dia 29, lê uma parte inteira ou um trecho dela assim que ela chega.
+Um novo evento avisa quando a parte está pronta.
+A A W S cita ingestão de mídia, transcodificação e transcrição com IA.
+Vale em todas as regiões, só para buckets de uso geral.
+A fonte é o anúncio da A W S.
+E, por fim, Anton Zhiyanov lançou um rastreador das propostas de mudança no Go.
+O Go muda a linguagem e a biblioteca padrão por propostas discutidas no "Git Hub".
+O site, apresentado no domingo, dia 29, lista as propostas já implementadas na próxima versão, as aceitas e as que devem ser aceitas.
+Os status são atualizados pelas atas das reuniões e pela [EY1 P IY1 AY1] do "Git Hub".
+Os resumos são gerados por um modelo de linguagem e revisados pelo autor antes de publicar.
+Há feed R S S e um resumo semanal por e-mail.
+A fonte é o post de Anton Zhiyanov.
