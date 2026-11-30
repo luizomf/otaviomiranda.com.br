@@ -4,6 +4,7 @@ description: 'Num fim de semana de atrito com desenvolvedores, o Google reverteu
 date: '2026-11-30T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/google-antigravity-cota-suspensao-kernel-relatos-ia-expo-sync.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/google-antigravity-cota-suspensao-kernel-relatos-ia-expo-sync/final.opus'
 ---
 
 ![Etiqueta de preço de papel com "4X" em letras pretas, riscada por uma linha laranja de caneta, sobre fundo cinza claro.](./images/google-antigravity-cota-suspensao-kernel-relatos-ia-expo-sync.jpg)
