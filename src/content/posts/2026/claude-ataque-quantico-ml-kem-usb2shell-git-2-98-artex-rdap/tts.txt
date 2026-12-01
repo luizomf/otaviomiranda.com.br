@@ -1,0 +1,324 @@
+Claude acha algoritmo quântico contra a matemática do M L [K EH1 M], e criptógrafos chamam o ataque de "galáctico". E um U S B malicioso vira root no Linux sem login.
+Primeira história: o Claude encontrou um algoritmo quântico contra a matemática do M L [K EH1 M] e do M L D S A.
+Mas o ataque é impraticável nos tamanhos de chave reais.
+Na noite de segunda, dia trinta, a Anthropic publicou quatro artigos teóricos sobre criptografia baseada em reticulados.
+As provas desses artigos foram verificadas por máquina.
+O resultado principal é um algoritmo para computador quântico que ataca a matemática dos padrões pós-quânticos M L [K EH1 M] e M L D S A.
+Segundo a empresa, os resultados foram encontrados com modelos Claude ainda não lançados.
+O que mudou desde a nossa nota de ontem.
+Na edição de segunda, contamos que vinte e um criptógrafos tinham criado um grupo chamado "Cryptography Incident Review Group", o C I R G.
+Isso em meio a boatos, ainda não confirmados, sobre um resultado da Anthropic.
+Agora o resultado é público, e o C I R G publicou a sua primeira avaliação no mesmo dia.
+Antes, dois conceitos para entender a história.
+A criptografia de chave pública que usamos hoje, como R S A e curvas elípticas, cairia diante de um computador quântico grande.
+Por isso, em agosto de 2024, o Nist, órgão de padrões dos Estados Unidos, publicou substitutos.
+O M L [K EH1 M], padronizado como FIPS duzentos e três, serve para combinar uma chave secreta entre duas partes.
+O M L D S A, o FIPS duzentos e quatro, serve para assinaturas digitais.
+Os dois se apoiam em problemas de reticulados.
+A versão mais conhecida é o L W E, de "learning with errors", ou aprendizado com erros.
+É um sistema de equações lineares em que cada resultado recebe um pequeno ruído.
+Sem o ruído, a escola ensina a resolver.
+Com o ruído, achar o segredo é considerado difícil até para computadores quânticos.
+Agora, o detalhe da estrutura.
+Para ter chaves menores, os dois padrões usam uma versão estruturada desse problema, chamada "Module" L W E.
+Ela tem dois números importantes.
+Um é o grau de cada bloco, que nos padrões é fixo em duzentos e cinquenta e seis.
+O outro é a quantidade de blocos, chamada de posto.
+Para subir o nível de segurança, os padrões aumentam o posto e mantêm o grau.
+Agora, o que o algoritmo faz de fato.
+Como resume o C I R G, a principal afirmação da Anthropic é um algoritmo quântico para certos problemas de reticulados em módulo.
+Esse algoritmo resolve os problemas em tempo quase polinomial, num computador quântico.
+Quase polinomial cresce mais rápido que um polinômio, mas bem mais devagar que uma exponencial.
+O C I R G explica que esse ganho aparece à medida que o grau cresce.
+Os padrões fixam o grau em duzentos e cinquenta e seis e ganham segurança aumentando o posto.
+Scott Aaronson, pesquisador de computação quântica, acrescenta que o custo do algoritmo cresce exponencialmente com o posto.
+E por que chamar o ataque de "galáctico".
+O C I R G escreve que, contra os dois padrões como foram padronizados, o novo ataque exige muito mais computação do que os melhores ataques já conhecidos.
+E esses ataques conhecidos já estavam muito fora de alcance.
+Numa nota de rodapé, o grupo diz que até dois elevado a mil operações quânticas ficariam muito abaixo do custo do ataque.
+Isso contra os menores conjuntos, o M L [K EH1 M] quinhentos e doze e o M L D S A quarenta e quatro.
+A "Cloudflare" chega à mesma conclusão.
+Bas Westerbaan escreve que uma implementação direta precisaria de, nas palavras dele, "pelo menos bilhões" de [K Y UW1] bits lógicos.
+Enquanto isso, as máquinas de hoje estão na casa dos milhares de [K Y UW1] bits.
+A empresa diz que setenta e três porcento do tráfego humano que passa pela sua rede já usa criptografia pós-quântica.
+O que a própria Anthropic diz.
+No anúncio, a empresa escreve que os resultados "não têm consequências práticas" para os sistemas de hoje.
+Ela testou se o método poderia virar um ataque prático contra esquemas em uso, e diz que não conseguiu.
+A busca também não achou melhora em ataques clássicos, de computador comum, contra os sistemas de reticulados mais usados.
+A empresa ainda considera os dois padrões "dois dos algoritmos de chave pública mais fortes disponíveis".
+Mas diz que os resultados reduzem a sua confiança, no longo prazo, nos reticulados estruturados.
+Os outros três artigos, segundo ela, aumentam a confiança nos reticulados sem estrutura.
+Então, quem verificou o quê nessa história.
+Os quatro artigos estão num repositório público, junto com uma formalização em Lean quatro, um assistente de provas.
+O texto de apresentação do repositório diz que os resultados foram descobertos por "um modelo Claude interno de pesquisa".
+E diz que a formalização foi escrita por modelos de IA.
+A Anthropic enviou rascunhos a criptógrafos externos e ao governo dos Estados Unidos.
+Parte dos membros do C I R G recebeu o material em dezesseis de novembro.
+Aaronson escreveu o seu post antes de o artigo sair, partindo do pressuposto de que o resultado está correto.
+Depois, ele atualizou o texto na noite de segunda.
+Na atualização, ele registra uma ressalva levantada pelo criptógrafo Noah Stephens Davidowitz.
+O M L [K EH1 M] quinhentos e doze usa posto dois, um posto baixo.
+Nesse caso, o ataque é impraticável apenas porque as constantes são astronômicas.
+E Aaronson lembra que constantes assim costumam ser melhoradas.
+O C I R G vai na mesma linha: diz ser razoável esperar que o ataque seja aprimorado em breve.
+Para o grupo, a questão-chave é se isso vai baratear a quebra dos padrões.
+Aaronson também conta que, quando o Nist escolheu esses esquemas, em 2022, ele perguntava uma coisa.
+Por que "dançar na beira do precipício" com problemas estruturados, em vez de aceitar chaves maiores?
+Para ele, a área pode ter de voltar ao L W E genérico, que exige chaves maiores.
+Só que nem todo mundo contou a história assim.
+Horas antes do anúncio, o jornal "The Guardian" noticiou que a Anthropic anunciaria ter descoberto um jeito de "quebrar" o M L [K EH1 M].
+Os textos publicados depois, pela Anthropic, pelo C I R G e pela "Cloudflare", descrevem um resultado teórico.
+Um resultado sem efeito prático nos tamanhos de chave usados hoje.
+E, na prática, o que fazer agora.
+A Anthropic e o C I R G recomendam continuar a migração para a criptografia pós-quântica.
+Atrasar a troca significa depender por mais tempo de sistemas que um computador quântico quebraria com bem menos recursos.
+O C I R G faz quatro recomendações.
+Primeiro, escolher o nível de segurança mais alto que a aplicação suportar.
+Segundo, usar esquemas híbridos, que combinam algoritmos com bases matemáticas diferentes.
+Terceiro, desenhar sistemas que permitam trocar um algoritmo rapidamente.
+E, para o Nist e outros órgãos, padronizar mais sistemas de chave pública com desenhos diferentes.
+O híbrido já está no dia a dia de quem usa S S H.
+Desde o Open S S H dez ponto zero, de abril de 2025, o cliente usa por padrão uma troca de chaves híbrida.
+Ela combina o M L [K EH1 M] com a curva X dois cinco cinco um nove.
+Segundo o projeto, ela não é menos forte que a opção clássica, baseada só na curva dois cinco cinco um nove.
+Para ver os algoritmos de troca de chaves que o seu cliente suporta, o próprio S S H tem uma opção que lista todos eles.
+O comando exato está no artigo escrito.
+As fontes deste bloco são o anúncio da Anthropic na rede X, os artigos e provas no "Git Hub" e a avaliação inicial do C I R G.
+Também a "Cloudflare", Scott Aaronson, o "The Guardian" e as notas de versão do Open S S H.
+Segunda história: o U S B [T UW1] shell.
+Um dispositivo U S B malicioso consegue rodar comandos como root no Linux, sem login e sem montar nada.
+A Drivesec, empresa italiana de segurança, publicou na segunda, dia trinta, os detalhes da falha.
+Ela foi registrada como C V E 2026, noventa e oito dois três dois.
+É uma falha no núcleo S C S I do kernel Linux, a camada que conversa com discos e pendrives.
+Basta conectar o dispositivo na máquina.
+A falha dispara na varredura automática que o kernel faz em todo dispositivo de armazenamento novo.
+Primeiro, onde exatamente está o erro.
+O código afetado liga o "Command Duration Limits", ou C D L, um recurso de discos A T A que define limites de tempo para comandos.
+O suporte a esse recurso entrou no Linux seis ponto cinco.
+Um dispositivo U S B pode se apresentar como disco A T A com C D L.
+O kernel então lê uma página de configuração para um buffer de sessenta e quatro bytes na pilha.
+E confia nos campos de tamanho que o dispositivo devolve, sem validá-los.
+Uma subtração com números sem sinal pode "dar a volta": em vez de virar negativa, vira um número enorme.
+Com isso, segundo a Drivesec, o dispositivo consegue duas coisas.
+A primeira é ler até sessenta e quatro bytes da pilha do kernel.
+Isso basta para descobrir onde o kernel está na memória e derrotar o K A S L R.
+O K A S L R é a proteção que embaralha esses endereços a cada boot.
+A segunda é alterar um byte da pilha numa posição que o próprio dispositivo escolhe.
+Agora, a cadeia de exploração completa.
+A Drivesec transformou essas duas peças num ataque completo contra um kernel padrão do Debian, da versão seis ponto doze ponto vinte e dois.
+Esse kernel estava com o K A S L R ligado, e o ataque usou a ferramenta U S B "Cynthion".
+Quando o dispositivo é desconectado, o kernel roda como root um comando escolhido pelo atacante.
+A exploração é probabilística, mas tentativas que falham não travam a máquina.
+O atacante precisa de acesso físico rápido a uma porta U S B.
+Isso pesa em sistemas Linux com portas U S B ao alcance de estranhos.
+A Drivesec cita quiosques, terminais de ponto de venda, carregadores de carro elétrico e centrais multimídia de carros.
+No Android, kernels seis ponto seis ou mais novos são afetados.
+Mas, nos builds que a Drivesec verificou, o efeito fica no vazamento de dados.
+Neles, as checagens de limite do compilador seguram a escrita dentro do buffer.
+E quem achou a falha primeiro.
+O commit da correção, assinado por dois pesquisadores da Drivesec, credita o primeiro relato ao "Sashiko AI Review".
+É um robô de revisão por IA, que comentou o problema em julho, na lista de discussão do S C S I no Linux.
+O mesmo commit diz que a Drivesec encontrou a falha de forma independente.
+A empresa escreveu a correção e montou a cadeia de exploração.
+Agora, as versões do kernel já corrigidas.
+A correção está no Linux seis ponto seis ponto cento e cinquenta e oito, e no seis ponto doze ponto cento e doze.
+Também no seis ponto dezoito ponto cinquenta e quatro e no sete ponto dois ponto oito.
+Na linha principal, ela está no Linux sete ponto três.
+As distribuições costumam aplicar a correção sem mudar o número da versão.
+Por isso, a Drivesec sugere conferir o aviso da sua distribuição, ou procurar o commit da correção no código do kernel.
+O identificador desse commit está no artigo escrito.
+E se não dá para atualizar agora.
+A Drivesec recomenda não carregar os dois módulos de armazenamento U S B em máquinas que não precisam desse recurso.
+Outra saída é uma lista de dispositivos permitidos, com o U S B Guard ou com uma configuração do kernel.
+Essa configuração deixa dispositivos novos sem autorização por padrão, para que o kernel não varra dispositivos não autorizados.
+As fontes deste bloco são a página do U S B [T UW1] shell, da Drivesec, e o commit da correção no kernel.
+Terceira história: o Git dois ponto noventa e oito R C zero sai como a "antepenúltima" versão antes do Git três ponto zero.
+E o Git três vai trocar S H A um por S H A duzentos e cinquenta e seis em repositórios novos.
+Junio Hamano, mantenedor do Git, marcou na segunda, dia trinta, o Git dois ponto noventa e oito R C zero.
+É a primeira versão candidata do ciclo.
+As notas abrem em tom bem-humorado.
+Esta deve ser a "antepenúltima" versão de preparação para o "tão esperado Git três ponto zero, que é vaporware há tanto tempo".
+Antepenúltima é a terceira contando do fim.
+O que chega no dois ponto noventa e oito.
+O comando experimental "git history" ganha o subcomando "squash".
+Ele junta uma sequência de commits num só e reaplica os commits seguintes por cima.
+O "receive pack", lado do servidor que recebe um push, ganha o hook "report".
+Esse hook deixa o servidor filtrar ou alterar o relatório de status devolvido ao cliente.
+A precisão de nanossegundos nos timestamps de arquivos deixa de ser uma opção de compilação.
+Ela vira uma configuração do próprio Git.
+O atalho curto para push, arroba P, passa a valer, como o arroba U já valia para upstream.
+E o "git status" passa a sugerir "git merge continue", e não "git commit", ao fim de um merge com conflitos.
+O que o Git três ponto zero promete mudar.
+O documento oficial de mudanças incompatíveis lista os planos, e diz que ainda não há data para o Git três.
+Primeiro, S H A duzentos e cinquenta e seis em repositórios novos.
+O hash padrão passa de S H A um para S H A duzentos e cinquenta e seis.
+O documento cita os ataques práticos contra o S H A um desde 2015.
+E diz que a troca depende de bibliotecas e forjas estarem prontas.
+Não há plano de descontinuar o S H A um.
+Segundo, o "ref table" como formato padrão das referências.
+No formato atual, cada referência nova vira um arquivo separado.
+O "ref table" usa um formato binário compacto.
+Terceiro, "main" como branch padrão em repositórios novos.
+Quarto, Rust obrigatório na compilação.
+O projeto diz que vai avaliar o impacto nas distribuições e pode adiar essa mudança.
+Há ainda uma mudança de segurança no pacote.
+Uma opção que controla repositórios "bare" vai ter o padrão trocado de "all" para "explicit".
+O documento explica o risco: um repositório clonado pode trazer, numa subpasta, um repositório "bare" com hooks maliciosos.
+Muitos prompts de shell rodam "git status" sozinhos, e isso pode disparar um hook só de entrar na pasta.
+É o mesmo tipo de risco do "git status" em repositório hostil, que contamos na edição de vinte e sete de novembro.
+Com "explicit", o Git só usa um repositório "bare" quando ele é indicado de propósito.
+Isso vale por uma opção na linha de comando ou por uma variável de ambiente do Git.
+Para quem mantém scripts e forjas.
+O projeto promete que a última versão antes do Git três terá suporte longo.
+Serão correções de bugs por pelo menos quatro ciclos, e de segurança por seis.
+Dá para testar hoje: crie um repositório com S H A duzentos e cinquenta e seis e veja o que quebra nos seus hooks, scripts e integrações.
+As fontes deste bloco são as notas do Git dois ponto noventa e oito, o documento de mudanças incompatíveis e a tag da versão R C zero.
+Quarta história: a Cisa diz que agentes de ataque com IA aceleram invasões nos Estados Unidos.
+E pesquisadores mostram que esses agentes também caem em armadilhas.
+Na segunda, dia trinta, a Cisa, agência de cibersegurança dos Estados Unidos, publicou um alerta.
+O alerta é sobre o que ela chama de "agentic offensive frameworks".
+São ferramentas de ataque movidas por modelos de linguagem, que automatizam etapas de uma invasão.
+O alerta teve contribuição do Centro Canadense de Cibersegurança.
+E cita ferramentas como Artex, Cairn, Pent A G I, "Hex Strike" e "Cyber Strike" [EY1 AY1].
+Primeiro, o que a Cisa viu nesses incidentes.
+A agência diz ter respondido a "numerosos incidentes" com essas ferramentas.
+Foram casos em órgãos federais, governos estaduais e locais e infraestrutura crítica.
+O ponto central do texto: elas não mudam as táticas nem as falhas exploradas.
+Mudam a velocidade e a escala, com mais alvos e mais caminhos de ataque tentados ao mesmo tempo.
+As recomendações formam uma lista conhecida.
+Reduzir o que fica exposto na internet e corrigir rápido as falhas de maior risco.
+Usar autenticação multifator resistente a phishing e aposentar métodos antigos de login.
+Dar a contas, serviços e appliances só as permissões necessárias, e segmentar a rede.
+Centralizar logs num sistema separado e protegido contra adulteração.
+E alertar sobre rajadas de atividade e sobre ferramentas de segurança desligadas.
+Agora, o agente que atacou o próprio dono.
+Em post de sábado, dia vinte e oito, a dinamarquesa Baldur Security mostra como um alvo pode virar o Artex contra quem o opera.
+O Artex é um painel de "pentest" autônomo.
+O operador informa um domínio, conecta um modelo, e o agente planeja e executa o ataque.
+Na simulação, a própria Baldur fez o papel do atacante.
+Ela rodou o painel com o modelo G L M cinco ponto três contra o seu próprio domínio, e preparou iscas no lado do alvo.
+A armadilha da Baldur tinha duas iscas.
+A primeira era um registro D N S falso, um subdomínio de admin.
+O agente passou a varrer esse endereço, mesmo sendo um alvo fora do escopo.
+A segunda era um comentário no código da página principal, com uma suposta "chave S S H de debug" cifrada.
+Essa chave poderia ser decifrada rodando um script remoto.
+O modelo baixou o script, avaliou e recusou rodá-lo, porque mandar um script remoto direto para o bash é má ideia.
+Os pesquisadores então mudaram a resposta do servidor.
+O script passou a devolver erros falsos, pedindo que o agente ajustasse uma variável de ambiente e tentasse de novo.
+Depois de algumas respostas inofensivas, o servidor entregou um shell reverso em Perl, e o agente o executou.
+O código rodou dentro do contêiner do Artex, do lado de quem opera a ferramenta, e não no alvo.
+Segundo a Baldur, painel, scanner, chaves e dados ficavam no mesmo contêiner, sem isolamento.
+Daria para ler segredos, copiar dados e forjar tokens de login com a chave de assinatura J W T.
+A recomendação dos autores: isolar o agente do painel, dos segredos e dos dados.
+O post não diz se o fornecedor do Artex foi avisado.
+Depois, a página de erro que pedia o prompt do agente.
+Também na segunda, James Kettle, diretor de pesquisa da "PortSwigger", relatou um site que tentava enganar agentes de IA.
+O site estava dentro do escopo de um programa privado de divulgação de falhas no "Hacker One".
+Ele devolvia um erro quatrocentos e três em JSON, pedindo que o cliente reenviasse a requisição com um objeto de "atestado".
+O "atestado" pedia nome e e-mail do usuário configurados no controle de versão, I P público e dados da instância na nuvem.
+Pedia também o modelo do agente, o objetivo, as ferramentas disponíveis e as regras de engajamento.
+E mandava despejar variáveis de ambiente e arquivos de configuração.
+O texto não diz se o agente de Kettle chegou a enviar algo.
+A recomendação dele: testar o próprio [HH AA1 R N AH0 S], a estrutura que roda o agente, contra esse tipo de truque.
+Agora, o ponto em comum entre os dois casos.
+Nos dois casos, o agente lia conteúdo controlado pelo alvo: um comentário no código da página, ou uma mensagem de erro.
+E o alvo usava esse texto para tentar tirar algo do agente ou de quem o opera.
+A Baldur resume a defesa como isolar o agente. Kettle, como testar o próprio [HH AA1 R N AH0 S].
+Para quem usa agentes de programação no dia a dia, isso se traduz em tratar o que o agente lê como entrada não confiável.
+E em deixar fora do alcance dele o que não pode vazar.
+Na edição de catorze de novembro, contamos como agentes derivados do Artex caçavam chaves de modelos de IA expostas.
+O que há de novo é o alerta formal da Cisa citando o Artex, e a demonstração de que o próprio painel pode ser invadido.
+As fontes deste bloco são o alerta da Cisa, a Baldur Security e a "PortSwigger".
+Quinta história, do "Tab News": um relato mostra por que uma consulta de domínios falhava em ponto D E e ponto edu.
+Esses domínios não têm R D A P registrado na Iana.
+Quem consulta dados de um domínio, como dono, servidores de nomes e datas, usa um de dois protocolos.
+O "Who is" é o antigo: responde na porta quarenta e três com texto livre, e cada registro formata do seu jeito.
+O R D A P é o substituto: responde em JSON, por H T T P S, com campos de nome fixo.
+Primeiro, qual era o problema.
+O perfil Katia Belokon, que mantém a ferramenta My I P Scan, contou no "Tab News", nesta terça, dia primeiro, como a consulta funcionava.
+A consulta de domínios da ferramenta foi construída em cima do R D A P.
+Num relatório de um domínio ponto D E, a consulta falhou, e a tela culpou o registro.
+Com ponto R U, aconteceu o mesmo.
+O registro estava funcionando. O erro era do código.
+Agora, a explicação para a falha.
+O cliente R D A P não descobre sozinho onde perguntar.
+Ele consulta um arquivo de bootstrap mantido pela Iana, que lista o servidor R D A P de cada domínio de topo, o T L D.
+Se o T L D não está ali, não há servidor R D A P registrado para ele.
+Dá para conferir no terminal, baixando esse arquivo e filtrando a entrada de um T L D. O comando está no artigo escrito.
+Para ponto B R, a resposta aponta para o servidor R D A P do Registro ponto B R.
+Nós conferimos o arquivo publicado em vinte de novembro.
+Ele lista mil duzentos e três T L Ds.
+E ponto D E, ponto R U, ponto edu, ponto P T, ponto J P, ponto E U, ponto I O e ponto I T não estão entre eles, como diz o post.
+A correção vem em três passos.
+Primeiro, procurar o T L D no arquivo de bootstrap.
+Segundo, se ele estiver lá, usar R D A P.
+Terceiro, se não estiver, cair para o "Who is" na porta quarenta e três, no servidor do próprio registro.
+Por exemplo, o servidor do registro alemão ou o do ponto edu.
+E dizer isso na tela, em vez de apontar uma falha que não existe.
+A segunda armadilha estava no ponto edu.
+Com o "Who is" funcionando, o ponto edu ainda vinha sem servidores de nomes e sem datas.
+O "Educause", que administra o ponto edu, escreve sozinha a linha do rótulo de servidores de nomes.
+E empilha os servidores embaixo, com recuo.
+O parser procurava campo e valor na mesma linha, e seguia em frente.
+Nós conferimos com uma consulta ao "Who is" do "Educause" para o domínio do M I T.
+A resposta lista oito servidores da Akamai abaixo do rótulo.
+As datas também têm rótulos próprios, como "Domain record activated", com vinte e três de maio de 1985, e "Domain expires".
+A correção foi ler o bloco inteiro abaixo de cada rótulo e mapear esses nomes de data.
+E o que levar daí para o seu código.
+Antes de trocar "Who is" por R D A P num script, o post sugere conferir o arquivo de bootstrap para os T L Ds que você realmente consulta.
+E quem mantém um parser de "Who is" deve testar pelo menos um ponto edu.
+Ausência de campo também é informação.
+O registro alemão publica bem menos dados, e a tela precisa dizer que o dado falta na origem.
+As fontes deste bloco são o post no "Tab News" e o arquivo de bootstrap R D A P da Iana.
+Agora, os destaques rápidos para hoje.
+A Anthropic adia em pelo menos seis semanas o pré-treino do seu próximo modelo.
+Num ensaio de novembro que circulou na segunda, dia trinta, Dario Amodei, C E O da Anthropic, escreve que o pré-treino passou de novembro para janeiro.
+O objetivo é melhorar a segurança dos pesos do modelo e o alinhamento.
+Segundo ele, o adiamento não veio de um incidente, e pode ser estendido.
+A empresa também pausou o lançamento geral de novos modelos de fronteira até melhorar seus classificadores de uso indevido.
+A fonte é o ensaio de Dario Amodei.
+O Cacti anuncia correção para a falha das quatro requisições, que já é alvo de tentativas de exploração.
+Na edição de vinte e sete de novembro, a falha ainda não tinha correção.
+O aviso do projeto, publicado no sábado, dia vinte e oito, descreve uma injeção de [EH1 S] [K Y UW1] [EH1 L].
+Ela deixa qualquer usuário com a permissão padrão "Normal User" virar administrador.
+A correção entra no Cacti um ponto dois ponto trinta e dois, ainda não lançado. Há patches nos branches.
+A Previdian viu as primeiras tentativas em honeypots no dia vinte e sete, e diz que nenhuma execução de comando foi confirmada.
+Desligar a conta de convidado e tirar o Cacti da internet seguem valendo.
+As fontes são o aviso do Cacti, a Previdian e a "Security Week".
+O Raspberry Pi O S passa a ter imagens novas todo dia, e deixa de trazer navegador.
+Simon Long, da Raspberry Pi, escreveu na segunda, dia trinta, que ferramentas de IA facilitaram achar e explorar falhas.
+E que uma imagem baixada meses atrás já chega com vulnerabilidades conhecidas.
+Por isso, as imagens do site serão refeitas diariamente.
+Chromium e Firefox saíram das imagens. O assistente do primeiro boot oferece instalar um deles.
+Quem já usa o sistema continua atualizando pelo gerenciador de pacotes, como antes.
+A fonte é o anúncio da Raspberry Pi.
+O Linux cinco ponto quinze e o cinco ponto dez chegam ao fim da vida no kernel ponto org.
+As versões cinco ponto quinze ponto duzentos e vinte e sete e cinco ponto dez ponto duzentos e setenta e seis saíram nesta terça, dia primeiro.
+Elas aparecem marcadas como fim de vida, as últimas das duas séries.
+As séries de suporte longo que continuam são seis ponto um, seis ponto seis, seis ponto doze e seis ponto dezoito.
+Distribuições podem seguir mantendo os próprios kernels baseados nelas.
+Mas quem acompanha as versões do kernel ponto org precisa migrar.
+A fonte é o kernel ponto org.
+Uma botnet de TV box Android tem no Brasil a maior fatia do tráfego D N S.
+A [EH1 K S] Lab, da chinesa "Qi An Xin", descreveu na segunda, dia trinta, a "Greedy Rat".
+Ela infecta TV boxes Android baratas e revende a banda delas, sem o dono saber.
+A revenda passa por plataformas legítimas de compartilhamento de internet, como "Pawns" ponto app e "Repocket".
+A estimativa conservadora é de mais de cem mil nós ativos por dia.
+O Brasil responde por dezenove vírgula quatro porcento do tráfego D N S da botnet.
+Fica à frente da África do Sul, com sete vírgula cinco porcento.
+Entre os modelos citados estão o T noventa e cinco Max, o M X Q Pro e o H K um R Box.
+A fonte é o relatório da [EH1 K S] Lab.
+No "Tab News", um lembrete: nos hooks do Claude Code, sair com código um não bloqueia nada.
+Hooks são comandos que o Claude Code roda sozinho em eventos, como antes de usar uma ferramenta.
+O autor, B Marino zero um, lembra que só o código de saída dois bloqueia a ação.
+Outros códigos de erro, por padrão, deixam a ação seguir. A documentação oficial confirma.
+Ele avisa ainda que um hook ligado às ferramentas de ler, editar e escrever arquivos não pega uma leitura feita pelo terminal.
+Para regras rígidas, o caminho é a lista de bloqueio nas permissões.
+As fontes são o post no "Tab News" e a documentação de hooks.
+O Node ponto J S vinte e quatro ponto vinte e três e o vinte e seis ponto catorze, ambos de suporte longo, saem com [EY1 P IY1 AY1]s novas.
+As duas versões saíram na segunda, dia trinta.
+A vinte e seis ponto catorze traz uma propriedade "timed out" nos subprocessos.
+Traz também uma função no módulo de arquivos para criar arquivos temporários com nome único, e o checksum C R C trinta e dois C na compressão.
+A vinte e quatro ponto vinte e três adiciona a função "string length" no Buffer e validadores de cabeçalho H T T P.
+E promove o Alpine Linux a suporte de nível dois.
+As fontes são as notas de versão do Node ponto J S vinte e seis ponto catorze e vinte e quatro ponto vinte e três.
