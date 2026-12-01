@@ -4,6 +4,7 @@ description: 'A Anthropic publicou quatro artigos sobre criptografia com reticul
 date: '2026-12-01T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/claude-ataque-quantico-ml-kem-usb2shell-git-2-98-artex-rdap.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/claude-ataque-quantico-ml-kem-usb2shell-git-2-98-artex-rdap/final.opus'
 ---
 
 ![Cadeado de aço escovado gravado com "ML-KEM", fechado e intacto, sobre fundo vermelho, ao lado de uma bolinha de vidro com uma galáxia em espiral dentro](./images/claude-ataque-quantico-ml-kem-usb2shell-git-2-98-artex-rdap.jpg)
