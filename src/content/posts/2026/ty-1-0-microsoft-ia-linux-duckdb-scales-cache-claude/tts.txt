@@ -1,0 +1,232 @@
+Astral lança o T Y um ponto zero e diz que ele já é o verificador de tipos padrão na Open A I, e Microsoft detalha invasão com ajuda de IA que pôs web shells em três servidores em treze minutos.
+Hoje tem ferramenta nova para quem escreve Python.
+Tem também um relatório de invasão em servidores Linux, com marcas de automação por IA.
+Depois, um banco de dados analítico que aprendeu a se espalhar por centenas de máquinas.
+E uma conta que muita gente que usa agentes de código paga sem perceber.
+Nos destaques rápidos, fim de linha para dois kernels Linux antigos, correções no Open S S L e uma armadilha clássica do shell que esconde testes quebrados.
+Primeira história: o lançamento do T Y um ponto zero, da Astral.
+A Astral é a empresa por trás do gerenciador de pacotes U V e do "linter" Ruff.
+Nesta terça, dia primeiro, ela lançou a versão um ponto zero do T Y.
+O T Y é um verificador de tipos para Python, escrito em Rust, que também funciona como servidor de linguagem.
+Com a versão um ponto zero, a Astral diz que o recomenda "para uso em produção, para todos os usuários".
+Mas o que um verificador de tipos faz?
+Em Python, as anotações de tipo, como dizer que uma variável é texto ou que uma função devolve um inteiro, são só dicas.
+O interpretador não as confere na hora de rodar.
+Um verificador de tipos lê o código sem executá-lo e aponta onde os tipos não batem.
+O servidor de linguagem é a parte que leva esses avisos ao editor, enquanto você digita.
+Os concorrentes mais conhecidos são o [M AY1 P AY1] e o [P AY1 R AY1 T].
+Agora, o que a Astral diz sobre a Open A I.
+Segundo o post de lançamento, o T Y é "o verificador de tipos padrão e mais usado na Open A I", cobrindo muitos milhões de linhas de Python.
+Na migração interna, a Astral relata uma aceleração mediana de vinte e quatro vezes.
+E uma queda de setenta e três porcento no pico de uso de memória.
+Vale lembrar que a Open A I anunciou em março a compra da Astral.
+Os números de velocidade são da própria Astral.
+Numa máquina com chip M três Max, o T Y foi o mais rápido em dezesseis de dezoito projetos testados, numa checagem completa pela linha de comando.
+No editor, medindo o tempo até os avisos aparecerem depois de uma edição, foi o mais rápido em catorze de dezessete.
+O próprio post registra uma exceção.
+No [P AY1] Torch, o [P AY1 ER0 F L AY2] foi mais rápido na checagem completa.
+Outro ponto é que o T Y passou a apontar menos erros falsos.
+A Astral usou a suíte de conformidade de tipagem do Python.
+É um conjunto oficial de casos que testa se um verificador segue as regras da linguagem.
+Na beta, o T Y tinha duzentos e vinte e quatro falsos positivos, que são erros apontados onde não há.
+E tinha quatrocentos e cinco falsos negativos, erros que passam batido.
+Na versão um ponto zero, são catorze e treze.
+Na mesma suíte, o [M AY1 P AY1] tem cento e noventa e cento e nove.
+A empresa chama a suíte de "um indicador imperfeito" da correção no mundo real.
+A versão um ponto zero também traz suporte embutido a bibliotecas populares, sem plugins.
+São elas o [P AY0 D AE1 N T IH0 K], o "Django", o [P AY1] test e o [AE1 T ER0 Z].
+No exemplo do post, há um modelo [P AY0 D AE1 N T IH0 K] com um campo booleano marcado como estrito.
+O T Y acusa quando alguém passa um texto para esse campo.
+Outro exemplo mostra a inferência atravessando o código.
+O T Y percebe que uma lista de dicionários segue um formato de dicionário tipado.
+E acusa a chave "second", digitada errado dentro de uma função de ordenação, sugerindo "seconds".
+Sobre adoção, projetos como Fast [EY1 P IY1 AY1] e Tox já usam o T Y.
+Em novembro, a Astral fez um levantamento com os vinte e cinco mil pacotes mais baixados do [P AY1 P IY1 AY1], o repositório oficial de pacotes do Python.
+Entre os repositórios que usam algum verificador de tipos, onze vírgula seis porcento usavam o T Y, atrás do [M AY1 P AY1] e do [P AY1 R AY1 T].
+Há limites documentados.
+A inferência do tipo de retorno de funções é opcional.
+E um modo mais rigoroso para tipos genéricos vem desligado.
+Sem ele, o T Y aceita certos trechos que podem falhar em execução.
+Para testar, a Astral indica instalar a versão mais recente pela ferramenta U V, ou usar a extensão do V S Code.
+Como os números vêm do fabricante, a medida mais útil é rodar o T Y no seu próprio projeto, ao lado do verificador que você já usa.
+A fonte deste bloco é o anúncio do T Y um ponto zero no blog da Astral.
+Segunda história: a Microsoft detalha uma invasão a um provedor de internet, ligada a um console de pentest com IA.
+Pesquisadores de segurança da Microsoft publicaram nesta terça, dia primeiro, a análise de uma invasão a um provedor de internet.
+O nome do provedor não foi divulgado.
+O ataque aconteceu em servidores Linux.
+Segundo a Microsoft, ele combinou técnicas conhecidas com uma velocidade e uma capacidade de adaptação compatíveis com o uso de IA para coordenar a operação.
+Primeiro, como tudo começou.
+A porta de entrada foi a execução de comandos através de uma aplicação P H P feita sob medida.
+Dali, a operação examinou o primeiro servidor.
+E encontrou credenciais do banco de dados nos arquivos de configuração da própria aplicação.
+Cerca de sete minutos depois do primeiro comando recuperado, já consultava registros de assinantes.
+Eram telefones, nomes, endereços, identificadores de conta, locais de conexão e identificadores de rede dos equipamentos dos assinantes.
+Em até treze minutos, a operação chegou a três servidores vizinhos e enviou web shells a eles.
+Web shell é um pequeno script colocado num servidor web, que deixa o invasor rodar comandos pelo navegador.
+Para isso, a operação reaproveitou um caminho de upload que encontrou numa aplicação desses servidores.
+Tudo, do primeiro contato até a contenção, levou poucas horas, com muita coisa acontecendo em paralelo.
+Depois veio o desvio pela rede interna.
+Dois servidores não conseguiam falar direto com a internet.
+A operação transformou um vizinho que tinha conexão num "relay" interno, ou seja, um ponto de repasse.
+E apontou os programas maliciosos para endereços locais, em vez de endereços públicos.
+A Microsoft alerta que quem só procura programas fazendo conexões diretas com a internet não enxerga esse movimento.
+E onde entra a IA?
+Os servidores comprometidos falavam com um endereço que, segundo a Microsoft, hospedava um console do "Cyber Strike" A I.
+É uma plataforma de pentest "nativa de IA", que pode ser instalada pelo próprio usuário.
+Ela prevê agentes que planejam e executam ferramentas, gerenciam web shells e fazem comando e controle.
+No último mês, o operador trocou esse console por uma versão modificada do Artex, renomeada como "Hounded".
+Agora, o que a Microsoft não afirma.
+O texto diz que a evidência "não estabelece autonomia completa".
+Nem estabelece uma sessão contínua de comando e controle do início ao fim.
+A avaliação é que capacidades de IA ajudaram em partes da operação, sem saber como o trabalho se dividiu entre pessoa e ferramenta.
+A troca para o Artex, sozinha, também não liga o caso a ataques anteriores com ele.
+Isso porque vários grupos sem relação entre si usam essa ferramenta.
+A Microsoft achou outras sete invasões com o mesmo padrão, mas sem ligação confirmada.
+Elas têm o mesmo padrão de nomes de tarefas, comandos de shell semelhantes e o mesmo ritmo de tentativa e ajuste.
+Os alvos incluem governo, varejo, telecomunicações e pagamentos.
+E também uma ferrovia, uma escola de negócios, uma universidade e um provedor de hospedagem compartilhada.
+A empresa diz que esses casos "não são operações confirmadas do Cyber Strike A I nem uma única campanha".
+Por fim, o que a Microsoft recomenda.
+Agir rápido sobre shells abertos a partir de processos da aplicação web.
+Tirar segredos de arquivos de configuração legíveis e guardá-los num cofre.
+Depois de uma invasão, trocar credenciais e chaves S S H, porque "remover um shell não invalida o acesso que já foi exposto".
+E alertar quando um servidor passa a repassar tráfego de vizinhos, abre portas inesperadas ou varre a rede interna.
+Já falamos dessas plataformas aqui.
+Na edição de vinte e sete de novembro, contamos que o centro de cibersegurança suíço recebeu os primeiros relatos de invasões feitas com agentes de IA.
+Ontem, contamos que um alerta da Cisa, a agência de cibersegurança dos Estados Unidos, citou o Cyber Strike A I e o Artex.
+A novidade é um incidente reconstruído passo a passo, com tempos medidos e limites declarados.
+A fonte deste bloco é o blog de segurança da Microsoft.
+Terceira história: o Duck D B ganha uma extensão para rodar uma consulta em centenas de máquinas.
+O Duck D B é um banco de dados analítico que roda dentro do próprio programa, sem servidor.
+É mais ou menos como o [EH1 S] [K Y UW1] [EH1 L] [L AY1 T], mas feito para consultas pesadas sobre muitos dados.
+Nesta terça, dia primeiro, a Duck Labs anunciou o Duck D B "Scales".
+A Duck Labs é a empresa da equipe que desenvolve o Duck D B, e desde o fim de agosto pertence à A W S.
+O "Scales" é uma extensão que divide uma única consulta entre muitas máquinas.
+Onde dá para usar?
+Por enquanto, o "Scales" está em prévia dentro do Amazon Athena.
+O Athena é o serviço de consultas [EH1 S] [K Y UW1] [EH1 L] da A W S sobre arquivos guardados no S três.
+A versão do Athena com Duck D B também está em prévia, com lançamento geral previsto para 2027.
+E a Duck Labs planeja abrir o código do "Scales" no primeiro semestre de 2027.
+Agora, como o trabalho é dividido.
+Um coordenador quebra o plano da consulta em etapas.
+Cada máquina de trabalho, o "worker", recebe uma tarefa completa em [EH1 S] [K Y UW1] [EH1 L].
+Essa tarefa roda sobre arquivos específicos guardados no armazenamento de objetos, como o S três.
+Os workers nunca falam entre si.
+Cada um grava seu resultado parcial como arquivo nesse armazenamento compartilhado, e a etapa seguinte lê de lá.
+E por que uma falha não derruba a consulta?
+Segundo o post, as tarefas são idempotentes, ou seja, rodar a mesma tarefa duas vezes dá o mesmo resultado.
+E cada uma é entregue "pelo menos uma vez".
+Se uma tarefa falha, ela simplesmente roda de novo, e a primeira tentativa a gravar o resultado vence.
+É a mesma receita de quem trabalha com filas e retentativas em sistemas orientados a eventos.
+Tem também uma corrida entre o local e o distribuído.
+O "Scales" roda a consulta inteira num único processo Duck D B, ao lado do coordenador.
+Alguns segundos depois, dispara a versão distribuída no cluster.
+Quem terminar primeiro vence, e a outra é cancelada.
+Em consultas pequenas, a versão distribuída muitas vezes nem chega a começar.
+Agora, o teste da própria Duck Labs.
+Os autores rodaram o T P C H, um conjunto padrão de consultas analíticas.
+Foram cerca de cem terabytes de arquivos C S V, uns oitocentos e sessenta e seis bilhões de linhas, em máquinas Graviton quatro da A W S.
+Com duzentos e cinquenta e seis workers, a mediana das consultas ficou em cinquenta e sete vírgula um segundos.
+Como comparação, o post cita um teste publicado um ano antes no blog do Duck D B.
+Nele, o Duck D B rodou numa única máquina grande, e a mediana foi de uma vírgula dezenove hora.
+Há limites declarados.
+Cada consulta distribuída tem um custo fixo de algumas centenas de milissegundos.
+Então o Duck D B comum continua mais rápido para muitas consultas pequenas.
+E alterações de dados, como inserir, atualizar e apagar registros, hoje só funcionam no Athena sobre tabelas "Iceberg" no catálogo "Glue".
+As fontes deste bloco são o anúncio da Duck Labs, o post do projeto Duck D B e o texto da Duck Labs sobre a entrada na A W S.
+Quarta história: uma análise de tráfego diz que o cache de cinco minutos do Claude pesa vinte e três porcento na conta de agentes de código.
+A "Requesty" é uma empresa que vende um gateway para rotear chamadas a modelos de IA.
+Nesta terça, dia primeiro, ela publicou uma análise de trinta dias de tráfego real de agentes de código.
+O período vai de vinte e quatro de outubro a vinte e dois de novembro.
+Entraram o "Claude Code", o "Open Code", o "Codex", o Pi e o Kilo.
+A conclusão é que reconstruir o cache depois de pausas custou vinte e três vírgula um porcento da conta nos modelos Claude.
+Nos modelos G P T, foram nove vírgula três porcento.
+Primeiro, o que é o cache de prompt.
+A cada passo, um agente reenvia ao modelo a conversa inteira.
+O cache guarda essa parte repetida, para que a releitura saia muito mais barata.
+Na documentação da Anthropic, o cache dura cinco minutos por padrão e se renova a cada uso.
+Também dá para pedir uma hora.
+Mas gravar no cache de uma hora custa duas vezes o preço normal da entrada, contra uma vírgula vinte e cinco vez no de cinco minutos.
+E onde está a diferença?
+Pela tabela da "Requesty", Claude e G P T cobram os mesmos multiplicadores para ler e gravar cache.
+O que muda é a duração padrão: cinco minutos no Claude e pelo menos trinta no G P T.
+Nas medições da empresa, a taxa de acerto total do cache no Claude cai de noventa e oito vírgula quatro porcento para seis vírgula cinco porcento logo depois dos cinco minutos.
+O dado menos intuitivo é que as pausas curtas são as mais caras.
+Pausas de cinco a dez minutos, o tempo de ler um "diff" ou pegar um café, custaram oito porcento da conta do Claude.
+É mais do que todas as pausas acima de uma hora somadas, que deram cinco vírgula três porcento.
+Pausas de mais de um dia custaram só zero vírgula nove porcento.
+A "Requesty" também testou algumas estratégias.
+Esses resultados saem de replays de sessões reais e de testes ao vivo, não de experimentos controlados.
+Ligar o cache de uma hora desde o primeiro turno encareceu de oitenta e sete a oitenta e nove porcento das sessões.
+Trocar para uma hora com o cache de cinco minutos ainda quente não aproveitou nada na [EY1 P IY1 AY1] da Anthropic e na Vertex.
+Foram zero tokens lidos, e o prompt inteiro regravado a duas vezes o preço.
+Trocar para uma hora no primeiro turno depois de uma pausa economizou de cinco a sete porcento.
+E mandar "pings" para manter o cache vivo, pedindo zero tokens de resposta a cada quatro minutos e meio mais ou menos, deu economia líquida de oito a nove porcento.
+Agora, as ressalvas.
+Os pings não funcionam em todos os modos da [EY1 P IY1 AY1].
+Eles são recusados, por exemplo, com raciocínio estendido ligado ou em lotes.
+O Bedrock, da A W S, se comportou diferente em alguns testes.
+E a "Requesty", autora do estudo, vende produtos de cache e roteamento.
+Na edição de vinte e seis de novembro, um desenvolvedor no Tab News contou ter subido para uma hora o cache dos subagentes do "Claude Code", pelo mesmo motivo.
+Esperas longas regravavam o contexto inteiro.
+As fontes deste bloco são a análise da "Requesty" e a documentação de cache de prompt da Anthropic.
+Agora, os destaques rápidos para hoje.
+Os kernels Linux cinco ponto dez e cinco ponto quinze chegam ao fim do suporte.
+O kernel ponto org publicou nesta terça, dia primeiro, as versões cinco ponto dez ponto duzentos e setenta e seis e cinco ponto quinze ponto duzentos e vinte e sete.
+As duas já saíram marcadas como fim de linha.
+Agora, os ramos de suporte longo mais antigos são o seis ponto um e o seis ponto seis, com fim projetado para dezembro de 2027.
+Quem roda V P S ou hosts de contêiner com esses kernels deve planejar a migração, a menos que a distribuição mantenha o próprio suporte.
+As fontes são a lista de versões e a página de ramos de suporte longo do kernel ponto org.
+O Open S S L lançou correções de segurança em quatro versões.
+São as versões quatro ponto um ponto um, quatro ponto zero ponto quatro, três ponto cinco ponto dez e três ponto zero ponto vinte e quatro.
+Todas saíram nesta terça, dia primeiro.
+Ao todo são dezesseis correções de segurança, três delas moderadas.
+As três falhas moderadas afetam só as séries quatro ponto zero e quatro ponto um.
+Uma delas permite derrubar um servidor esgotando a memória com mensagens de abertura de conexão repetidas, mesmo em configuração padrão.
+As outras treze são de baixa gravidade, e a maioria já tinha sido divulgada em novembro.
+Todas atingem a série três ponto cinco, e quatro delas atingem a três ponto zero.
+Na nossa edição de segunda, contamos o pré-anúncio.
+As fontes são o boletim de segurança e a lista de vulnerabilidades do Open S S L.
+A Amazon lançou o "Ergo", um modelo de pesos abertos para programação.
+Segundo o cartão do modelo, o "Ergo" tem um vírgula um trilhão de parâmetros, com cinquenta e cinco bilhões ativos por vez.
+E tem janela de contexto de um milhão de tokens.
+Os pesos estão na "Hugging Face", sob uma licença própria da Amazon, e o modelo também roda no Bedrock.
+Nos testes da própria Amazon, ele fez setenta e quatro vírgula dois porcento no Deep S W E.
+Entre os modelos de pesos abertos comparados, ficou atrás só do Kimi K três ponto um Pro.
+As fontes são o anúncio da Amazon e o cartão do modelo na "Hugging Face".
+O Docker Sandboxes corrigiu um vazamento de chaves de [EY1 P IY1 AY1].
+A versão zero ponto cinquenta e cinco ponto zero corrige a falha C V E 2026, treze seis nove nove oito.
+Um kit de agente de terceiros modificado podia reaproveitar um serviço que o usuário já tinha aprovado.
+Com isso, mandava a chave do provedor guardada para um servidor do atacante.
+Agora as credenciais só vão para os destinos aprovados.
+Quem roda agentes de código nesse sandbox deve atualizar.
+A fonte são as notas de versão do Docker Sandboxes.
+A ferramenta "age" passa a gerar chaves pós-quânticas por padrão.
+O "age" é uma ferramenta de criptografia de arquivos pela linha de comando, e lançou a versão um ponto quatro ponto zero nesta terça, dia primeiro.
+O gerador de chaves agora cria chaves pós-quânticas.
+E a ferramenta passa a avisar sempre que alguém usa as chaves antigas, do tipo X dois cinco cinco um nove.
+Arquivos cifrados com senha já são pós-quânticos.
+Já os cifrados para chaves antigas devem ser recifrados com chaves novas, segundo o projeto.
+A fonte é o aviso do "age" sobre criptografia pós-quântica.
+No Tab News, um autor contou que cinquenta e quatro de quinhentos e noventa testes rodados pelo "Claude Code" falharam com código de saída zero.
+Ele analisou setenta e duas sessões.
+Das sessenta e nove execuções que falharam, cinquenta e quatro terminaram com sucesso para quem só olha o código de saída.
+O motivo é o pipe, a barra vertical que passa a saída de um comando para outro.
+Quando se rodam os testes do npm e se manda a saída para o comando "tail", só para ver as últimas vinte linhas, vale o código de saída do "tail".
+E o "tail" quase nunca falha.
+A correção é ligar a opção "pipefail" do shell.
+A fonte é o post de atoll noventa e dois no Tab News.
+O blog do Kubernetes mostra o que a C P U em uso não conta.
+Num teste, duas execuções usaram os mesmos dois núcleos de C P U.
+Mas a pressão de C P U, o P S I, que mede o tempo em que tarefas ficaram esperando processador, foi bem diferente.
+Deu zero vírgula trinta e três porcento numa execução e noventa e nove vírgula sessenta e três porcento na outra.
+Na segunda, seis processos disputavam dois núcleos.
+O P S I está estável desde o Kubernetes um ponto trinta e seis, e também pode ser lido direto num arquivo de pressão de C P U do próprio kernel.
+A fonte é o blog do Kubernetes.
+Por último, o "Linux Field Guide" explica o caminho do Control C.
+O primeiro texto de uma série sobre sinais mostra que o teclado não manda sinal nenhum.
+O terminal escreve um byte de valor três.
+E o kernel transforma esse byte no sinal de interrupção, o SIG INT, para todo o grupo de processos em primeiro plano.
+É por isso que um pipeline morre inteiro e o shell sobrevive.
+Contamos a história por trás disso no nosso texto sobre T T Y e P T Y.
+A fonte é o "Linux Field Guide".
