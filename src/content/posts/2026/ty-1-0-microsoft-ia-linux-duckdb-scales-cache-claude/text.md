@@ -4,6 +4,7 @@ description: 'O verificador de tipos em Rust para Python sai da beta com número
 date: '2026-12-02T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/ty-1-0-microsoft-ia-linux-duckdb-scales-cache-claude.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/ty-1-0-microsoft-ia-linux-duckdb-scales-cache-claude/final.opus'
 ---
 
 ![Cobra de cerâmica nas cores azul e amarela do Python, enrolada sobre um bloco branco gravado com "ty 1.0", em fundo roxo.](./images/ty-1-0-microsoft-ia-linux-duckdb-scales-cache-claude.jpg)
