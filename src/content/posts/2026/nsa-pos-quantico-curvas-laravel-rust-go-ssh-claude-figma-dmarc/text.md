@@ -4,6 +4,7 @@ description: 'O governo dos EUA não diz qual criptografia foi afetada, e a leit
 date: '2026-12-03T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/nsa-pos-quantico-curvas-laravel-rust-go-ssh-claude-figma-dmarc.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/nsa-pos-quantico-curvas-laravel-rust-go-ssh-claude-figma-dmarc/final.opus'
 ---
 
 ![Ampulheta de madeira e vidro com areia âmbar escorrendo e uma placa de latão escrita P-256, sobre fundo amarelo-mostarda.](./images/nsa-pos-quantico-curvas-laravel-rust-go-ssh-claude-figma-dmarc.jpg)
