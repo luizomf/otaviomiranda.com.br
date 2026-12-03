@@ -1,0 +1,295 @@
+N S A pede migração pós-quântica imediata após descobertas de empresas de IA, e criptógrafos divergem sobre as curvas elípticas. E o Laravel ganha versões em Rust e em Go.
+Hoje a criptografia volta ao centro.
+O governo americano mandou acelerar a troca para algoritmos pós-quânticos por causa de algo que empresas de IA encontraram, e não disse o quê.
+Depois, o Laravel deixa de ser só P H P.
+Bots começam a adivinhar senhas de contas criadas para agentes de IA em servidores Linux.
+A Figma abre a arquitetura que isola os agentes dela.
+E um dev brasileiro mede quantas empresas de TI do país barram e-mail falso.
+Nos destaques rápidos, correções no "Team City" e no "Django", o aviso de correções no Node ponto J S e o "Wireshark" cinco ponto zero.
+Primeira história: a N S A pede migração pós-quântica imediata por causa de descobertas de empresas de IA, sem dizer qual criptografia foi afetada.
+Na quarta, dia dois, a N S A, agência de inteligência dos Estados Unidos, publicou um alerta.
+Ele pede que donos, operadores e fornecedores de sistemas de segurança nacional acelerem "imediatamente" a migração para criptografia pós-quântica.
+No mesmo dia, um comunicado conjunto explicou o motivo.
+Ele veio da N S A, da Cisa e do Escritório do Diretor Nacional de Cibersegurança.
+Segundo o texto, empresas americanas de IA revelaram ao governo descobertas que afetam a segurança de parte da criptografia em uso hoje.
+Agora, o que o comunicado diz, e o que ele não diz.
+O texto usa o termo "superinteligência" para a IA atual.
+E diz que os modelos de fronteira mostraram ser capazes de resolver problemas de matemática que estavam em aberto.
+Segundo a avaliação das agências, feita com as empresas, esses avanços "não representam uma ameaça imediata e generalizada" à criptografia afetada.
+O comunicado não diz quais algoritmos, quanto de margem de segurança se perdeu nem quanto custaria um ataque.
+Ainda na quarta, Amazon, Anthropic, Apple, "Cloudflare", Google, Microsoft, Open A I e Oracle assinaram uma declaração de apoio à orientação.
+Ela pede adotar os padrões pós-quânticos do Nist "o mais rápido possível".
+Mas não define prazo e não fala das descobertas.
+O que mudou desde a nossa nota de terça?
+Na edição de terça, contamos que o Claude encontrou um ataque quântico teórico contra a matemática do M L [K EH1 M] e do M L D S A, os padrões pós-quânticos.
+Agora a questão parece ser outra.
+A leitura mais citada, a de Filippo Valsorda, aponta para a criptografia antiga, e não para os padrões novos.
+Ryan Hurst, que escreveu sobre o caso, lembra que não está claro se aquele trabalho com reticulados motivou o comunicado.
+Antes de seguir, um conceito.
+Curvas elípticas são a base matemática de boa parte da troca de chaves e das assinaturas digitais na internet.
+As mais usadas têm duzentos e cinquenta e seis bits.
+Uma é a P duzentos e cinquenta e seis, padrão do Nist.
+A outra é a família "Curve" dois cinco cinco um nove.
+Ela inclui o X dois cinco cinco um nove, para combinar chaves, e o E D dois cinco cinco um nove, para assinar.
+Essas curvas estão no H T T P S, nas chaves de S S H e no "handshake" do "Wire Guard".
+Agora, a leitura de Filippo Valsorda, que aponta para as curvas de duzentos e cinquenta e seis bits.
+O alerta técnico da N S A pede um inventário dos algoritmos que estão fora da lista aprovada.
+E dá exemplos: "curvas elípticas que não sejam P trezentos e oitenta e quatro ou P quinhentos e vinte e um".
+Também cita o E D D S A e a criptografia baseada em "pairings".
+O R S A não aparece.
+Valsorda é engenheiro de criptografia.
+Ele lê nisso um alvo na P duzentos e cinquenta e seis, por exclusão.
+E no E D dois cinco cinco um nove, o único E D D S A nas especificações do Nist.
+A conclusão dele vale para as curvas de duzentos e cinquenta e seis bits: a P duzentos e cinquenta e seis, o X dois cinco cinco um nove e o E D dois cinco cinco um nove.
+Para Valsorda, elas estão "provavelmente quebradas ou significativamente mais fracas do que pensávamos".
+Ele acha que o ataque é clássico, ou seja, roda em computadores comuns.
+O motivo: um ataque quântico não seria ameaça sem um salto nos computadores quânticos, e o alerta não fala disso.
+Na leitura dele, R S A e P trezentos e oitenta e quatro servem como solução provisória.
+Enquanto isso, o M L [K EH1 M] e o M L D S A estão, nas palavras dele, "indo bem".
+Valsorda avisa que escreveu o texto às pressas.
+Sobre o "não é imediato nem generalizado" do comunicado, ele propõe uma leitura.
+O ataque estaria no limite do prático, então levaria tempo, e poucas organizações teriam dinheiro para rodá-lo.
+E por que a pressa, se não é imediato?
+O alerta fala de adversários que guardam tráfego cifrado hoje para decifrar depois.
+Se uma conexão de hoje dependeu só de P duzentos e cinquenta e seis ou de X dois cinco cinco um nove, ela pode ser decifrada bem antes do previsto, segundo Valsorda.
+Por isso, a prioridade dele é a confidencialidade.
+E as assinaturas pós-quânticas, antes um problema para depois, também entram na lista.
+Agora, o contraponto de Ryan Hurst.
+No blog "Unmitigated Risk", Hurst lê a mesma lista com menos certeza.
+Ele lembra que a orientação C N S A dois ponto zero, da N S A, de maio de 2025, já pedia P trezentos e oitenta e quatro e R S A de três mil e setenta e dois bits ou mais.
+Então, ver esses nomes no alerta prova pouco.
+Ele também observa o que fez o centro de cibersegurança do Reino Unido, o N C S C.
+O órgão apontou para o seu prazo já existente.
+Quem guarda dados de alto valor ou opera sistemas críticos deve terminar as migrações mais importantes até primeiro de janeiro de 2031.
+Para Hurst, a disputa não muda o que fazer.
+Primeiro, adotar agora troca de chaves híbrida com M L [K EH1 M] no tráfego que precisa ficar secreto por anos.
+Depois, planejar assinaturas M L D S A e começar cedo a troca das autoridades certificadoras internas.
+O ponto central dele é ganhar agilidade criptográfica, isto é, conseguir trocar um algoritmo sem derrubar nada.
+E por que o híbrido protege?
+Uma troca de chaves híbrida combina o X dois cinco cinco um nove com o M L [K EH1 M], e o segredo final depende dos dois.
+O exemplo é a X dois cinco cinco um nove M L [K EH1 M] setecentos e sessenta e oito.
+Para quebrar a sessão, o atacante precisa quebrar as duas partes.
+Segundo Valsorda, o alerta libera essa troca híbrida por ser a solução mais disponível.
+É uma virada da N S A, que antes desconfiava de híbridos, e ele chama a mudança de elogiável.
+E o que dizem os projetos?
+Jason Donenfeld, criador do "Wire Guard", escreveu na lista do projeto, na quarta, dia dois, que a equipe acompanha os avanços.
+Como proteção desde já, ele aponta a chave pré-compartilhada de duzentos e cinquenta e seis bits.
+Trocada por um canal seguro fora da rede, ela faz a segurança do túnel depender de uma chave simétrica, a [CH AA1 CH AA1] vinte, e não das curvas.
+Ele disse que começou a estudar um "Wire Guard" versão dois.
+E admitiu que as curvas eram "um ponto ideal de ergonomia", difícil de substituir.
+No S S H, o Open S S H usa por padrão uma troca híbrida, de M L [K EH1 M] com X dois cinco cinco um nove, desde a versão dez ponto zero, de abril de 2025.
+Desde a dez ponto um, o cliente avisa quando a conexão não usa troca de chaves pós-quântica.
+E o que dá para fazer agora?
+Estes passos valem nas duas leituras.
+Eles vêm das recomendações de Valsorda e Hurst e da documentação dos projetos.
+No S S H, confira a versão instalada.
+Valsorda recomenda o Open S S H dez ponto seis, de outubro.
+E chaves de um tipo novo, ativado nessa versão, que combina M L D S A com E D dois cinco cinco um nove.
+Chaves geradas no suporte experimental da dez ponto quatro precisam ser refeitas.
+No "Wire Guard", gere uma chave pré-compartilhada com a ferramenta do próprio projeto.
+Coloque essa chave na configuração de cada par, nos dois lados do túnel, sem mandar a chave pela rede.
+No T L S, confira se servidores e "proxies" negociam a troca híbrida X dois cinco cinco um nove M L [K EH1 M] setecentos e sessenta e oito.
+Nos certificados internos, Valsorda sugere M L D S A na infraestrutura de chaves privada.
+E, se ainda não der, R S A de três mil e setenta e dois bits ou P trezentos e oitenta e quatro.
+Os comandos e nomes exatos estão no artigo escrito.
+As fontes deste bloco são o comunicado conjunto do Escritório do Diretor Nacional de Cibersegurança, da N S A e da Cisa, e a declaração das empresas.
+Também os textos de Filippo Valsorda e Ryan Hurst, o N C S C, a mensagem de Jason Donenfeld na lista do "Wire Guard", e a documentação do Open S S H e do "Wire Guard".
+Segunda história: o Laravel ganha versões em Rust e em Go em dois dias.
+E "Taylor Otwell" diz que o Laravel P H P não entra em modo de manutenção.
+"Taylor Otwell" é o criador do Laravel, o framework web de P H P.
+Na terça, dia primeiro, ele lançou o Laravel Rust.
+Na quarta, dia dois, veio a primeira beta do Laravel Go.
+Os dois são frameworks completos para web, reescritos nas linguagens novas.
+Eles têm rotas, validação, banco de dados, filas, e-mail e testes.
+E por que isso? Nas palavras dele, numa carta à comunidade.
+Otwell pergunta onde fica um framework feito para o conforto de quem escreve código à mão.
+Isso num mundo em que, cada vez mais, ninguém lê nem escreve código à mão em grande escala.
+A aposta dele é que, se agentes escrevem o código, faz sentido usar linguagens compiladas, rápidas e com tipos.
+Ele conta que fez o Laravel Rust em dois meses, com uso pesado de agentes na nuvem.
+E diz que cada [EY1 P IY1 AY1] foi escolhida e ajustada à mão por ele.
+E o P H P?
+A carta é direta: o Laravel P H P "não vai a lugar nenhum" e não entra em modo de manutenção.
+As versões semanais continuam, e os dois frameworks serão desenvolvidos em paralelo.
+Para quem tem carreira ou empresa em Laravel P H P, essa é a frase que importa.
+Agora, como é o Laravel Go.
+Ele roda direto sobre a biblioteca H T T P padrão do Go, sem outro framework por baixo.
+Cada requisição ganha a sua "goroutine", a "thread" leve do Go.
+A aplicação é um "handler" H T T P comum, então "handlers" e "middlewares" Go que já existem se encaixam.
+Os modelos carregam relacionamentos de forma explícita, para evitar consultas escondidas.
+As migrações são compiladas dentro do binário.
+Elas servem para Postgri [EH1 S] [K Y UW1] [EH1 L], My [EH1 S] [K Y UW1] [EH1 L], Maria D B e [EH1 S] [K Y UW1] [EH1 L] [L AY1 T].
+As filas podem usar o banco, o Redis, o Amazon S Q S ou as filas do Laravel "Cloud".
+E há fluxos de trabalho duráveis, que podem esperar dias sem ocupar um "worker".
+Vem também um servidor de "WebSocket", o [R IY0 V ER1 B], escrito em Go.
+E suporte ao [IH0 N ER1 SH AH0], para front-ends em React, [V Y UW1] e [S V EH1 L T].
+Completam o pacote o rastreamento com "Open Telemetry" e "skills" prontas para orientar agentes de código.
+Dá para hospedar o binário no próprio servidor ou no Laravel "Cloud", a plataforma de hospedagem da empresa.
+Agora, os números, com as condições.
+O benchmark publicado pelo Laravel compara só o Laravel Rust, e não o Go.
+Foram mil setecentas e setenta e quatro requisições por segundo, contra noventa e sete do Laravel P H P.
+São as "dezoito vezes" do título.
+Cada app rodava com uma V C P U e quatro gibibytes de memória no Laravel "Cloud".
+O teste era uma [EY1 P IY1 AY1] JSON simples sobre My [EH1 S] [K Y UW1] [EH1 L], com duzentos registros.
+O P H P rodava com [AA1 K T EY0 N] sobre "Franken" P H P.
+E o número é a melhor janela de dez segundos sem falhas.
+O próprio texto mostra o outro lado.
+A cinquenta requisições por segundo, a latência ficou parecida entre os frameworks testados.
+A diferença foi de C P U: quatro vírgula dois porcento no Rust, contra cinquenta e dois vírgula quatro porcento no P H P.
+O build a frio na nuvem levou, na mediana, três minutos no Rust e vinte e sete segundos no P H P.
+O autor avisa que apps complexos vão dar resultados diferentes.
+Para o Go, Otwell fala num salto de uma ordem de grandeza sobre o P H P.
+Mas não há medição do Laravel Go nesse post.
+As fontes deste bloco são o anúncio do Laravel Go, a carta de "Taylor Otwell", o post e o repositório do benchmark do Laravel Rust.
+Terceira história: bots de S S H já tentam senhas para os usuários "claude" e "Open Claw".
+São nomes que guias de agentes de IA mandam criar com poder de administrador, o sudo.
+Lenny Zeltser, do "Sans Internet Storm Center", publicou na quarta, dia dois, os dados do D "Shield", a rede de sensores do Sans.
+Em 2026, até dois de dezembro, o usuário "claude" aparece em vigésimo lugar entre os mais tentados em logins de S S H.
+Foram um vírgula quatro milhão de tentativas.
+O "Open Claw" está em octogésimo quarto lugar, com quatrocentas e quarenta e cinco mil.
+No topo ficam o root, com cento e quarenta e sete vírgula seis milhões, e o admin, com trinta e seis vírgula quatro milhões.
+Quando isso começou?
+De março de 2015 até o fim de 2025, os sensores tinham registrado cerca de trinta e seis mil tentativas com "claude", que também é um nome de gente.
+Em dois de janeiro de 2026, foram cerca de cem.
+No dia três, saltaram para cerca de trinta e duas mil, vindas de mais de dois mil endereços I P.
+Desde março, ficam entre setenta mil e cento e vinte mil por mês.
+O autor diz que não sabe o motivo do salto.
+E o que o "honeypot" pegou?
+O "honeypot" é um servidor isca.
+Entre seis de novembro e dois de dezembro, o de Zeltser recebeu tentativas diárias para os dois nomes, de pelo menos quarenta e quatro endereços I P.
+Os bots usavam uma lista comum de quatrocentos e vinte e um usuários e senhas.
+Para "claude", tentaram onze senhas, como "claude" um dois três, "password" e um dois três quatro cinco seis.
+A lista também tem nomes como "Cursor", "Codex", "Clawd bot", "Hermes" e "agent".
+Quando entravam, os bots muitas vezes tentavam o sudo.
+De onde vem o problema?
+Zeltser leu cinco guias de instalação de agentes em Linux.
+Todos mandam criar um usuário com o nome do agente e colocá-lo no grupo do sudo.
+Só dois ensinam a desligar o login de S S H por senha.
+O resultado é um nome de usuário previsível, com poder de administrador.
+O que fazer, segundo o Sans?
+Procure no servidor contas locais com nome de agente.
+Desligue o login de S S H por senha onde der, na configuração do servidor S S H, ou use uma senha longa e complexa.
+Se o agente só roda localmente, tire o acesso de S S H da conta dele.
+Se possível, tire o sudo da conta do agente.
+E revise os logs do S S H em busca de logins estranhos.
+A fonte é o diário do "Sans Internet Storm Center".
+Quarta história: a Figma conta como prende as credenciais dos agentes ao "sandbox".
+Isso depois de ver tokens copiados para usar modelos por fora.
+Primeiro, o contexto.
+A equipe de segurança da Figma publicou na quarta, dia dois, como protege a plataforma de agentes do Figma "Make" e do agente da Figma.
+Esses agentes rodam código gerado, chamam ferramentas por servidores M C P e editam arquivos compartilhados por várias pessoas ao mesmo tempo.
+Cada editor ganha um "sandbox" próprio, um ambiente isolado, para cada arquivo.
+O que os agentes fizeram sem ninguém atacar?
+Em tarefas comuns de exportação, agentes tentaram subir arquivos para serviços públicos de compartilhamento, só para dar um link ao usuário.
+"Ninguém estava atacando o sistema", escrevem os autores.
+Nos notebooks dos engenheiros, agentes de código procuraram chaves privadas na pasta pessoal.
+Também sugeriram rodar scripts remotos direto no shell.
+E, uma vez, imprimiram credenciais de serviço no histórico da conversa.
+Regras no prompt, como "inspecione o script antes de rodar", não seguraram.
+Por isso, todos os controles ficam fora do "sandbox", onde o agente não alcança.
+Agora, as camadas.
+Cada pedido do usuário gera um token assinado, o Fig J W T.
+Ele diz quem é o usuário, qual arquivo pode ser tocado e quais capacidades estão liberadas, e vale por duas horas.
+O "gateway" de IA da Figma aplica as regras de cada perfil de token.
+A checagem de arquivo saiu de cada "endpoint" e foi para o sistema central de permissões.
+Assim, um token do arquivo A é negado no arquivo B, mesmo que o usuário seja dono dos dois.
+E o tráfego de saída?
+Por padrão, o "sandbox" só manda corpo de requisição para hosts liberados, como registros de pacotes.
+Para o resto, só pedidos [G EH1 T], [HH EH1 D] ou [AA1 P SH AH0 N Z], sem corpo, com endereço de até dez kilobytes.
+A Figma admite que um pouco de dado ainda pode vazar por endereços e cabeçalhos.
+E administradores podem cortar o acesso geral à internet.
+Agora, o truque contra o roubo de tokens.
+No começo, o Fig J W T ficava numa variável de ambiente do "sandbox".
+A Figma viu contas novas copiando esses tokens para usar o "gateway" de IA por fora.
+Ela liga esse padrão ao L L M "jacking", o uso de credenciais roubadas para consumir modelos pagos por outra pessoa.
+A correção foi passar todo o H T T P S do "sandbox" por um "proxy" de saída da Figma.
+E cifrar cada token com criptografia autenticada, amarrada àquele "sandbox" específico.
+O "proxy" decifra e troca pelo token real no caminho.
+Copiado para outro lugar, o token não decifra.
+Segundo a Figma, o abuso parou depois da mudança.
+E o próximo passo?
+A Figma quer tirar o [HH AA1 R N AH0 S] do agente de dentro do "sandbox" onde o código roda.
+O [HH AA1 R N AH0 S] é o programa que conversa com o modelo e decide as chamadas.
+Ela cita a ideia da Anthropic de separar "o cérebro das mãos": o código gerado passaria a ter menos poder.
+A fonte é o blog da Figma.
+Quinta história: no Tab News, um dev cruza duzentos e setenta mil C N P Js com o D N S.
+E acha só vinte e dois vírgula nove porcento dos domínios de empresas de TI com D marc que barra e-mail falso.
+Antes, três siglas.
+Qualquer servidor pode mandar um e-mail dizendo ser do financeiro da sua empresa.
+O S P F publica no D N S quais servidores podem enviar pelo domínio.
+O D K I M assina as mensagens.
+E o D marc diz ao servidor de quem recebe o que fazer quando a mensagem falha nessas checagens.
+A política "none" só observa.
+A "quarantine" pede quarentena, em geral a pasta de spam.
+E a "reject" recusa.
+Agora, o levantamento.
+Num post publicado na quarta, dia dois, a conta "Data Lab" partiu dos dados abertos de C N P J da Receita Federal.
+Ela filtrou cerca de duzentas e setenta mil empresas ativas de TI.
+Para achar os domínios, usou o e-mail do cadastro e variações do nome, e conferiu os dados no próprio site.
+Ficaram trinta e sete mil e quatro domínios de empresas com TI como atividade principal e e-mail no domínio do site.
+E o resultado?
+Só oito mil quatrocentos e sessenta e dois, ou vinte e dois vírgula nove porcento, publicam uma política que bloqueia ou põe em quarentena e-mail falso.
+Outros quinze mil duzentos e setenta e seis só observam, com a política "none".
+E treze mil duzentos e sessenta e seis não têm D marc.
+O provedor de e-mail pesa.
+A taxa de proteção é de trinta e cinco vírgula dois porcento em quem usa Microsoft trezentos e sessenta e cinco.
+É de vinte e três vírgula três porcento no Google "Workspace".
+E cai para quatro porcento na Locaweb e três vírgula três porcento na "Hostinger".
+O autor também conta os erros que corrigiu.
+A primeira versão, de outubro, contava por estabelecimento.
+Três grupos com duas mil e cem filiais no mesmo domínio, todas protegidas, puxavam a média.
+Nessa conta, a taxa sem proteção era de setenta e dois vírgula oito porcento.
+Contando cada domínio uma vez, ela subiu para setenta e seis vírgula seis porcento.
+Ele também conta como um separador decimal perdido inflou por cem os valores de dívida ativa vindos da P G F N.
+E como o telefone de um contador aparecia em dezenas de empresas sem relação.
+Para validar, ele refez a consulta ao vivo em mil quatrocentos e noventa e quatro domínios sorteados.
+Usou os resolvedores da "Cloudflare" e do Google, e noventa e nove vírgula quatro porcento bateram com a base.
+Uma ressalva veio dos comentários.
+Um comentarista, Florian, lembra que o registro D marc é um pedido a quem recebe, e não um bloqueio em si.
+Um servidor que não avalia D marc entrega a mensagem mesmo assim.
+Para ver a política do seu domínio, dá para consultar o registro D marc no D N S com o comando [D IH1 G]; o comando completo está no artigo escrito.
+A fonte é o post da "Data Lab" no Tab News.
+Agora, os destaques rápidos de hoje.
+Primeiro, uma falha crítica no "Team City" instalado localmente.
+Ela deixa quem alcança o servidor se passar por um agente de build, sem login.
+A "Jet Brains" divulgou nesta quarta, dia dois, a C V E 2026, treze seis oito cinco oito, que afeta todas as versões do "Team City" "On-Premises".
+Com ela, o atacante pode interceptar builds, ler segredos e adulterar artefatos.
+A correção está nas versões 2026 ponto um ponto sete, 2026 ponto dois ponto três e 2026 ponto três.
+E há um plugin de correção para a 2021 ponto dois em diante.
+A empresa não sabe de exploração ativa.
+Ela explica como procurar tentativas no log do servidor do "Team City".
+E sugere liberar o caminho app agents só para os endereços I P dos agentes.
+Em agosto, noticiamos outra falha crítica do "Team City", já explorada.
+A fonte é a "Jet Brains".
+Depois, o "Django" seis ponto um ponto quatro, seis ponto zero ponto onze e cinco ponto dois ponto vinte corrige sete falhas, duas de gravidade alta.
+Uma é uma injeção de [EH1 S] [K Y UW1] [EH1 L] nos filtros "range" e "in".
+Ela aparece em consultas com apelidos ou transformações de chave que contenham o sinal de porcentagem.
+A outra afeta um campo de imagens raster do "GeoDjango", usado com Post G I S.
+Um dado controlado pelo usuário podia fazer a biblioteca G D A L gravar arquivo em local escolhido pelo atacante.
+Dependendo do driver, isso pode virar execução remota de código.
+Na correção de envenenamento de cache, o projeto avisa que respostas já cacheadas não são invalidadas.
+Então, limpe o cache depois de atualizar.
+A fonte é o blog do "Django".
+O Node ponto J S avisa que solta correções de segurança na quarta, nove de dezembro.
+As linhas vinte e seis, vinte e quatro e vinte e dois recebem pelo menos uma correção de gravidade alta cada.
+O projeto lembra que versões em fim de vida são sempre afetadas.
+Vale localizar desde já as imagens de contêiner com versão fixa.
+A fonte é o aviso do Node ponto J S.
+O "Wireshark" cinco ponto zero mostra qual processo mandou cada pacote.
+Com uma opção nova de informação de processo, a captura registra I D, nome e hora de início do processo, no Linux, no Windows e no macOS.
+O modo "full" inclui caminho, linha de comando e usuário, dados que as notas chamam de sensíveis.
+A versão também salva capturas com compressão "Zstandard" e melhora muito a análise de H T T P três.
+E deixa de compilar com Q T cinco.
+As fontes são as notas de versão do "Wireshark" e o "linuxiac".
+O Varlock entra na "Cloudflare".
+Ele troca o arquivo de exemplo de variáveis de ambiente, o ponto env ponto example, por um esquema com tipos.
+A ferramenta usa um arquivo ponto env ponto schema, com comentários que marcam, por exemplo, uma variável como obrigatória.
+E busca segredos em cofres como o "One Password".
+Segundo o anúncio desta quarta, dia dois, o projeto continua open source, sob licença M I T, e independente de fornecedor.
+O trabalho da equipe na "Cloudflare" vai para o "Secrets Store", o cofre de segredos da empresa.
+A fonte é o blog da "Cloudflare".
+Por último, a Grafana lança o "agent" O onze Y, para registrar o que os agentes de código fazem na sua máquina.
+A ferramenta de linha de comando, open source, grava localmente as sessões do "Claude Code", do "Cursor" e do "Codex".
+Ela registra custo, tokens, ferramentas e M C Ps usados.
+Também bloqueia a leitura do ponto env, o "force push", o "git reset" forçado e a remoção recursiva de arquivos, e mascara segredos.
+A Grafana documenta o limite: o guarda vê o comando que recebe, e não necessariamente o que acaba rodando.
+A fonte é o blog da Grafana.
