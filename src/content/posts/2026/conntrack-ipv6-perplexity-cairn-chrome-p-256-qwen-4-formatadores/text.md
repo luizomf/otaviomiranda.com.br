@@ -4,6 +4,7 @@ description: 'Um byte truncado na remontagem de fragmentos IPv6 faz o firewall d
 date: '2026-12-04T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/conntrack-ipv6-perplexity-cairn-chrome-p-256-qwen-4-formatadores.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/conntrack-ipv6-perplexity-cairn-chrome-p-256-qwen-4-formatadores/final.opus'
 ---
 
 ![Muro de tijolos de massinha cinza com um pacote vermelho escrito IPV6 passando por uma fresta iluminada](./images/conntrack-ipv6-perplexity-cairn-chrome-p-256-qwen-4-formatadores.jpg)
