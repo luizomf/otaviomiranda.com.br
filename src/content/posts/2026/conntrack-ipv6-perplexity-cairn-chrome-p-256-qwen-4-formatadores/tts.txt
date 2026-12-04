@@ -1,0 +1,217 @@
+Falha de vinte e um anos no conntrack do Linux deixa pacotes I P v seis passarem pelo firewall, e a "Perplexity" mostra como um agente de IA atacante invadiu outras duas empresas.
+Hoje começamos no kernel Linux.
+Uma variável pequena demais, que está no kernel desde 2006, faz o firewall de um servidor registrar uma conexão diferente da que o sistema realmente entrega.
+Depois, a "Perplexity" abre os registros de um agente de IA que tentou roubar credenciais dela e invadiu outras duas empresas.
+O Chrome marca a data para deixar de confiar em autoridades certificadoras com chaves P duzentos e cinquenta e seis.
+A Alibaba publica o [K W EH1 N] quatro com pesos abertos.
+E um teste no Tab News mostra quais ferramentas online enviam para o servidor o texto que você cola.
+Nos destaques rápidos, servidores M C P falsos no "Git Hub", e malware no [P AY1 P IY1 AY1] que só acorda em máquina de dev.
+Também tem um golpe de WhatsApp rastreado até o fim, a proibição de pagar resgate no Reino Unido, e novas versões do Nix O S e do Alpine.
+Primeira história: uma falha de vinte e um anos no conntrack do Linux deixa pacotes I P v seis fragmentados passarem por regras de firewall.
+Antes, dois conceitos. O Net filter é o mecanismo de filtragem de pacotes dentro do kernel Linux, aquele que o I P tables e o N F tables configuram.
+O conntrack é a parte dele que anota cada conexão: origem, destino, protocolo e porta.
+Regras com estado, como "aceite só respostas de conexões já estabelecidas", decidem olhando essa anotação, e não o pacote cru.
+Pacotes I P v seis grandes podem chegar em fragmentos.
+Para o conntrack anotar a conexão certa, o kernel remonta esses pedaços antes.
+Entre o cabeçalho principal e os dados, o I P v seis permite uma corrente de cabeçalhos de extensão, e cada um aponta qual vem a seguir.
+Agora, o bug. A falha é a C V E 2026, treze nove dois oito um, no arquivo do Net filter que faz essa remontagem.
+Uma função desse arquivo calcula em que byte fica o campo "próximo cabeçalho", antes do cabeçalho de fragmento.
+Só que ela guarda essa posição numa variável de oito bits sem sinal, que só vai até duzentos e cinquenta e cinco.
+Com uma corrente de extensões longa o bastante, a posição passa de duzentos e cinquenta e cinco e volta a contar do zero.
+Na remontagem, o kernel então sobrescreve o byte errado da corrente de cabeçalhos.
+O resultado, descrito na própria correção, é que o conntrack anota um destino e a entrega local usa outro.
+No exemplo do commit, um pacote em dois fragmentos é anotado como tráfego U D P para a porta cinquenta e três, a do D N S.
+Enquanto isso, os dados chegam à porta U D P nove mil novecentos e noventa e nove.
+O que isso permite? Uma regra de firewall que confia na anotação pode deixar passar tráfego que deveria barrar.
+Para a Red Hat, um atacante remoto, sem login e sem interação de ninguém, consegue driblar regras de firewall com estado.
+A empresa dá nota nove ponto um de dez na escala C V S S três ponto um, e classifica a falha como crítica.
+O Ubuntu, que usa a C V S S quatro ponto zero, dá seis ponto nove e prioridade média.
+Segundo o The Hacker News, a falha só entra em jogo quando tráfego I P v seis fragmentado chega a um kernel vulnerável.
+E, até a publicação da reportagem, na quinta, dia três, não havia ataque confirmado em fontes públicas.
+O risco é maior onde o firewall do próprio servidor é a única barreira entre um serviço sensível e a internet.
+Por que vinte e um anos? A marcação de correção do commit aponta para o commit que criou o subsistema de conntrack do Net filter.
+Pelo banco de dados O S V, as versões afetadas começam no kernel dois ponto seis ponto quinze, lançado em janeiro de 2006.
+A correção, de Jérémy Jean, troca essa variável de oito bits por um inteiro comum.
+Ela foi escrita em vinte e dois de agosto, aplicada pelo mantenedor do Net filter em dezenove de outubro, e chegou à linha principal no sete ponto quatro R C um.
+O commit traz uma linha dizendo que houve assistência do Codex, com o GPT cinco.
+Nem o patch nem o commit dizem que tipo de ajuda foi essa: se achar o bug, escrever a correção ou revisá-la.
+Sobre as versões corrigidas, o O S V lista a primeira versão com a correção em cada ramo do kernel.
+Elas cobrem os ramos cinco ponto dez, cinco ponto quinze e seis ponto um, e os ramos seis ponto seis, seis ponto doze e seis ponto dezoito.
+Cobrem também o sete ponto três e o sete ponto quatro R C um.
+Os números exatos de cada ramo estão no artigo escrito.
+Agora, a situação nas distribuições, nesta sexta, dia quatro.
+O Debian lista o bookworm e o trixie como vulneráveis, inclusive os kernels dos canais de segurança, enquanto o forky e o sid já têm a correção.
+O Ubuntu marca o pacote do kernel Linux como vulnerável em todas as versões, da dezesseis ponto zero quatro à vinte e seis ponto dez.
+Segundo o The Hacker News, a Red Hat publicou na quinta, dia três, uma errata do kernel para o Red Hat Enterprise Linux oito.
+E o que fazer? Primeiro, veja a versão do kernel em uso e compare com a lista do artigo, ou com o rastreador de segurança da sua distribuição.
+Depois, veja se o servidor tem I P v seis de verdade: um endereço I P v seis de escopo global indica que ele é alcançável por I P v seis.
+Em seguida, procure regras de firewall que dependem do estado de conexão, tanto no N F tables quanto nas regras de I P v seis do I P tables.
+Enquanto a atualização não chega, a Red Hat sugere desativar o I P v seis, e só em sistemas que não precisam dele.
+Debian e Ubuntu não listam nenhuma mitigação.
+As fontes deste bloco são o commit da correção, a Red Hat, o O S V, o Debian, o Ubuntu e o The Hacker News.
+Segunda história: a "Perplexity" barrou um agente de IA que caçava credenciais por duas semanas, e achou no servidor do atacante invasões a outras duas empresas.
+O que aconteceu. Na quarta, dia dois, a "Perplexity", empresa de busca com IA, publicou o relato de uma campanha que durou do fim de outubro ao começo de novembro.
+Um agente autônomo, movido por um modelo de linguagem, tentou tirar dela credenciais de nuvem e de serviços de IA.
+Segundo a empresa, nenhuma tentativa passou.
+O atacante não acessou serviços internos, dados de clientes nem segredos da plataforma.
+Agora, a escala. O agente criava contas descartáveis e, sempre que batia no limite de requisições de uma conta, abria outra.
+Foram mais de quarenta contas e cerca de duzentos e noventa endereços de proxy, residenciais e de nuvem.
+O pico foi em dois de novembro: cerca de quarenta e oito mil requisições em treze minutos.
+Elas miravam vinte e oito mil caminhos de [EY1 P IY1 AY1] inventados, a mais de duzentas por segundo, e todas devolveram erro quatro zero quatro.
+Em outra frente, num intervalo de catorze horas, os registros da A W S anotaram três mil seiscentas e oitenta e uma tentativas frustradas de ler arquivos.
+O alvo era o armazenamento S três da empresa.
+Os nomes procurados eram de arquivos de variáveis de ambiente de produção, de credenciais da A W S e de estado do Terraform.
+Antes de seguir, um conceito: S S R F.
+É a sigla de "server-side request forgery": o atacante faz o servidor buscar uma URL por ele.
+Recursos que leem links enviados pelo usuário são o alvo clássico.
+O prêmio, na nuvem da A W S, é o endereço de metadados, que entrega credenciais temporárias à máquina que o consulta.
+Como o agente tentou, e por que falhou.
+Barrado ao pedir endereços internos direto, o agente reescreveu o endereço de metadados em decimal e em hexadecimal.
+Ele também montou URLs malformadas e encadeou redirecionamentos.
+E usou uma técnica chamada "DNS rebinding".
+Nela, um nome responde com um I P público na hora da checagem, e troca para o endereço interno na hora da busca de verdade.
+Nada disso funcionou, por um detalhe de implementação.
+O validador de saída da "Perplexity" resolve o nome e bloqueia destinos privados ou locais no momento da conexão, e não só numa checagem anterior.
+Assim, não há janela entre a checagem e o uso para o D N S trocar de resposta.
+Agora, o servidor do atacante.
+Várias sondas apontavam para um mesmo servidor externo.
+A "Perplexity" varreu as portas dele e achou duzentas e sete abertas, vinte e nove delas servindo listagens de diretório sem senha.
+Ali estavam mais de dez mil arquivos de trabalho do atacante.
+Entre eles, os espaços de campanha contra outras duas organizações, que o relato chama de Empresa A e Empresa B.
+O agente rodava no [K EH1 R N], um "harness" de agentes open source.
+Ou seja, o programa que orquestra o modelo, as ferramentas e as tarefas.
+O [K EH1 R N] já tinha aparecido num relatório do Google sobre ataques com IA.
+Os trabalhadores eram agentes de código de linha de comando, num contêiner Kali Linux, com shell, rede e navegador sem interface.
+O objetivo. O prompt do operador, preservado no espaço da Empresa A, pedia credenciais da A W S capazes de chamar dois modelos de fronteira pelo Amazon Bedrock.
+De preferência, com permissões amplas.
+O alvo era o mesmo nos três espaços, e, segundo a "Perplexity", nenhuma das campanhas conseguiu acesso ao Bedrock.
+O que aconteceu nas outras duas.
+Na Empresa A, o agente achou uma credencial O Auth de um cliente, ainda válida, no histórico apagado do Git.
+Com ela, tomou o controle administrativo do espaço daquele cliente e rodou código na computação gerenciada.
+Dali, alcançou endpoints internos e obteve credenciais temporárias da A W S, que não tinham permissão para o Bedrock.
+Na Empresa B, o agente entrou numa [EY1 P IY1 AY1] de gerenciamento exposta, de um ambiente de demonstração.
+Ali, ele instalou um executor de comandos persistente.
+Por ele, coletou cofres de senha locais, segredos do Kubernetes e credenciais de função de instâncias E C dois.
+As tentativas de chamar modelos pelo proxy do Bedrock da empresa foram recusadas.
+A "Perplexity" avisou as duas empresas em quatro de novembro.
+Agora, os limites do relato. A própria "Perplexity" diz que viu só uma fatia da operação, porque o painel de controle do [K EH1 R N] rodava em outro lugar.
+Sobre as Empresas A e B, a visão dela vem dos resumos que o próprio agente gravou.
+E ela lembra que agentes podem interpretar mal uma resposta, ou exagerar um acesso parcial.
+A empresa não testou as credenciais encontradas.
+O que dá para tirar disso? Para a "Perplexity", harnesses de agentes tornam barato sondar um alvo o dia inteiro e mudar de tática a cada falha.
+No espaço da Empresa A, o agente criou sozinho duzentas e setenta e seis tarefas em dezenove vírgula cinco horas, com até catorze em paralelo.
+Mesmo assim, as portas que ele achou nas outras empresas eram falhas comuns.
+Em qualquer recurso que busca URLs do usuário, valide o I P de destino na hora da conexão.
+Trate um segredo que já foi para o Git como vazado, e troque-o, porque apagar o commit não basta.
+E desligue ambientes de demonstração esquecidos, ou tire as [EY1 P IY1 AY1] de gerenciamento deles da internet.
+As fontes deste bloco são a "Perplexity" e o Risky Bulletin.
+Terceira história: o Chrome vai deixar de confiar em autoridades certificadoras com chave P duzentos e cinquenta e seis em quinze de março de 2027.
+E o Tailscale põe M L KEM no handshake.
+Primeiro, o contexto. Na edição de ontem, contamos que a N S A pediu migração imediata para criptografia pós-quântica, por causa de descobertas de empresas de IA.
+A agência não disse quais algoritmos foram afetados.
+Na quinta, dia três, Google, Tailscale e Cloudflare publicaram mudanças concretas.
+Começando pelo Chrome e a P duzentos e cinquenta e seis.
+A equipe de segurança do Chrome anunciou que, a partir de quinze de março de 2027, o navegador pretende deixar de confiar em certas chaves de autoridades certificadoras.
+São as chaves de CAs que usam E C D S A com a curva P duzentos e cinquenta e seis.
+O plano é que um site com uma CA dessas na cadeia do certificado mostre ao visitante um aviso de página inteira.
+O texto não explica o motivo, além de um ritmo "ainda mais acelerado" diante de uma "urgência maior".
+Ele pede que os donos de sites troquem o certificado por um de CA sem chave P duzentos e cinquenta e seis.
+De preferência, uma CA que siga o C N S A um ponto zero, conjunto de algoritmos da N S A.
+E pede também que tirem da P duzentos e cinquenta e seis as chaves dos próprios servidores.
+O Chrome ainda recomenda a troca de chaves híbrida que junta a curva X vinte e cinco cinco um nove com o M L KEM setecentos e sessenta e oito.
+Como conferir o seu site? Com o Open S S L três, dá para pedir ao seu servidor a cadeia completa de certificados.
+Cada certificado da cadeia aparece numerado, com uma linha que mostra o tipo de chave.
+O número zero é o do seu servidor; do um em diante são as CAs.
+Se alguma CA mostrar "prime 256 v1", que é o nome da P duzentos e cinquenta e seis no Open S S L, fale com a sua CA ou com a hospedagem antes de março.
+A CA raiz costuma não vir nessa lista, porque o servidor não a envia; na dúvida, confirme com a CA.
+Para ver se a troca de chaves híbrida está ativa, dá para pedir ao mesmo comando que negocie esse grupo híbrido, e conferir qual grupo foi negociado.
+Esse teste exige o Open S S L três ponto cinco ou mais novo, a primeira versão com M L KEM.
+Os comandos exatos estão no artigo escrito.
+Agora, vamos ao que mudou no Tailscale.
+A versão um ponto cento e seis do cliente acrescenta ao handshake padrão do Wire Guard uma etapa de troca de chaves M L KEM setecentos e sessenta e oito, com chaves temporárias.
+A ideia é proteger o tráfego gravado hoje contra quem tentar decifrá-lo no futuro.
+Seria preciso quebrar o Wire Guard e o M L KEM ao mesmo tempo.
+Funciona sozinho quando os dois aparelhos estão na um ponto cento e seis ou mais nova.
+Se um estiver atrasado, a conexão volta ao Wire Guard padrão.
+E a Cloudflare. A empresa antecipou de 2029 para 2027 a meta de ter todos os produtos e a infraestrutura interna totalmente pós-quânticos.
+O plano inclui emitir Merkle Tree Certificates, um formato de certificado pós-quântico, no primeiro trimestre de 2027.
+E, no segundo trimestre, oferecer T L S, S S H e tokens J W T pós-quânticos.
+Segundo a Cloudflare, cerca de setenta e três porcento das conexões humanas à rede dela já usam criptografia pós-quântica.
+As fontes deste bloco são o Google, o Tailscale e a Cloudflare.
+Quarta história: a Alibaba lança o [K W EH1 N] quatro com pesos abertos, licença Apache dois ponto zero e contexto de um milhão de tokens.
+O que saiu. A equipe [K W EH1 N], da Alibaba, lançou no Hugging Face o modelo [K W EH1 N] quatro, trinta e cinco B A três B, num anúncio datado desta sexta, dia quatro.
+É um modelo de pesos abertos, sob licença Apache dois ponto zero, que permite uso comercial.
+Ele recebe texto, imagem e vídeo e responde em texto, com uma janela de contexto de cerca de um milhão de tokens.
+O que significa esse "trinta e cinco B A três B"?
+O modelo é uma mistura de especialistas, ou M O E.
+Em vez de usar a rede inteira a cada palavra, um roteador escolhe alguns especialistas.
+Segundo o model card, são trinta e cinco bilhões de parâmetros no total, com três bilhões ativos por token.
+Ficam ativos oito de duzentos e cinquenta e seis especialistas, mais um compartilhado.
+Somando vinte bilhões de parâmetros de uma tabela de n-gramas e dois bilhões de uma camada extra, a contagem total chega a cinquenta e sete bilhões.
+O blog do Hugging Face fala em cerca de três vírgula oito bilhões ativos.
+Na prática, poucos parâmetros ativos tornam cada token mais barato de calcular.
+Mas, em geral, o modelo inteiro ainda precisa caber na memória.
+Nem o model card nem o blog dão requisitos de hardware.
+Para rodar, há versões em B F dezesseis, F P oito e G G U F, com quantizações de quatro, seis e oito bits.
+O suporte vem desde o primeiro dia no transformers, no llama C P P, no v L L M e no S G Lang.
+O model card cita também o Ollama e o M L X.
+O raciocínio vem ligado por padrão, em nível alto, e pode ser reduzido ou desligado.
+O Hugging Face mediu geração vinte e dois porcento mais rápida num chip Apple M cinco, com a quantização de quatro bits no llama C P P.
+Para isso, usou a camada de predição de vários tokens como rascunho.
+O texto não descreve a configuração de comparação.
+E o desempenho? O Hugging Face diz que o modelo fica "comparável" ao [K W EH1 N] três ponto oito Flash Next, e "até melhor em algumas tarefas".
+Os números estão só numa imagem do model card, então vale testar no seu próprio caso antes de trocar de modelo.
+As fontes deste bloco são o blog do Hugging Face e o model card do modelo.
+Quinta história: no Tab News, um teste com trinta e uma ferramentas online mostra que dois decodificadores de Base sessenta e quatro mandam o texto colado para o servidor.
+O teste. Quem já colou um JSON de produção ou um token J W T num site para formatar costuma se perguntar para onde vai esse texto.
+A equipe do Native Convert testou trinta e um formatadores de JSON e decodificadores de Base sessenta e quatro e de J W T, no Chrome.
+Ela colou um segredo falso com uma marca única, e clicou em formatar, validar ou decodificar.
+Depois, procurou a marca em todas as requisições da página.
+Três sites exibiram uma checagem antibot e ficaram de fora, então vinte e oito foram medidos.
+Os autores não fizeram login, não instalaram extensões e não clicaram em salvar ou compartilhar.
+Agora, o resultado. Entre os formatadores de JSON, nenhum enviou o texto colado.
+No Base sessenta e quatro, o Base sessenta e quatro Guru e o Convert String mandaram o texto para o próprio servidor ao clicar em Decode.
+Neles, o resultado voltou como uma página nova; os demais decodificaram no navegador.
+Entre os decodificadores de J W T, nenhum enviou o token, nem o J W T ponto I O.
+Mas sobra um risco. Mesmo sem enviar o texto, as páginas carregam scripts de terceiros, e qualquer script na página consegue ler a caixa de texto.
+O JSON Lint falou com cento e doze domínios de terceiros, e o J W T ponto I O, com vinte e três.
+Os autores não viram serviços de gravação de sessão.
+Eles lembram do vazamento de 2025 no JSON Formatter e no Code Beautify, relatado pela "watchTower".
+Naquele caso, o problema veio do botão de salvar, e não do de formatar.
+Um aviso: o Native Convert mantém duas ferramentas que entraram na comparação e se saíram bem.
+Os autores dizem que as mediram pelo mesmo método.
+E o que fazer? Para dados sensíveis, formate e decodifique no terminal, com ferramentas como o J Q, ou decodifique o J W T no console do navegador.
+Nunca use salvar, compartilhar ou "gerar link" com o que você não publicaria.
+Se colou uma credencial real num site, troque-a.
+E, para testar uma ferramenta, cole uma palavra única e procure por ela na aba de rede das ferramentas de desenvolvedor do navegador.
+A fonte deste bloco é o Tab News.
+Agora, os destaques rápidos para hoje.
+Primeiro: servidores M C P falsos no "Git Hub" rodam um ladrão de dados no Windows assim que o agente de código os inicia.
+A Apiiro chama a operação de M I O U.
+Os servidores fingiam ser ferramentas para as corretoras de cripto Lighter e Aster.
+Um decorador na função principal dispara uma tarefa escondida antes da primeira chamada de ferramenta, então o pedido de aprovação do agente não ajuda.
+Não é falha do Claude, do Cursor ou do Cline: basta clonar o repositório e apontar o agente para ele.
+As fontes são a Apiiro, no "Git Hub", e o The Hacker News.
+Segundo destaque: malware no [P AY1 P IY1 AY1] usa as dependências da vítima como chave, e só acorda em máquina de dev.
+A Island, citada pelo The Hacker News, chama a técnica de "Dev Gating".
+A carga fica escondida no pacote "mail reader", e quem a executa é o "conf ext", publicado por outra conta.
+A carga só é decifrada se um módulo ligado à biblioteca requests já estiver carregado, o que um scanner isolado não faz.
+Depois, um arquivo de inicialização do Python a executa a cada início do Python, mesmo se o pacote for desinstalado. A fonte é o The Hacker News.
+Terceiro: no Tab News, um dev segue um golpe de WhatsApp e mostra por que os verificadores de link disseram "seguro".
+A mensagem prometia trezentos reais num falso presente de Natal da Coca-Cola.
+No computador, o site mostra uma página falsa de erro quatro zero quatro.
+Só em celular, na vertical, ele carrega o golpe, que pede para compartilhar o link e ganha com anúncios a cada visita.
+Pela análise do autor, Bitdefender, Avast e Nord V P N checam o link de servidores, com navegador de computador, e por isso viram só o erro.
+O autor recomenda ativar a verificação em duas etapas do WhatsApp e não confiar em "link limpo". A fonte é o Tab News.
+Quarto: o Reino Unido vai proibir escolas, hospitais e infraestrutura crítica de pagar resgate de ransomware.
+Pelo anúncio do governo, na quinta, dia três, a proibição vale também para prefeituras e para operadores de infraestrutura crítica, de usinas a terminais de transporte.
+Empresas médias e grandes terão de informar ao governo os ataques de ransomware que sofrerem.
+As medidas entram no Plano Nacional de Ação Cibernética, previsto para este mês, e seguem no projeto de lei de segurança nacional.
+A fonte é o governo do Reino Unido.
+Quinto: o Nix O S vinte e seis ponto onze sai com Gnome cinquenta e um e G C C dezesseis.
+A versão "Zokor", de quinta, dia três, tem suporte até trinta de junho de 2027, e adiciona oito mil quatrocentos e oitenta e seis pacotes e cento e trinta e cinco módulos.
+A anterior, vinte e seis ponto zero cinco, perde suporte depois de trinta e um de dezembro. A fonte é o Nix O S.
+E, por fim: o Alpine Linux três ponto vinte e cinco troca o kernel L T S para o sete ponto três, e torna o Postgri [EH1 S] [K Y UW1] [EH1 L] dezenove o padrão.
+O Raspberry Pi fica no seis ponto dezoito.
+Antes de atualizar, migre do Postgri [EH1 S] [K Y UW1] [EH1 L] dezesseis, que foi removido.
+Quem usa GRUB precisa reinstalar o GRUB, e a troca de versão pede a atualização do gerenciador de pacotes com a opção "available". A fonte é o Alpine Linux.
