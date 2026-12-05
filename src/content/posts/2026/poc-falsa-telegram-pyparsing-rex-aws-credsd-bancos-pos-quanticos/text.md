@@ -4,6 +4,7 @@ description: 'Um repositório no GitHub promete exploit para uma CVE que não ex
 date: '2026-12-05T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/poc-falsa-telegram-pyparsing-rex-aws-credsd-bancos-pos-quanticos.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/poc-falsa-telegram-pyparsing-rex-aws-credsd-bancos-pos-quanticos/final.opus'
 ---
 
 ![Caixa de papelão vista de cima sobre fundo azul, com uma etiqueta "pyparsing" colada torta por cima de outra etiqueta vermelha escondida](./images/poc-falsa-telegram-pyparsing-rex-aws-credsd-bancos-pos-quanticos.jpg)
