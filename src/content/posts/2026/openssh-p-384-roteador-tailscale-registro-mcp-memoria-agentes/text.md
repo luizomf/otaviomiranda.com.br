@@ -4,6 +4,7 @@ description: 'O ssh-keygen vai deixar de gerar Ed25519 por padrão e o OpenSSH g
 date: '2026-12-06T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/openssh-p-384-roteador-tailscale-registro-mcp-memoria-agentes.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/openssh-p-384-roteador-tailscale-registro-mcp-memoria-agentes/final.opus'
 ---
 ![Chave estilizada de papel recortado em camadas brancas e magenta sobre fundo rosa, com o rótulo "P-384" na cabeça da chave](./images/openssh-p-384-roteador-tailscale-registro-mcp-memoria-agentes.jpg)
 
