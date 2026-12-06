@@ -1,0 +1,233 @@
+Open S S H troca a chave padrão do Ed dois cinco cinco um nove para a P trezentos e oitenta e quatro.
+Enquanto isso, Open A I e Anthropic confirmam fraquezas em criptografia, e um roteador cinco G usado chega ligado à rede "Tail Scale" de um estranho.
+Hoje começamos por uma mudança que afeta qualquer script que gere chaves S S H.
+O S S H keygen vai deixar de criar chaves Ed dois cinco cinco um nove por padrão.
+Ela chega no fim de semana em que Open A I e Anthropic confirmam, juntas, que acharam fraquezas na matemática de parte da criptografia da internet.
+Depois, um comprador descobre que o roteador cinco G usado que comprou estava numa rede "Tail Scale" de um estranho, com o sobrenome dele no nome.
+No Tab News, um dev baixa o registro oficial do M C P inteiro para ver o que os servidores pedem de quem instala.
+E um estudo testa se agentes de IA lembram melhor com sistemas de memória ou consultando o próprio histórico.
+Nos destaques rápidos: o alerta do F B I sobre ataques com agentes autônomos, e chaves D K I M fracas de 2008 ainda em uso.
+Também o Free B S D quinze ponto dois R C dois, os modelos que a Open A I desliga na sexta, o Chronos três da Amazon e o Llama file zero ponto dez ponto sete.
+Primeira história: o Open S S H troca a chave padrão do S S H keygen, no mesmo fim de semana do comunicado da Open A I e da Anthropic.
+Antes, um conceito. Quando você roda o S S H keygen sem dizer o tipo de chave, ele escolhe o tipo por você.
+Desde o Open S S H nove ponto cinco, de outubro de 2023, o padrão é o Ed dois cinco cinco um nove.
+É uma assinatura sobre uma curva elíptica de duzentos e cinquenta e seis bits.
+Muito script de provisionamento e muito tutorial confia nesse padrão sem escrever o tipo.
+O que mudou. Na quinta, dia três, Damien Miller, do Open S S H, mudou duas linhas no código do S S H keygen.
+O tipo padrão passa a ser E C D S A.
+E o tamanho padrão do E C D S A sobe de duzentos e cinquenta e seis para trezentos e oitenta e quatro bits, o que seleciona a curva P trezentos e oitenta e quatro do Nist.
+Na prática, quem pede E C D S A sem informar o tamanho também passa a receber a P trezentos e oitenta e quatro.
+O commit não explica o motivo.
+Agora, a ordem de preferência.
+Na sexta, dia quatro, outro commit mudou a ordem em que o Open S S H prefere algoritmos de assinatura.
+Primeiro vem o híbrido de M L D S A quarenta e quatro com Ed dois cinco cinco um nove, que junta uma assinatura pós-quântica a uma clássica.
+Depois vem a P trezentos e oitenta e quatro, e só então o Ed dois cinco cinco um nove puro.
+Esse híbrido já existe no Open S S H dez ponto seis, de outubro, como contamos na quinta.
+Há ainda mais dois tipos de chave.
+O primeiro são assinaturas compostas de M L D S A oitenta e sete com P trezentos e oitenta e quatro, baseadas num rascunho do I E T F.
+Elas entraram na sexta à noite, ainda desligadas por padrão.
+O segundo são chaves Fido na curva P trezentos e oitenta e quatro, as de chaves físicas como a "Yubi Key".
+Elas entraram na noite de sábado, dia cinco.
+O commit diz que foram testadas com uma "Yubi Key" e com uma versão modificada do Open S K, uma chave de segurança de código aberto.
+Para usar esse novo tipo de chave Fido, a chave física precisa saber gerar chaves P trezentos e oitenta e quatro.
+Segundo Viktor Petersson, num post sobre chaves físicas, a "Yubi Key" cinco suporta P trezentos e oitenta e quatro a partir do firmware cinco ponto seis.
+E o firmware dela não pode ser atualizado.
+Quando isso chega até você? Nada disso saiu em versão ainda. A mais recente é a dez ponto seis P dois, de cinco de novembro.
+As mudanças estão no código em desenvolvimento do Open B S D e no repositório portable do Open S S H.
+Elas só chegam ao seu sistema quando sair uma nova versão e a sua distribuição a empacotar.
+Agora, o comunicado dos laboratórios.
+No sábado, dia cinco, Open A I e Anthropic publicaram uma declaração conjunta.
+Pesquisadores das duas empresas, testando modelos ainda não lançados, acharam de forma independente fraquezas em parte da criptografia que protege a internet.
+"As fraquezas estão na matemática subjacente e sempre existiram", diz o texto.
+Segundo as empresas, as descobertas não afetam os padrões pós-quânticos do Nist e não são uma ameaça imediata ao público.
+Elas contaram ao governo dos Estados Unidos, que citou as descobertas no anúncio de dois de dezembro.
+As duas vão antecipar a migração dos próprios sistemas para o primeiro semestre de 2027.
+O que fica de fora. O comunicado não diz qual algoritmo foi afetado, e as empresas não vão publicar os métodos nem as datas exatas das descobertas.
+Ele também diz que essas fraquezas não têm relação com os artigos recentes da Anthropic sobre criptografia de reticulados.
+E tem o boato que circula. O matemático John D. Cook resume a especulação, que ele trata como não confirmada.
+Hoje, uma chave de curva elíptica oferece em segurança metade do seu número de bits.
+Um algoritmo novo reduziria isso para um terço, e o R S A não mudaria.
+Uma curva de duzentos e cinquenta e seis bits cairia de cerca de cento e vinte e oito para oitenta e cinco bits de segurança.
+Isso não vira ataque de notebook.
+Cook estima o custo de quebrar oitenta e cinco bits em algo entre dez milhões e um bilhão de dólares em energia.
+Pela mesma conta, uma curva de trezentos e oitenta e quatro bits voltaria a cento e vinte e oito bits, o nível que se atribuía à P duzentos e cinquenta e seis.
+A conta combina com a escolha do Open S S H, mas, de novo, o commit não cita motivo.
+O que dá para fazer agora. Não dependa do padrão: escreva o tipo da chave nos scripts, para que a mudança não troque o algoritmo sem você perceber.
+E faça um inventário. Um laço curto, que roda o S S H keygen em modo de listagem sobre cada chave pública da sua pasta S S H, mostra o tamanho e o tipo de cada uma.
+Apontando o laço para as chaves de host na pasta de configuração do S S H, dá para ver as chaves de um servidor.
+Cada linha começa com o número de bits e termina com o tipo entre parênteses, como Ed dois cinco cinco um nove ou E C D S A.
+O laço só vê chaves em arquivo.
+As chaves carregadas no agente S S H, inclusive as de chaves físicas, aparecem ao listar o conteúdo do agente com o S S H add.
+E o próprio S S H, consultado sobre tipos de chave, lista os tipos que a sua versão conhece.
+O comando exato está no artigo escrito.
+Sem pânico com a "Yubi Key". Petersson lembra que um login com chave física é uma assinatura sobre um desafio novo, e não um segredo cifrado que precisa resistir por décadas.
+Para ele, phishing, roubo de sessão e abuso da recuperação de conta continuam sendo riscos mais imediatos para a maioria das pessoas.
+O Chrome, por sua vez, já marcou para março de 2027 o fim da confiança em autoridades certificadoras com chave P duzentos e cinquenta e seis, como contamos na sexta.
+As fontes deste bloco são os commits do Open S S H, o site undeadly e as notas de versão do Open S S H.
+Também os comunicados da Open A I e da Anthropic, o blog de John D. Cook e o post de Viktor Petersson.
+Segunda história: um roteador cinco G comprado usado chega ligado à rede "Tail Scale" de um estranho, com o sobrenome do comprador no nome.
+Antes, um conceito. O "Tail Scale" liga seus aparelhos numa rede privada, a tailnet, por túneis "Wire Guard", estejam eles onde estiverem.
+Um aparelho pode servir de "exit node", a saída para a internet dos outros.
+E pode servir de roteador de sub-rede, anunciando uma rede local inteira para a tailnet.
+Quem controla a tailnet alcança o que esses aparelhos anunciam.
+A compra. Num post de sábado, dia cinco, um dev conta que comprou um Telstra cinco G Modem dois, o Arcadyan A W mil.
+Foi num site tcheco de classificados, de um vendedor eslovaco, por cento e sessenta euros.
+Antes de usar, ele entrou por S S H e copiou as cinquenta e duas partições da memória do aparelho.
+E encontrou uma interface do "Tail Scale" ativa.
+O que estava configurado. O roteador estava na tailnet de outra pessoa, com o nome telstra black seguido do sobrenome do comprador.
+Ele anunciava, como exit node, as rotas para toda a internet, tanto em I P v4 quanto em I P v6.
+A rede da casa dele também era anunciada para a tailnet.
+A expiração da chave estava desligada.
+Pela documentação do "Tail Scale", isso dispensa a nova autenticação que, por padrão, vem a cada cento e oitenta dias.
+E a atualização automática estava ligada.
+A linha do tempo. Pelos registros de data dos arquivos, tudo aconteceu em vinte e cinco de novembro, dia em que a primeira mensagem do comprador chegou ao vendedor.
+Nesse dia, o roteador ganhou uma nova chave de host S S H à uma e quarenta e nove da tarde, horário tcheco.
+E entrou na tailnet à uma e cinquenta e nove.
+A venda só foi acertada no dia seguinte, quando o vendedor ofereceu configurar "sua própria V P N" no roteador.
+Na mesma tailnet havia outros sete aparelhos.
+Entre eles, mais um roteador do mesmo modelo, criado em sete de novembro, com o sobrenome de outra pessoa no nome.
+Agora, a porta aberta de fábrica.
+O firmware original liga no boot um servidor telnet na porta vinte e três, sem senha, que entrega um shell de root e escuta em todas as interfaces.
+E a regra de firewall do "Tail Scale" no roteador aceita tudo o que chega pela interface da tailnet.
+Segundo o autor, isso daria a qualquer um na tailnet um shell de root no roteador e um caminho para a rede da casa.
+Mas ele não testou isso de dentro da tailnet.
+O que não se sabe. "Sinceramente, não sei, e não quero afirmar mais do que os logs mostram", escreve o autor sobre o acesso ter sido usado.
+Os contadores do firewall cobriam só quarenta e quatro minutos desde o último reboot, sem nenhum pacote encaminhado pelo "Tail Scale".
+Só o dono da tailnet poderia ver o uso.
+O vendedor negou saber de algo e parou de responder quando recebeu o horário de uma e cinquenta e nove.
+O que ele fez. Antes de mexer em qualquer coisa, salvou o estado do aparelho, com hashes S H A duzentos e cinquenta e seis.
+Entraram aí o status completo do "Tail Scale", os processos, as regras de firewall, os sockets e os logs.
+Depois parou o "Tail Scale", desligou o telnet e trocou todo o firmware pelo Open W R T vinte e cinco ponto doze.
+Ele usou um port próprio do Linux seis ponto doze, que descreve numa segunda parte.
+E deixou um checklist para equipamento de rede usado.
+Primeiro, conferir o status do "Tail Scale" e a pasta de configuração dele.
+Depois, procurar processos de túnel e acesso remoto, como "Tail Scale", "Zero Tier", "Wire Guard", F R P e X ray.
+Ver se algo escuta na porta vinte e três e se o telnet está nos scripts de inicialização.
+Conferir as chaves autorizadas no servidor S S H do aparelho, o Dropbear.
+Se o aparelho estiver na conta de outra pessoa: salvar a saída, desconectar o aparelho da tailnet, parar e desativar "Tail Scale" e telnet, e trocar a senha de root.
+O conselho principal é substituir o firmware em vez de só fechar portas.
+Mas ele avisa que, neste modelo, não há método comprovado para recuperar o aparelho pela U S B se algo der errado.
+E que alguns scripts do firmware original podem apagar o I M E I e a calibração de rádio.
+As fontes são o post do comprador e a documentação do "Tail Scale" sobre expiração de chaves.
+Terceira história: no Tab News, um dev baixa o registro oficial do M C P inteiro.
+Vinte e cinco porcento dos servidores pedem um segredo, e trinta e oito porcento não apontam o código-fonte.
+Antes, um conceito. O M C P, o "Model Context Protocol", é o jeito padrão de dar ferramentas a um agente de IA: ler um banco, abrir uma issue, chamar uma [EY1 P IY1 AY1].
+Cada ferramenta é um servidor M C P.
+Ele pode rodar na sua máquina, como pacote N P M, Pai Pi Ai ou imagem Docker, ou remotamente, num endereço de outra pessoa.
+O registro oficial, ainda em preview, lista esses servidores para alimentar catálogos.
+O levantamento. Daniel Camucatto baixou o registro inteiro pela [EY1 P IY1 AY1] pública em cinco de dezembro.
+Eram trezentas e vinte e cinco mil, seiscentas e quarenta e cinco versões, de oitenta e três mil, quinhentos e noventa e cinco servidores.
+Ele contou a versão mais recente de oitenta e dois mil, trezentos e cinquenta e quatro servidores ativos.
+E publicou o resultado no sábado, dia cinco, no site dele e, à noite, no Tab News.
+Os números. Setenta porcento rodam remotamente: o seu agente manda dados para a máquina de outra pessoa.
+Trinta e seis porcento rodam na sua máquina, com as permissões do seu usuário.
+A soma passa de cem porcento porque parte dos servidores declara as duas formas.
+Vinte e cinco porcento pedem algum segredo seu: token, chave de [EY1 P IY1 AY1] ou senha.
+Trinta e oito porcento não têm link para o código-fonte.
+O registro foi de cerca de dezenove mil servidores no fim de julho para setenta e nove mil no fim de novembro.
+Só em novembro entraram vinte e cinco mil, quatrocentos e dezessete.
+O detalhe do Docker. Uma imagem marcada só com uma tag, como um ponto dois, pode passar a apontar para outro conteúdo.
+Fixada por digest, que é o hash do conteúdo, ela identifica exatamente o que vai rodar.
+Das duas mil, duzentas e trinta e quatro imagens Docker do registro, só vinte e sete estão fixadas por digest.
+E cinquenta e duas usam a tag latest ou nenhuma tag.
+Sete servidores pedem para montar o socket do Docker, o que, como lembra o autor, na prática dá acesso de root à máquina.
+O que o registro confere. Um nome ligado a uma conta do "Git Hub" só pode ser publicado por quem controla essa conta.
+E um nome com domínio exige provar o controle do domínio.
+Isso mostra quem publicou, não o que o código faz.
+Segundo o levantamento, cinquenta e três porcento dos servidores usam o nome de uma conta pessoal do "Git Hub".
+A própria política de moderação do registro se diz "bem permissiva".
+Ela remove conteúdo ilegal, malware, spam e servidores quebrados, mas não remove servidores com vulnerabilidades.
+E diz que quem consome os dados deve presumir moderação "mínima ou nenhuma".
+A análise mais profunda fica para N P M, Pai Pi Ai, Docker e catálogos derivados.
+A conferência desta edição. Na madrugada deste domingo, baixamos de novo a versão mais recente de cada servidor pela mesma [EY1 P IY1 AY1].
+Eram oitenta e dois mil, setecentos e noventa e quatro ativos, quatrocentos e quarenta a mais que na coleta de sábado.
+E as proporções bateram: sessenta e nove vírgula seis porcento remotos e trinta e seis vírgula dois porcento locais.
+Trinta e sete vírgula oito porcento estavam sem link para o código. Cerca de cinco mil e quinhentos declaravam as duas formas.
+Das duas mil, duzentas e cinquenta e três imagens Docker, as fixadas por digest continuavam sendo vinte e sete.
+Os limites. O registro guarda só o que cada servidor declara.
+"Não dá para saber o que o código faz nem quantas pessoas instalaram cada um", escreve o autor.
+Os números mudam todo dia, e os scripts para reproduzir a análise estão no "Git Hub".
+Antes de instalar, ele confere seis coisas.
+Se roda remoto ou na máquina dele.
+Quem publicou, além do nome da conta.
+Que segredo pede, e qual o menor acesso que resolve.
+Se tem código-fonte. Se a versão está fixada, com pacote em versão exata ou imagem por digest.
+E se monta o socket do Docker, a pasta home ou a rede do host.
+As fontes são o post no Tab News, o artigo completo de Daniel Camucatto e a política de moderação do registro.
+Quarta história: um agente que consulta o próprio histórico com [EH1 S] [K Y UW1] [EH1 L] lembra mais, e gasta menos, do que sistemas de memória especializados.
+É o que diz um estudo da "Hatchery".
+Antes, um conceito. Um modelo de linguagem não lembra conversas anteriores.
+A "memória" de um agente é o que o programa em volta dele, o harness, devolve ao contexto.
+Muitos sistemas, como o Mem zero, extraem "fatos" de cada conversa na hora e os guardam num banco vetorial.
+A alternativa é guardar o histórico inteiro e deixar o agente procurar nele.
+O experimento. Num ensaio publicado na quarta, dia dois, que circulou no "Hacker News" neste fim de semana, Arjun Kumar, da "Hatchery", fez um teste.
+Ele deu ao agente quatro ferramentas sobre o próprio histórico, sem nenhum resumo.
+Uma lista as sessões anteriores.
+Outra faz busca de texto com o F T S cinco, a busca textual do [EH1 S] [K Y UW1] [EH1 L] Lite.
+A terceira lê trechos literais de uma sessão.
+E a quarta roda [EH1 S] [K Y UW1] [EH1 L] somente leitura sobre um índice das sessões.
+Os números. No "Dolphin Bench", com seiscentas tarefas e o modelo GPT cinco ponto seis Luna, o histórico bruto acertou oitenta e cinco vírgula sete porcento.
+Custou quatro dólares e setenta e três centavos.
+O Mem zero acertou setenta vírgula sete porcento, por noventa e seis dólares e vinte e um centavos.
+Graphon e "Super Memory" ficaram perto em acerto, com oitenta e quatro e oitenta e três porcento, mas custaram mais.
+Esses números foram informados pelas próprias empresas.
+No "Long Mem Eval" V dois, o método ficou atrás de um sistema que usa grep nas transcrições.
+Foram setenta e nove vírgula oito porcento contra oitenta e um vírgula dois.
+E o resultado melhora com o modelo.
+Com modelos mais fortes, o acerto no "Dolphin Bench" subiu de oitenta e sete vírgula dois porcento, com o GPT seis Luna.
+Chegou a noventa e três vírgula oito porcento com o GPT seis ponto um Sol.
+Os autores atribuem o ganho a modelos melhores escrevendo [EH1 S] [K Y UW1] [EH1 L] melhor.
+Eles também testaram o "sonho": um agente que, depois de cada tarefa, atualiza uma wiki com o que aprendeu.
+Ajudou os modelos mais fracos, como o Sonnet cinco ponto cinco.
+Mas o ganho sumiu no GPT seis ponto um Sol e ficou levemente negativo no Opus cinco ponto cinco.
+Por que funcionaria? Para os autores, comprimir a memória na entrada perde informação por definição.
+Você joga dados fora antes de saber que pergunta vai precisar deles.
+A proposta é manter um log imutável como fonte da verdade, com um índice de ponteiros e um cache de visões prontas por cima.
+Quem conhece "event sourcing" vai reconhecer o desenho: eventos guardados para sempre, e visões derivadas deles.
+As cautelas. A "Hatchery" oferece benchmarks personalizados, e os resultados são dela.
+Os prompts de um dos benchmarks foram ajustados com vinte perguntas dele mesmo.
+O placar principal usa o GPT cinco ponto seis Luna, o modelo do ranking do "Dolphin Bench".
+E o teste de escala usa outra família, a do GPT seis.
+O ensaio não traz implementação nem avaliação da arquitetura em três níveis, que fica para um próximo texto.
+O código dos testes está no "Git Hub".
+A fonte deste bloco é o blog da "Hatchery".
+Agora, os destaques rápidos para hoje.
+Primeiro: o F B I diz que ataques com frameworks autônomos, como o Artex, miram governo e polícia desde outubro.
+O alerta do F B I, de sábado, dia cinco, cita sinais como a palavra artex na identificação do navegador e contas criadas com segundos de diferença.
+Também cita tokens de [EY1 P IY1 AY1] sequestrados e injeção de prompt por e-mails e faturas.
+O F B I recomenda revogar credenciais e isolar sistemas automaticamente, e usar tokens curtos e restritos à tarefa.
+E recomenda exigir aprovação humana quando uma IA que lê conteúdo externo for pagar ou alterar algo.
+A Cisa alertou sobre o tema em trinta de novembro. A fonte é o próprio F B I.
+Segundo destaque: noventa e seis domínios do top um milhão ainda assinam e-mail com chaves D K I M da falha do Open S S L do Debian, de 2008.
+O D K I M assina cada e-mail com uma chave cuja parte pública fica no D N S.
+Entre 2006 e 2008, um bug no Open S S L do Debian limitava as chaves possíveis a trinta e duas mil, setecentas e sessenta e oito por arquitetura e tipo.
+Todas eram enumeráveis. Com uma delas, qualquer um forja e-mail com assinatura válida.
+Num post de sábado, dia cinco, um pesquisador conta que achou noventa e seis domínios com essas chaves, cento e um antes de avisá-los.
+E lembra que o D K I M não exige trocar as chaves. A fonte é o site Dreamstation Systems.
+Terceiro destaque: o Free B S D quinze ponto dois R C dois traz nove avisos de segurança e corrige corrupção em pools Z F S com deduplicação.
+Colin Percival anunciou a segunda versão candidata no sábado, dia cinco, à noite, horário de Brasília.
+Além dos avisos de segurança, cujos códigos estão no artigo escrito, ela corrige corrupção de dados no driver virtio net com várias filas.
+E corrige um bug do Open Z F S que podia corromper pools com deduplicação.
+Pelo cronograma oficial, a versão final sai em quinze de dezembro.
+As fontes são o anúncio do Free B S D e o cronograma oficial.
+Quarto destaque: a Open A I desliga o GPT cinco e o modelo o três na [EY1 P IY1 AY1] nesta sexta, dia onze, e chamadas com esses nomes vão falhar.
+Saem o GPT cinco nas versões normal, mini, nano e pro, e o modelo o três, com a versão o três pro, incluindo as versões datadas.
+As trocas indicadas são o GPT seis ponto dois Sol para o GPT cinco e para o modelo o três.
+O GPT seis ponto um Terra substitui o mini, e o GPT seis Luna substitui o nano.
+As versões pro viram GPT seis ponto dois Sol com o modo de raciocínio pro.
+O aviso é de junho, e um post no Tab News lembrou o prazo neste domingo.
+Vale procurar esses nomes fixos no código e nas configurações de agentes. As fontes são a Open A I e o Tab News.
+Quinto destaque: a Amazon lança o Chronos três, modelo aberto de previsão de séries temporais que aceita contexto em texto.
+Séries temporais são medidas ao longo do tempo, como consumo de energia ou vendas por dia.
+Ele foi lançado na sexta, dia quatro, com pesos abertos sob a licença Apache dois ponto zero.
+Os tamanhos vão de vinte e cinco milhões a um bilhão e meio de parâmetros.
+Ele aceita avisos sobre eventos futuros: um L L M traduz uma nota como "segunda de Páscoa" para frases-modelo que o Chronos três entende.
+No exemplo da Amazon, isso cortou em cinquenta e três porcento o erro na demanda de eletricidade da Áustria.
+Os benchmarks são da própria empresa. As fontes são o blog Amazon Science e a página do modelo no "Hugging Face".
+Por fim: o Llama file zero ponto dez ponto sete, da Mozilla, sai depois de três meses e corrige um estouro de buffer no chat.
+A fonte é a página da versão no "Git Hub".
+O Llama file empacota um modelo de linguagem e o programa que o roda num único executável para vários sistemas.
+A versão de sexta, dia quatro, é a primeira desde setembro e passa a usar o llama ponto C P P na versão zero ponto oito ponto zero.
+Ela reativa o Metal na transcrição de áudio.
+E corrige um estouro de buffer no heap ao enviar uma imagem alta e estreita no chat do Llama file.
+Também estreia o [EY1 JH AH0 N T] file, um agente de linha de comando, numa versão numerada de brincadeira como zero ponto zero zero zero zero zero zero um.
