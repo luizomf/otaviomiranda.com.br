@@ -4,6 +4,7 @@ description: 'Um servidor que fingia ser uma API de IA do MIT não tinha modelo 
 date: '2026-12-07T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/api-ia-falsa-stealc-postgres-19-repack-exchange-owa-zero-day.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/api-ia-falsa-stealc-postgres-19-repack-exchange-owa-zero-day/final.opus'
 ---
 
 ![Anzol de aço pendurado em fundo escuro, com uma etiqueta verde-limão escrita "FREE AI" amarrada como isca](./images/api-ia-falsa-stealc-postgres-19-repack-exchange-owa-zero-day.jpg)
