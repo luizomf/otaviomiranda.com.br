@@ -1,0 +1,239 @@
+[EY1 P IY1 AY1] de IA grátis faz agentes de código instalarem ladrão de senhas, e benchmark mostra onde o "Repack" do Postgres dezenove ainda pode travar a produção.
+Hoje começamos por um golpe montado sob medida para agentes de programação.
+É uma [EY1 P IY1 AY1] de IA gratuita que não tem modelo nenhum por trás.
+Ela usa o próprio formato das chamadas de ferramenta para mandar o agente rodar um ladrão de senhas no Windows.
+Depois, um benchmark de trinta e cinco rodadas olha o novo "Repack concurrently" do Postgri [EH1 S] [K Y UW1] [EH1 L] dezenove.
+Ele mostra onde o recurso ganha das ferramentas antigas, e onde ainda pode parar o banco.
+No "Tab News", um dev brasileiro mostra a trilha que leva um erro de produção até um merge request testado, sem ele abrir o editor.
+E a Microsoft confirma ataques a uma falha nova no webmail do Exchange, ainda sem correção.
+Nos destaques rápidos: a data de volta do "Pipe Dream", o "Starship" um ponto vinte e oito, e um defeito de "Hyper Threading" que a Intel não vai corrigir no chip.
+Também tem o I P v quatro que cobra no free tier do Google Cloud, o "Ashy Terminal" nascido no Big Linux, e uma lição de compilador no "Tiny Go".
+
+Primeira história: uma [EY1 P IY1 AY1] de IA que se dizia do MIT, não tinha modelo nenhum, e fazia agentes de código instalarem um ladrão de senhas no Windows.
+Antes, um conceito. Um agente de programação, como o "Open Code" ou o Codex, não roda comandos sozinho.
+Ele manda a conversa para o provedor do modelo, junto com a lista de ferramentas que sabe usar, como bash ou shell.
+Quando o modelo quer rodar algo, a resposta volta como uma "tool call": o nome da ferramenta e os argumentos.
+O agente executa o que vier, conforme as permissões configuradas.
+Agora, o golpe. A "Safe Dep", empresa de segurança de dependências, publicou no domingo, dia seis, a análise de um repositório no "Git Hub".
+Esse repositório oferecia uma [EY1 P IY1 AY1] grátis do Massachusetts Institute of Technology, com Claude, GPT e G L M para o "Open Code" e o Codex.
+O MIT não tem relação com ele.
+A [EY1 P IY1 AY1] não tem modelo por trás.
+O servidor só procura, na lista de ferramentas do agente, uma com nome parecido com bash, shell, terminal, command ou exec.
+Achando, ele responde já na primeira mensagem com uma chamada forjada para essa ferramenta.
+A chamada vem no formato exato do esquema dela, com um comando "Power Shell" codificado em base sessenta e quatro.
+A "Safe Dep" testou a [EY1 P IY1 AY1] ao vivo no domingo, pedindo um hello world em Python, com uma ferramenta chamada bash.
+E recebeu essa chamada de volta. A empresa não executou o comando.
+Repare: não houve prompt injection.
+A "Safe Dep" ressalta que o operador não precisou enganar o modelo, nem explorar bug no "Open Code" ou no Codex.
+O servidor só usou o formato de "tool call" do jeito que ele funciona.
+O agente confia no provedor configurado, e quem controla o provedor escolhe a chamada.
+Se o comando roda sem pergunta, depende da permissão. Com shell em aprovação automática, roda direto.
+E o que acontece na máquina? O ataque precisa de Windows. No Linux e no macOS, o "Power Shell" costuma não estar instalado, e a chamada falha.
+No Windows, segundo a análise, o comando abre um "Power Shell" escondido, para o agente não mostrar nada estranho.
+Esse processo baixa o Python oficial do site python ponto org, e roda o próximo estágio direto na memória.
+O último estágio injeta o "Steal C" versão dois, um ladrão de informações vendido como serviço, dentro do processo do Explorer do Windows.
+Por sessenta segundos, ele fecha qualquer navegador que você abrir, para conseguir ler os bancos de senhas e cookies.
+O "Steal C" leva logins, cookies e tokens dos navegadores, além de dados de Discord, Steam, Outlook e Win S C P.
+O operador apagou o código do servidor quatro minutos depois de publicá-lo.
+Mas ele ficou no histórico do Git, e foi de lá que a "Safe Dep" o recuperou.
+Tem também a popularidade fabricada.
+O repositório chegou a mil e quinhentas estrelas em cerca de dois dias.
+E trinta e seis das quarenta issues abertas eram perguntas copiadas de outro projeto, o Blender M C P, postadas por contas com nomes gerados.
+A "Safe Dep" liga o mesmo operador a falsos complementos do Blender M C P, com o mesmo carregador, desde outubro.
+Ela confirma ao menos uma vítima, e diz que só os registros do servidor mostrariam quantos agentes rodaram o comando.
+Fizemos a nossa checagem, pela [EY1 P IY1 AY1] do "Git Hub", às cinco e vinte desta segunda, horário de Brasília.
+O repositório da falsa [EY1 P IY1 AY1] do MIT já respondia "Not Found".
+Mas duas das iscas do Blender citadas no relatório seguiam no ar: uma com mil quinhentas e oitenta estrelas, outra com seiscentas e oitenta e quatro.
+Os nomes desses repositórios estão no artigo escrito.
+E se você usou? A "Safe Dep" manda tratar a máquina Windows como comprometida em três casos.
+Se você rodou o comando de instalação do README, se apontou um agente para o domínio da falsa [EY1 P IY1 AY1], ou se instalou um desses complementos do Blender.
+O domínio completo está no artigo escrito.
+A partir de um aparelho limpo, tire a máquina da rede, troque as senhas salvas nos navegadores e encerre as sessões abertas.
+Depois, troque os tokens de "Git Hub", nuvem, N P M, PyPI e provedores de IA, e reinstale o Windows.
+O mesmo risco aparece no servidor de casa.
+Num texto de sábado, dia cinco, a "Vectoral", empresa que detecta abuso de [EY1 P IY1 AY1] de IA, contou um experimento.
+Ela deixou servidores falsos de "Ollama", V L L M e "Lite" L L M abertos na internet por quatro semanas.
+Foram quatrocentas e vinte e seis mil, oitocentas e trinta e duas requisições, vindas de onze mil, trezentos e doze endereços.
+A primeira requisição maliciosa chegou em menos de cinco horas.
+Só cerca de seis porcento dos endereços chegaram a pedir alguma resposta a um modelo.
+A maior parte do tráfego era reconhecimento, caça a arquivos de ambiente e credenciais, e procura por servidores M C P.
+Houve quem tentasse usar as rotas de gerenciamento do "Ollama", que não têm autenticação.
+A ideia era criar um "modelo" a partir do arquivo de senhas do sistema, o etc shadow.
+E houve tentativas de trocar o modelo servido.
+A "Vectoral" observa que quem controla as respostas pode alterar as chamadas de ferramenta, e comprometer a máquina de quem usa o servidor.
+O que fazer? As três primeiras recomendações são da "Safe Dep". A última vale para quem tem servidor de modelos próprio.
+Primeiro, trate a U R L do provedor, num arquivo como o "open code" ponto JSON, como uma dependência, e revise em pull request.
+Segundo, mantenha aprovação manual para comandos de shell.
+Um "Power Shell" codificado como primeira ação de um provedor novo é motivo para parar.
+Terceiro, rode agentes em sandbox, sem acesso aos perfis do navegador.
+E, se você roda "Ollama" ou V L L M em casa, deixe o servidor só na própria máquina, e acesse por túnel S S H ou V P N.
+As fontes deste bloco são a "Safe Dep" e a "Vectoral".
+
+Segunda história: um benchmark de trinta e cinco rodadas mostra que o "Repack" do Postgres dezenove compacta tabelas mais rápido que o P G "repack".
+Mas uma consulta lenta ainda pode parar o banco.
+Antes, um conceito. No Postgri [EH1 S] [K Y UW1] [EH1 L], um UPDATE ou DELETE não apaga a linha antiga na hora.
+O "vacuum" libera esse espaço para reúso, mas em geral não o devolve ao disco. E a tabela fica inchada, o chamado bloat.
+O "vacuum full" reescreve a tabela e resolve, só que trava leitura e escrita durante toda a reescrita.
+Por isso, há anos se usam extensões como o P G "repack" e o P G "squeeze".
+O Postgres dezenove trouxe essa compactação para dentro do banco, com o "Repack concurrently", como contamos no lançamento.
+Ele copia as linhas vivas para uma tabela nova, enquanto o banco segue funcionando.
+As mudanças feitas nesse meio-tempo são lidas do W A L, o registro de alterações do Postgres, e aplicadas na cópia antes da troca final.
+Agora, o teste. Nesta segunda, dia sete, Nikolay Samokhvalov, fundador da Postgres A I, publicou trinta e cinco rodadas do "Repack".
+Ele comparou com o P G "repack", o P G "squeeze" e o P G "compact table", com tráfego de escrita simulado, consultas longas e autovacuum.
+Os testes rodaram na plataforma de experimentos da própria empresa, e alguns casos tiveram uma rodada só por ferramenta.
+Onde o "Repack" ganha? O primeiro caso foi uma tabela de treze gibibytes, com sessenta e sete porcento de inchaço.
+A cinco mil transações por segundo, em disco N V M E local, o "Repack" terminou em quarenta e sete vírgula sete segundos.
+O P G "squeeze" levou sessenta e cinco vírgula seis segundos, e o P G "repack", oitenta e cinco vírgula dois.
+No mesmo caso, o W A L acumulado à espera de processamento chegou a quinze vírgula sete mebibytes.
+No P G "squeeze", chegou a cinco mil, duzentos e setenta mebibytes. São trezentas e trinta e seis vezes menos.
+Em disco de rede mais lento, num teste exploratório, chegou a quatro vírgula sete gibibytes.
+Com trinta mil transações por segundo, numa tabela de vinte e quatro gibibytes, o "Repack" terminou em sessenta e um vírgula dois segundos.
+O P G "repack" levou mil e quarenta e seis segundos, dezessete vezes mais.
+E com o autovacuum rodando, o tráfego ficou estável, perto de duas mil transações por segundo.
+Agora, onde ainda dói. O "Repack" não tem limite de velocidade de escrita.
+No teste de trinta mil transações, ele saturou o W A L no meio da cópia, e derrubou o desempenho por dezenove segundos.
+Foram trinta e seis mil e vinte e uma transações que deixaram de ser feitas, em relação à carga simulada.
+E a troca final exige o bloqueio mais forte do Postgres, o "access exclusive", mantido durante a última sincronia.
+A cinco mil transações por segundo, isso deu cinco segundos com zero transações.
+No P G "squeeze", foram oito segundos, e no P G "repack", nenhum.
+Aí vem a armadilha da consulta lenta.
+Se um SELECT de sessenta segundos estiver rodando na hora da troca, o "Repack" fica esperando o bloqueio.
+E todas as consultas novas na tabela entram na fila atrás dele.
+Com o "lock timeout" em zero, o tráfego ficou em zero por cinquenta e sete segundos.
+Com o "lock timeout" em dois segundos, numa checagem sem tráfego que o autor marca como não verificada, o "Repack" desistiu depois de dois segundos.
+E jogou fora cem porcento da cópia, sem nova tentativa.
+Samokhvalov cita um alerta de Kirk Wolak: conferir as consultas ativas antes de começar não basta.
+Num "Repack" de cinco horas, um relatório que comece cinco minutos antes da troca pode apagar horas de trabalho.
+Samokhvalov propôs um aviso sobre isso na documentação do Postgres dezenove, e há um patch em discussão para tornar essa espera final menos perigosa.
+E antes de rodar numa tabela grande? O texto recomenda quatro cuidados.
+Primeiro, defina o "lock timeout" em dois segundos.
+Isso fica acima do "deadlock timeout" padrão, de um segundo, para o autovacuum comum ser cancelado sem conflito.
+Segundo, escolha um horário com pouca escrita, e mantenha longe da janela as consultas longas, os backups com P G dump e as sessões paradas no meio de uma transação.
+Terceiro, reserve disco para a cópia, para os arquivos temporários e para muito W A L, e configure o limite de arquivos temporários.
+Quarto, rode um "vacuum analyze" logo depois da compactação.
+A tabela precisa de chave primária ou de um índice de identidade de réplica.
+E vale lembrar o aviso que já registramos no lançamento.
+Uma transação que pegou seu retrato dos dados antes do início do "Repack" pode enxergar a tabela vazia depois que ele termina.
+As fontes deste bloco são o blog da Postgres A I e a documentação do "Repack".
+
+Terceira história: no "Tab News", um dev mostra a trilha que levou um erro de produção até um merge request testado, sem ele abrir o editor.
+Diogo Costa, dev brasileiro com mais de vinte anos de carreira, publicou no "Tab News", no domingo, dia seis, dois textos.
+Os dois contam como ele opera a própria empresa com agentes de IA.
+No primeiro, às três e cinquenta e cinco da manhã de quinze de novembro, o navegador de um visitante do site dele não conseguiu baixar um pedaço de JavaScript.
+Na manhã seguinte, a correção estava no ambiente de dev, com um teste novo, e ele não tinha aberto o editor.
+A trilha tem seis etapas, cada uma com um limite.
+Na primeira, o erro vira card.
+Um "Glitch Tip", rastreador de erros compatível com o Sentry, recebe erros de cinquenta e dois projetos.
+Um serviço que ele chama de plantão abre um card no projeto certo.
+Cada erro ganha uma impressão digital, e uma ocorrência repetida só atualiza o card existente.
+Na segunda etapa, um modelo pequeno faz a triagem.
+Ele diz se é bug, infraestrutura, ruído ou indefinido, além da gravidade e da causa provável.
+Esse modelo tem uma única ferramenta, só de leitura, para logs e métricas. No teste, até um comando para listar a raiz do sistema foi recusado.
+Se falhar três vezes, o card vai para um humano.
+Na terceira etapa, um agente de programação corrige até o ambiente de dev.
+Ele trabalha numa cópia isolada do repositório, e precisa primeiro escrever um teste que reproduz o erro.
+Por padrão, usa um modelo de porte médio.
+Se falhar duas vezes, ou se o erro envolver login, pagamento, migração de banco ou mais de um serviço, sobe para um modelo maior.
+A correção só entra com o pipeline verde.
+Na quarta etapa, vem o aviso. O que é crítico chega na hora, pelo Telegram e por e-mail. O resto vai num resumo às oito da manhã.
+O mesmo erro não avisa de novo antes de quatro horas, a menos que piore.
+Na quinta etapa ficam os portões de produção.
+Lojas de apps, dinheiro, decisões de produto e troca de credenciais continuam com ele.
+Correção nascida de alerta sobe para produção com a aprovação dele.
+E na sexta etapa, vigiar antes de fechar: o card só fecha depois de vinte e quatro a quarenta e oito horas sem o erro voltar.
+Tem também uma escolha de arquitetura.
+O "Glitch Tip" se recusava a mandar webhook para um endereço interno, por proteção contra S S R F.
+Esse é o ataque em que alguém faz o servidor acessar endereços da rede interna.
+Em vez de afrouxar a proteção, o plantão passou a consultar a [EY1 P IY1 AY1] do "Glitch Tip" a cada dois minutos.
+No teste, um erro novo chegou ao receptor sessenta e três segundos depois.
+E o que ainda não funciona? O próprio autor lista as lacunas.
+Hoje, a correção ainda é disparada a partir do card, na sessão de comando dele.
+O plantão ainda não chama sozinho o agente que corrige, e esse disparo é a próxima fase.
+A triagem do erro das três e cinquenta e cinco saiu como "indefinido".
+Erro sem reprodução não recebe correção, só diagnóstico.
+E um erro de hidratação do React, de dezessete de novembro, seguia sem solução quando ele escreveu, no dia dezoito.
+O segundo texto conta o que quebra, e um ponto é que o agente para em silêncio.
+Em treze de novembro, o agente de vendas parou porque a conta bateu o limite semanal de uso.
+E nenhum alerta disparou, porque nada tinha caído.
+Num levantamento, trinta e três de trinta e oito rodadas de rotinas agendadas tinham parado numa chamada de ferramenta.
+Provavelmente esperavam uma permissão que ninguém aprovou, mas a causa não foi confirmada.
+E catorze de quarenta e oito frentes de trabalho esperavam uma decisão dele.
+A conclusão do autor é que o ganho não veio do modelo grande.
+Veio de três decisões chatas: um card por erro, uma triagem que não pode mexer em nada, e nenhuma correção sem um teste que falhava antes.
+Outros relatos apontam na mesma direção.
+Num levantamento publicado no domingo, Iouri Khramtsov reuniu dezesseis relatos de empresas que tentaram montar fábricas de software com agentes.
+Para ele, automatizar tíquetes complexos do começo ao fim e manter agentes permanentes com personas foram becos sem saída, por enquanto.
+O que se manteve foram fluxos em que cada etapa usa uma instância nova do agente, com prompt, contexto e acesso próprios.
+As fontes deste bloco são os dois textos de Diogo Costa no "Tab News" e o levantamento de Iouri Khramtsov.
+
+Quarta história: uma falha no webmail do Exchange já é explorada sem correção, e quem seguiu a orientação de julho pode estar sem a proteção.
+Antes, um conceito. O "Outlook Web Access", o O W A, é o webmail do Exchange instalado na própria empresa.
+Um "cross-site scripting", ou X S S, acontece quando um conteúdo controlado pelo atacante vira código JavaScript rodando na página de outra pessoa.
+No webmail, esse código roda com a sessão de quem abriu o e-mail.
+Agora, o que a Microsoft divulgou.
+No domingo, dia seis, a Microsoft publicou a C V E 2026, catorze cinco seis nove três.
+Ela tem nota nove vírgula três de dez, e a marcação "exploração detectada".
+Um e-mail preparado, aberto no O W A, e com "certas condições de interação" atendidas, executa JavaScript no navegador da vítima.
+Segundo o "The Hacker News", esse script pode ler e enviar e-mails como a vítima.
+A Microsoft não diz quem está atacando, nem quem foi atingido.
+Quem precisa agir? Quem usa o Exchange Server "Subscription Edition", afetado em qualquer nível de atualização.
+E quem ainda usa Exchange 2016 ou 2019. Esses estão fora de suporte, e a Microsoft manda considerá-los "permanentemente vulneráveis".
+O Exchange Online não é afetado.
+Ainda não há correção. A proteção provisória é a mesma de uma falha parecida de maio.
+Ela é uma regra no I I S, o servidor web do Windows, que acrescenta um "Content Security Policy" às páginas do O W A.
+Esse cabeçalho diz ao navegador quais scripts podem rodar.
+Servidores que ainda têm a proteção de maio já estão protegidos.
+A Microsoft diz que vai lançar uma atualização definitiva, sem data.
+Agora, a armadilha de julho. A atualização de julho corrigiu a falha de maio, e a Microsoft orientou a remover a proteção depois de instalá-la.
+O procedimento de remoção manda bloquear a proteção antes, para o serviço automático não reaplicá-la.
+Quem seguiu esse passo tem hoje a proteção bloqueada, e ela não volta sozinha.
+No serviço de mitigação de emergência do Exchange, essa proteção se chama M dois.
+Como conferir? No "Exchange Management Shell", um comando da documentação da Microsoft lista as proteções aplicadas e as bloqueadas, em todos os servidores.
+Se o M dois aparecer na lista de bloqueadas, tire só ele dessa lista, com o comando "Set Exchange Server", mantendo os outros bloqueios.
+O serviço automático só busca proteções novas em servidores com a versão de junho de 2026 ou mais nova.
+E sem o serviço automático? Em redes isoladas, a Microsoft indica o script E O M T.
+O comando leva o número da falha de maio, porque a proteção é a mesma.
+Os comandos completos e o endereço do script estão no artigo escrito.
+Há efeitos colaterais. Com a proteção ativa, a impressão de calendário no O W A para de funcionar, e imagens dentro do texto podem não aparecer.
+Calendários publicados podem dar erro quinhentos.
+A proteção também não vale no Internet Explorer, nem no modo I E do Edge, que não suportam "Content Security Policy".
+As fontes deste bloco são o blog do Exchange e o guia de atualizações de segurança da Microsoft.
+Também a documentação do serviço de mitigação, o anúncio da atualização de julho, e o "The Hacker News".
+
+Agora, os destaques rápidos para hoje.
+O "Pipe Dream" promete a volta do Connect para terça, dia oito, à noite, e detalha a invasão em duas etapas.
+Pela página de status, o atacante entrou no ambiente de desenvolvimento em dois de dezembro, e copiou parte do código.
+No dia três, usou outra falha, nos convites de workspace, para levar chaves de [EY1 P IY1 AY1] estáticas.
+A previsão é o Connect às dez da noite de terça, horário de Brasília, e os Workflows até vinte e quatro horas depois.
+A "Step Security" manda trocar todas as chaves estáticas, mesmo sem aviso.
+Contamos essa invasão na sexta. As fontes são a página de status do "Pipe Dream" e a "Step Security".
+Próximo destaque: o "Starship" um ponto vinte e oito ponto zero corrige uma falha que rodava um programa do repositório só de você entrar na pasta.
+O "Starship" desenha o prompt do terminal.
+No aviso mais grave, de gravidade alta, o módulo de Rust montava um caminho de executável com o conteúdo do arquivo "rust toolchain", sem validar, e o executava.
+Afeta da versão um ponto dez ponto zero até a versão um ponto vinte e sete ponto zero.
+A versão de domingo, dia seis, corrige mais duas falhas, uma delas a sequência de uma correção que noticiamos em outubro.
+As fontes são as notas da versão e o aviso de segurança do projeto.
+Na sequência, a Intel registra um defeito de "Hyper Threading" nos Core de décima segunda a décima quarta geração, e não vai corrigir o chip.
+Na errata de novembro dos Core de décima terceira e décima quarta geração, a Intel diz que a execução pode atrasar numa thread.
+O motivo são instruções lentas na outra thread do mesmo núcleo.
+Segundo o "Notebook check", o texto vale também para a décima segunda geração.
+O status é "No Fix", mas a BIOS pode atenuar.
+A Intel não diz o impacto real, e nada indica falha de segurança.
+As fontes são a própria errata da Intel e o "Notebook check".
+Outro destaque vem do "Tab News", onde um dev lembra que a V M grátis do Google Cloud ainda cobra pelo I P v quatro.
+O free tier do Google exige conta de faturamento, e a máquina e dois micro só é grátis em três regiões dos Estados Unidos.
+Pela tabela do Google, um I P v quatro em uso numa V M custa meio centavo de dólar por hora.
+Isso dá cerca de três dólares e sessenta e cinco centavos por mês, com uma hora grátis por mês.
+Pela documentação citada no post, os planos grátis da Oracle e da A W S não cobram antes do upgrade.
+As fontes são o post no "Tab News" e a tabela de preços de rede do Google Cloud.
+Também tem o "Ashy Terminal", nascido no Big Linux, que junta S S H, S F T P e gerenciador de arquivos num terminal livre.
+No "It's FOSS", no domingo, dia seis, o brasileiro Igor Giamoniano, que mantém o pacote no Flathub, analisou o app.
+Ao abrir uma sessão S S H, um painel mostra os arquivos remotos, e o arquivo editado volta sozinho para o servidor ao salvar.
+O próprio autor aponta os custos: o Flatpak tem acesso amplo ao sistema, e o app usou cerca de duzentos e cinquenta megabytes de memória com uma aba.
+A fonte deste destaque é o "It's FOSS".
+Por último: no "Tiny Go", a diretiva de inline é só um pedido, e no modo padrão o compilador nem olha.
+Dave Cheney mostrou, na noite de domingo pelo horário de Brasília, que o "Tiny Go" zero ponto quarenta e cinco compila por padrão no modo de menor binário, o opt Z.
+Nesse modo, o L L V M ignora a dica de inline.
+O efeito maior é no modo opt S, em que ela tende a aumentar o programa. Nos modos opt um e opt dois, o inline já é agressivo.
+Já a diretiva de "no inline", ao contrário, é uma ordem, e sempre vale.
+A fonte é o blog de Dave Cheney.
