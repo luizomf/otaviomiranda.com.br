@@ -1,0 +1,63 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: test:search
+        run: npm run test:search
+
+      - name: test:fonts
+        run: npm run test:fonts
+
+      - name: test:css-tokens
+        run: npm run test:css-tokens
+
+      - name: test:rss
+        run: npm run test:rss
+
+      # The editor suite drives Chrome (preinstalled on ubuntu-latest) against
+      # a running site, as described in the README.
+      - name: Start dev server
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4321 > dev-server.log 2>&1 &
+          for _ in $(seq 60); do
+            curl -sf -o /dev/null http://127.0.0.1:4321/editor/ && exit 0
+            sleep 2
+          done
+          echo "Dev server did not answer on /editor/ within 120s"
+          cat dev-server.log
+          exit 1
+
+      - name: test:editor
+        run: npm run test:editor
+
+      - name: Dev server log
+        if: failure()
+        run: cat dev-server.log

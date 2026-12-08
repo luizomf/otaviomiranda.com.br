@@ -39,6 +39,9 @@ npm run test:search # search-output guard fixtures
 npm run test:css-tokens # CSS token checker fixtures
 ```
 
+The `Test` workflow (`.github/workflows/test.yml`) runs every `test:*` script on
+pull requests and pushes to `main`. Add a step there when you add a new one.
+
 The production build removes only the previous `dist/pagefind` output before
 building, then checks the generated browser bundle, entry manifest, language
 metadata/WASM, and nonempty index/fragments. A successful Astro exit alone does
