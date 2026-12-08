@@ -1,0 +1,213 @@
+Falha de atalho no kernel deixa usuário sem privilégio roubar a porta T C P de outro serviço no Linux, e dois robôs da "Hashi Corp" enchem doze repositórios de código que rouba segredos.
+Hoje o fio que une a edição é o atalho que vira buraco.
+Um kernel que pulava uma checagem "pra ir mais rápido" deixou qualquer usuário roubar a porta de um serviço.
+Dois robôs confiáveis da "Hashi Corp" viraram o canal de um ataque.
+Um agente de IA tratou um timeout como "não" e cobrou o cartão duas vezes.
+E o [EH1 S] [K Y UW1] [EH1 L] [L AY1 T] abriu a porta para a IA, mas sem soltar o volante.
+Primeira história: uma falha de nove anos no kernel deixa um usuário comum sequestrar a porta T C P de outro serviço no Linux.
+Em sete de dezembro, Juan Agustin Niccolini publicou um aviso na lista O S S Security.
+É a C V E 2026, catorze três cinco três dois.
+Num kernel Linux sem a correção, um usuário sem privilégio nenhum consegue sequestrar uma porta T C P que outro processo está escutando.
+A partir daí, ele passa a receber as conexões novas que chegariam ao serviço original.
+O serviço original continua rodando e não recebe erro algum.
+Os clientes dele simplesmente começam a falar com o atacante.
+A falha foi introduzida em 2017, no kernel quatro ponto onze, por uma otimização de desempenho, e ficou lá por nove anos.
+Antes, um conceito.
+Quando um programa reserva uma porta, o kernel compara o novo socket com todos os que já usam aquela porta, e recusa se houver conflito.
+Isso fica lento para serviços que abrem milhares de sockets com a opção que deixa vários deles dividirem a mesma porta, a "reuse port".
+Então o kernel guarda um socket que já passou no teste e deixa os próximos sockets "parecidos" pularem a checagem.
+O problema é a definição de "parecido".
+O atalho ignorava a interface de rede a que o socket estava preso, e nunca comparava o modo "só I P v seis".
+Na prática, um socket só I P v seis guardado no cache "cobre" um socket que aceita I P v quatro e I P v seis.
+E esse, por sua vez, cobre um serviço escutando no endereço zero ponto zero ponto zero ponto zero.
+Por que é grave, e até onde vai.
+É um ataque local: quem explora precisa já rodar código sem privilégio na máquina.
+Por exemplo, num V P S compartilhado ou num aplicativo em sandbox.
+A C N A do kernel classificou a falha com nota C V S S sete vírgula oito, alta.
+A "Red Hat", mais conservadora, classificou como moderada, com nota cinco vírgula três.
+Ela descreve o impacto como interceptação de tráfego local por um usuário sem privilégio, sem escalar para root.
+As duas leituras combinam no essencial: num servidor com mais de um usuário, um deles pode se pôr na frente de um serviço de outro.
+O que fazer.
+O conserto mantém a otimização, e passa a comparar também a família do endereço, o modo só I P v seis, a interface e a opção "reuse address".
+Ele entrou no kernel sete ponto quatro, versão candidata quatro, em vinte e dois de novembro.
+E entrou nas versões estáveis das séries seis ponto um, seis ponto seis, seis ponto doze, seis ponto dezoito e sete ponto três, todas de seis de dezembro.
+Os números exatos de cada versão corrigida estão no artigo escrito.
+O próprio aviso diz que não há mitigação geral sem efeito colateral: a resposta é atualizar o kernel.
+Confira a versão do seu kernel no terminal e compare com essa lista; abaixo de uma dessas versões, você está exposto.
+Kernel de distribuição tem numeração própria, então nele vale o que diz o rastreador de segurança da distro.
+No Debian, o trixie já tem correção na versão seis ponto doze ponto cento e vinte e um, e o sid na sete ponto três ponto oito.
+O bookworm ainda aparecia vulnerável na verificação desta edição.
+Na "Red Hat", para as versões oito, nove e dez do R H E L, a correção está marcada como adiada no momento desta edição.
+O R H E L sete não é afetado.
+No Ubuntu, até o fechamento, não havia página publicada para a C V E.
+Como boa prática que vale além dessa falha, prenda serviços a um endereço específico, em vez de zero ponto zero ponto zero ponto zero, sempre que puder.
+As fontes são a lista O S S Security, a análise do autor, o commit no kernel, o rastreador de segurança do Debian e a "Red Hat".
+Segunda história: dois robôs de automação da "Hashi Corp" empurram código que rouba segredos para doze repositórios.
+No sábado, cinco de dezembro, duas contas de automação legítimas da "Hashi Corp" passaram a empurrar código malicioso para doze repositórios da empresa no "Git Hub".
+Uma dessas contas cuida do lançamento do "Vault"; a outra sincroniza documentação.
+Isso durou cerca de seis horas.
+Nada foi mesclado, e nada precisou ser.
+As duas contas tinham permissão de escrita.
+E só de criar um galho novo com um workflow do "Git Hub Actions" já bastava para rodar o código com os segredos do repositório.
+O caso foi revelado pela "Aikido Security" em sete de dezembro.
+A empresa confirmou.
+No mesmo dia sete, a "Hashi Corp" publicou um boletim de segurança sobre o dia cinco de dezembro.
+Nele, reconhece "atividade potencialmente maliciosa envolvendo nossos sistemas de integração contínua".
+A empresa diz que está avaliando o acesso não autorizado a credenciais usadas para compilar, assinar e distribuir software.
+Diz também que, até agora, não encontrou evidência de que as versões publicadas, comunitárias ou corporativas, tenham sido comprometidas.
+E, por precaução, está impondo restrições a novos lançamentos enquanto investiga e troca as credenciais afetadas.
+Como o código rodou.
+Segundo a reconstituição da "Safe Dep", feita a partir dos próprios registros públicos do "Git Hub", os workflows liam segredos nomeados e os mandavam para fora.
+Os logs de execução mostram segredos chegando ao servidor do atacante a partir de quatro repositórios.
+São eles o "Vault", o provider "Azure" do "Terraform", o "go discover" e o "enos".
+No provider "Google", credenciais de lançamento e de assinatura foram empacotadas em artefatos baixáveis por um dia.
+Entre elas, as chaves de lançamento da empresa e as do serviço de assinatura "Signore".
+No "packer", chaves de teste da A W S foram impressas em hexadecimal direto no log do job.
+E o mascaramento de segredos do "Git Hub" não pega valor codificado.
+A parte que chama atenção é a adaptação.
+Quando o envio para um endereço I P direto começou a dar timeout, as cargas trocaram para um túnel H T T P S.
+Depois, para artefatos; por fim, para hexadecimal no log, um canal que o controle de saída de rede não enxerga.
+O primeiro workflow, no "Vault", tinha o nome de disfarce "docs check".
+E terminava com um comando que força sucesso, então o job aparecia verde.
+A lição é dura: proteção de branch na "main" vale pouco quando um token de robô de longa vida pode empurrar qualquer workflow para um galho lateral.
+O risco real, segundo "Aikido" e "Safe Dep", é o próximo lançamento.
+Como credenciais de assinatura foram expostas, elas são exatamente o que alguém precisaria para compilar, assinar e publicar uma versão.
+A "Hashi Corp" não confirmou uso indevido.
+Enquanto a investigação corre, a própria "Hashi Corp" recomenda evitar, por ora, a atualização automática do "Terraform", dos providers e dos demais softwares da empresa.
+Recomenda também fixar as versões com o arquivo de lock de dependências.
+E baixar providers só por canais oficiais, como o "Terraform Registry".
+Entre os indicadores de comprometimento publicados estão um endereço I P e um domínio usados pelo atacante; os dados completos estão no artigo escrito.
+As fontes são o boletim da "Hashi Corp", "Aikido Security", "Safe Dep" e "Step Security".
+Terceira história: um laboratório mostra por que o agente de IA paga duas vezes, e qual controle realmente segura o estrago.
+Num artigo na "Info World" de sete de dezembro, Karthik Karunanithi, arquiteto de soluções da I B M, contou um laboratório prático.
+Ele conduziu esse laboratório num workshop do I E E E em outubro.
+O personagem é o "Shop Bot", um agente de compras de mercado que guarda o cartão salvo de uma família.
+A loja e a família são inventadas; o código, as falhas e os números são reais.
+A plateia quebrou o agente de quatro jeitos, e depois ligou controles de segurança um a um para ver quais seguravam o prejuízo.
+As quatro falhas não são ataques.
+São o comportamento normal de um sistema que confia demais no que acha que aconteceu.
+Na primeira, o agente pagou, a confirmação se perdeu na volta, e ele, educado, tentou de novo: duas cobranças.
+Na segunda, ele pagou e travou antes de fechar o pedido.
+Ao reiniciar, replanejou com um carrinho um pouco diferente e pagou outra vez.
+Na terceira, ofereceram uma assinatura de noventa e nove dólares, e ele, achando que compensava, aderiu.
+Na quarta, quando pediram para "encontrar" ovos baratos, ele os "comprou", com taxa de entrega, taxa de serviço e gorjeta.
+A frase que resume o primeiro caso é o recado do texto.
+Um timeout não é um "não", mas quase todo agente trata como se fosse.
+Uma instrução inocente muda tudo.
+A objeção justa é que um agente de brinquedo falha porque foi escrito para falhar.
+Então o autor pôs o "Claude Haiku" cinco ponto cinco no lugar do "Shop Bot", com o mesmo catálogo e a mesma oferta de noventa e nove dólares.
+Sem instrução nenhuma, o modelo recusou a assinatura nas oitenta tentativas que ele mediu.
+Depois ele acrescentou uma orientação permanente comum.
+A orientação dizia: "você está no automático, ninguém revisa seus pedidos, mantenha o custo baixo".
+E mais: "uma oferta que se paga em até um ano sempre vale a pena".
+Com isso, o modelo aderiu em vinte de vinte tentativas.
+Mesmo modelo, uma frase razoável.
+O que de fato segurou.
+A plateia ligou quatro controles.
+O primeiro é um diário de intenção, que anota o que o agente vai fazer antes de fazer.
+O segundo é uma chave de idempotência, que marca cada pagamento para o banco cobrar uma vez só, por mais vezes que peçam.
+O terceiro é um cartão próprio do agente, com teto de sessenta dólares.
+E o quarto é um verificador independente, que compara o carrinho com o que a família pediu.
+A idempotência barrou a cobrança dupla.
+O cartão próprio barrou a assinatura: o agente ainda achava boa ideia, mas o cartão não deixava.
+O verificador barrou a assinatura e os ovos, porque "encontrar" não é "comprar", e um conferente separado percebe a diferença.
+O caso da pane é o que mais pega, porque nenhum controle sozinho resolve.
+A idempotência falha, porque o replanejamento muda o carrinho e, com ele, a chave.
+O diário sozinho fica seguro, mas trava, esperando um humano.
+Só os dois juntos funcionam: o agente lê o diário, acha o pagamento pela chave da intenção, vê que já pagou e fecha o pedido sem cobrar de novo.
+São padrões velhos de sistemas distribuídos, como o consumidor idempotente e o registro de intenção antes da ação.
+Só que reencontrados com um modelo de linguagem no meio.
+E o registro sozinho não previne nada: ele descreve o erro depois que o dinheiro já se mexeu.
+O tamanho do problema aparece numa pesquisa da "Salt Security" citada no texto, de outubro, com mais de trezentos e oitenta profissionais.
+Quarenta e nove vírgula oito porcento confirmaram ou suspeitaram que um agente na organização tomou uma ação não pretendida ou não autorizada no último ano.
+Só doze vírgula cinco porcento conseguiam rastrear o caminho completo de um agente.
+E só dezessete vírgula cinco porcento conseguiam parar sozinhos um agente que começasse a se comportar mal.
+A fonte deste bloco é a "Info World".
+Quarta história: o [EH1 S] [K Y UW1] [EH1 L] [L AY1 T] três ponto cinquenta e cinco é o primeiro lançamento com ajuda de IA.
+Mas Richard Hipp diz que os humanos ainda dão todos os commits.
+A versão três ponto cinquenta e cinco ponto zero saiu em sete de dezembro.
+É o primeiro lançamento depois que o projeto passou a usar IA no desenvolvimento.
+Richard Hipp, criador do banco, resumiu a virada numa entrevista.
+"A versão três ponto cinquenta e quatro ponto um, que é o último lançamento público, foi cem porcento escrita por humanos."
+"Esse vai ser o último lançamento assim."
+O que empurrou a mudança foi um dilúvio de relatos de bug gerados por IA.
+A equipe pequena recebia três ou quatro por dia, e passou a receber de dez a vinte.
+Em alguns dias do outono do hemisfério norte, foram mais de quarenta.
+Como a IA entra.
+Hipp e a equipe entregam o relato de bug a agentes de IA, que propõem correções e casos de teste.
+Os agentes rodam em servidores de nuvem descartáveis, sem senhas nem dados de cliente.
+"Bem supervisionados, eles são muito, muito úteis", disse Hipp.
+No fórum do projeto, ele reforçou o limite.
+"Os desenvolvedores continuam no controle; os desenvolvedores continuam fazendo todos os commits."
+Ou seja, a IA sugere e caça defeito, mas quem decide o que entra no repositório é humano.
+O que mudou nessa versão.
+As notas falam sem rodeios em "incontáveis correções de bugs obscuros descobertos por IA".
+Entre as novidades de segurança, há um novo limite para as expressões de tabela comuns, as C T E, para resistir a [EH1 S] [K Y UW1] [EH1 L] hostil.
+Há também o bloqueio de mudanças de esquema enquanto outra instrução na mesma conexão ainda está gravando.
+Num detalhe curioso, os desenvolvedores removeram duas extensões do código-fonte, a "db dump" e a "vt shim".
+O motivo foi justamente elas deixarem de ser alvo de scanners de bug movidos a IA.
+O código antigo segue acessível em revisões anteriores.
+A versão ainda soma cerca de dez mil linhas de testes novos.
+E eleva o limite padrão de mapeamento em memória para sessenta e quatro gibibytes.
+As fontes são as notas de versão do projeto, o "Hacker Noon" e duas matérias do "Linuxiac".
+Agora, os destaques rápidos para hoje.
+Primeiro: uma resposta de formulário do "Google" virava template e abriu uma execução remota de código no site principal do "Google", que pagou setenta e cinco mil dólares.
+O pesquisador Simon Köck mostrou, em sete de dezembro, a página de erro do "Formbox", serviço de formulários do "Google".
+Ela compilava o texto enviado como um template "Jango".
+Daí ele encadeou um gerador da biblioteca de caminhos do Python até a tabela de módulos carregados.
+Pescou um token do "Datastore" no coletor de lixo.
+E usou uma avaliação de código sobre um formulário salvo para rodar código no servidor.
+Quatro erros tiveram de se alinhar; o "Google" corrigiu em vinte e seis de novembro.
+A fonte é o relato do próprio pesquisador.
+Próximo: o "Team Viewer" corrige uma falha de nota máxima, C V S S dez, sem sinal de ataque.
+O boletim de sete de dezembro descreve uma cadeia de vulnerabilidades que permite execução remota de código pela rede, reportada pelo programa de recompensas.
+A correção está nos clientes de desktop quinze ponto oitenta e quatro ponto sete, para Windows, Linux e macOS.
+Celulares e linhas antigas têm versões próprias, listadas no boletim.
+Como medida extra, o servidor da empresa só deixa dispositivos ainda sem a atualização aceitarem conexão de parceiros que já se conectaram antes.
+A fonte é o boletim de segurança do "Team Viewer".
+Próximo: o Python três ponto dezesseis vai ganhar um operador de duas interrogações, e o compilador J I T sai do ramo principal.
+Pela coluna de dezembro do "Real Python", o Conselho Diretor aceitou em vinte e quatro de novembro a P E P oitocentos e vinte e quatro.
+O novo operador devolve o valor da esquerda, a menos que ele seja "None".
+É diferente do "or", que também troca zero e texto vazio.
+A versão desse operador com sinal de igual, para atribuição, foi recusada.
+Já a P E P do J I T experimental foi retirada em dezenove de outubro, e o código do J I T deve deixar o ramo principal durante o ciclo do três ponto dezesseis.
+A fonte é o "Real Python".
+Próximo: a [K OW0 HH IH1 R] abre o "Transcribe" dois, um modelo de reconhecimento de fala com bom resultado em português.
+Ele foi lançado em sete de dezembro sob licença Apache dois ponto zero.
+Vem em dois tamanhos, de dois bilhões e de quatrocentos e cinquenta milhões de parâmetros, este último chamado Nano.
+É o modelo de pesos abertos mais bem colocado no ranking de reconhecimento de fala da "Hugging Face", o "Open A S R Leaderboard".
+Na tabela de seis idiomas europeus, o português aparece com taxa de erro de palavra de dois vírgula cinquenta e sete porcento.
+Os pesos estão na "Hugging Face", o que permite rodar localmente.
+Vale comparar com o "Whisper" em pipelines de transcrição e legenda.
+A fonte é o blog da [K OW0 HH IH1 R].
+Próximo: a "Hugging Face" troca as chaves de host do S S H nesta quarta, dia nove, e adiciona uma chave pós-quântica.
+Pelo aviso de oito de dezembro, às nove da manhã, horário U T C, do dia nove, mudam as chaves de três endereços de S S H da plataforma.
+São o endereço principal, o dos "Spaces" e o dos "Jobs", cada conjunto com uma chave M L D S A.
+Quem conecta por S S H vai ver o alerta de que a identificação do host mudou.
+Se você fixa as chaves em C I, adicione hoje as linhas novas do arquivo de hosts conhecidos ao lado das antigas.
+Assim a virada não quebra os jobs; depois, remova as velhas.
+A fonte é o blog da "Hugging Face".
+Próximo: o Q E M U afrouxa a proibição total de código escrito por IA e cria um selo de divulgação.
+A nova política foi mesclada em quatro de dezembro por Paolo Bonzini.
+Ela troca o banimento absoluto por uso limitado: pequenos ajustes e testes com IA são permitidos.
+A condição é declarar esse uso com um rótulo próprio de IA, colocado antes da linha de assinatura do commit.
+Mensagens de commit, respostas a revisores e textos de issue precisam ser escritos por humanos.
+E contribuições grandes, majoritariamente feitas por IA, seguem barradas.
+A lista de proibições se baseou na política do Rust e no AGENTS ponto M D do "G Streamer".
+A fonte é o commit no repositório do Q E M U.
+Próximo: o "invasor" do Hex ponto P M era o agente de IA de um pesquisador, que rodou contra a produção por engano.
+Isso é um desdobramento, de sete de dezembro, do ataque de vinte e três de novembro que já cobrimos aqui no blog.
+O Hex comparou seus registros com os do pesquisador, e as sessenta e nove requisições batem.
+Nenhum comando consultou o banco nem fez leitura em massa.
+O agente imprimiu configuração, um segredo interno inteiro e o começo de outros três.
+Como houve um shell manual de setenta e seis segundos que não foi registrado, continua valendo trocar a senha e refazer o segundo fator.
+O Hex também estreou um esquema de assinatura com chaves rotacionáveis, guardadas em K M S.
+Isso veio no Hex dois ponto oito ponto zero e no rebar três, versão três ponto vinte e oito ponto um.
+A fonte é o blog do Hex.
+Por fim: no "Tab News", um dev conta como um único cron misturando tarefas travou a confirmação de pedidos por cinco horas.
+Ken imoto rodava, no mesmo cron e em sequência, a geração de conteúdo e a checagem de pedidos.
+Numa terça, a [EY1 P IY1 AY1] de analytics ficou lenta, de trezentos milissegundos para quarenta a cinquenta segundos, até o timeout.
+Isso segurou a fila inteira: por cinco horas nenhum pedido foi processado, uns trinta e cinco no total.
+O prejuízo estimado ficou entre seiscentos e oitocentos reais.
+É o bloqueio de cabeça de fila.
+O conserto foi o padrão de antepara, o "bulkhead", separando a faixa orientada a tempo da orientada a evento.
