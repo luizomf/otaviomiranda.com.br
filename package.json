@@ -16,6 +16,7 @@
     "post": "node scripts/new_post.mjs",
     "test:rss": "node scripts/test_rss_images.mjs",
     "check:css-tokens": "node scripts/check_css_tokens.mjs",
+    "test:css-tokens": "node --test scripts/test_css_tokens.mjs",
     "check:url-metadata": "node scripts/check_url_metadata.mjs"
   },
   "keywords": [],

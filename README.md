@@ -36,6 +36,7 @@ npm run build      # production build
 npm run preview    # preview the build locally
 npm run lint       # Astro check + Prettier
 npm run test:search # search-output guard fixtures
+npm run test:css-tokens # CSS token checker fixtures
 ```
 
 The production build removes only the previous `dist/pagefind` output before

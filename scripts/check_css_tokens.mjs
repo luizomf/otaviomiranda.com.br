@@ -1,10 +1,12 @@
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const repoRoot = path.join(__dirname, '..');
+// Optional root argument lets tests point the checker at a fixture project.
+const repoRoot = path.resolve(process.argv[2] ?? path.join(__dirname, '..'));
 
 const includeExtensions = new Set([
   '.astro',
@@ -27,6 +29,43 @@ const definitionPatterns = [
 const usagePattern = /var\(--([a-z0-9-]+)/gi;
 const blankLayoutImportPattern =
   /import\s+BlankLayout\s+from\s+['"][^'"]+BlankLayout\.astro['"]/;
+
+function isScannable(relativePath) {
+  const segments = relativePath.split(/[\\/]/);
+  const directories = segments.slice(0, -1);
+
+  return (
+    includeExtensions.has(path.extname(relativePath)) &&
+    !directories.some(
+      name =>
+        ignoredDirectories.has(name) ||
+        (name.startsWith('.') && name !== '.github'),
+    )
+  );
+}
+
+// Scan what git would ship (tracked + untracked, minus .gitignore), so local
+// run dirs and scraped data never reach the checker.
+function listGitFiles(directory) {
+  let output;
+
+  try {
+    output = execFileSync(
+      'git',
+      ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+      { cwd: directory, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    );
+  } catch {
+    return null;
+  }
+
+  const relativePaths = new Set(output.split('\0').filter(Boolean));
+
+  return [...relativePaths]
+    .filter(isScannable)
+    .map(relativePath => path.join(directory, relativePath))
+    .filter(fullPath => fs.existsSync(fullPath));
+}
 
 function listFiles(directory) {
   const files = [];
@@ -74,7 +113,7 @@ const fileDefinitions = new Map();
 const fileUsages = new Map();
 const blankLayoutPages = new Set();
 
-for (const filePath of listFiles(repoRoot)) {
+for (const filePath of listGitFiles(repoRoot) ?? listFiles(repoRoot)) {
   const content = fs.readFileSync(filePath, 'utf8');
   const relativePath = path.relative(repoRoot, filePath);
   const localDefinitions = new Set();
