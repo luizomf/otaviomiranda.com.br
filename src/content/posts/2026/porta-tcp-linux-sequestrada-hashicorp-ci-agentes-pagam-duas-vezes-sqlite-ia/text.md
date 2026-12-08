@@ -4,6 +4,7 @@ description: 'CVE-2026-143532 permite sequestrar uma porta em escuta e receber a
 date: '2026-12-08T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/porta-tcp-linux-sequestrada-hashicorp-ci-agentes-pagam-duas-vezes-sqlite-ia.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/porta-tcp-linux-sequestrada-hashicorp-ci-agentes-pagam-duas-vezes-sqlite-ia/final.opus'
 ---
 
 ![Close de uma porta de rede etiquetada "PORT 443" com um cabo amarelo conectado, enquanto o cabo cinza original fica desconectado ao lado](./images/porta-tcp-linux-sequestrada-hashicorp-ci-agentes-pagam-duas-vezes-sqlite-ia.jpg)
