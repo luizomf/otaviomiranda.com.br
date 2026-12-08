@@ -559,7 +559,13 @@ test('an invalid search regex can be corrected without an obstructed input', asy
   await expect(page.getByRole('button', { name: /Vim mode/ })).toBeEnabled();
   await page.keyboard.press('Escape');
   await page.locator('.view-lines').click({ position: { x: 180, y: 32 } });
-  await page.keyboard.press('ControlOrMeta+f');
+  // Vim mode owns Ctrl+F (page down) on Linux and Windows, so open Monaco's
+  // find widget through its action instead of a platform-specific shortcut.
+  await page.evaluate(() =>
+    (window as any).monaco.editor
+      .getEditors()[0]
+      .trigger('test', 'actions.find', null),
+  );
   await page.getByRole('checkbox', { name: /Use Regular Expression/ }).click();
   const find = page.getByRole('textbox', { name: 'Find', exact: true });
   await find.fill('(');
