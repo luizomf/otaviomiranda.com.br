@@ -4,6 +4,7 @@ description: 'O CERT/CC alerta para duas escritas fora do buffer no orjson.dumps
 date: '2026-12-09T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/orjson-sem-correcao-fivetran-ci-openrouter-agentes-curl-8-24-no-proxy.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/orjson-sem-correcao-fivetran-ci-openrouter-agentes-curl-8-24-no-proxy/final.opus'
 ---
 
 ![Pote de vidro com o rótulo "orjson" transbordando de peças brancas em forma de colchete, algumas caídas sobre um fundo azul-petróleo.](./images/orjson-sem-correcao-fivetran-ci-openrouter-agentes-curl-8-24-no-proxy.jpg)
