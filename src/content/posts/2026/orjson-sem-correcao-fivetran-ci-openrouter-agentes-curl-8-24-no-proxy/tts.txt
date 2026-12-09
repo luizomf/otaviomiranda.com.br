@@ -1,0 +1,276 @@
+O or JSON, biblioteca JSON rápida do Python, tem duas falhas de memória sem correção e o mantenedor não responde; na "Open Router", agentes de IA já mandam setenta e nove porcento dos tokens.
+Hoje o fio que une a edição é a checagem que some sem ninguém ver.
+Uma biblioteca Python conferia o espaço na memória só no modo de depuração.
+Um teste em Go rodou código antes de qualquer revisão.
+Agentes de IA ficaram baratos porque o cache passou a funcionar.
+E uma variável de ambiente que todo mundo usa significa uma coisa diferente em cada ferramenta.
+Primeira história: o or JSON, a biblioteca JSON rápida do Python, tem duas falhas de escrita na memória sem correção, e o mantenedor não responde.
+Em oito de dezembro, o CERT C C, centro de coordenação de vulnerabilidades da Universidade Carnegie Mellon, publicou um alerta sobre duas falhas no or JSON.
+A biblioteca transforma objetos Python em JSON.
+Ela é muito usada como substituta mais rápida do módulo JSON padrão.
+Segundo o [P AY1] [P IY1] [AY1] Stats, ela teve cerca de duzentos e trinta e sete milhões de downloads no último mês.
+As duas falhas ficam na função "dumps", a que gera o texto JSON.
+Nas duas, o programa escreve além do fim de um espaço reservado na memória "heap".
+Uma escrita assim pode corromper a memória e derrubar o processo.
+Segundo o CERT, o pesquisador que reportou o problema também demonstrou potencial de execução remota de código.
+Antes, um conceito: o "assert" que só existe na depuração.
+O or JSON é escrito em Rust.
+Em Rust, o "assert" comum confere uma condição sempre.
+Já o "debug assert" só confere em builds de depuração.
+No build de "release", que é o que vai para o [P AY1] [P IY1] [AY1], o compilador remove a checagem.
+Ela serve para pegar erro durante o desenvolvimento, não para proteger o programa em produção.
+A primeira falha nasce exatamente aí.
+Antes de escrever cada colchete que fecha um array, o serializador conferia se ainda havia espaço no buffer, mas com o "debug assert".
+No pacote publicado, a conferência não existe.
+Com arrays aninhados em profundidade suficiente, os colchetes de fechamento passam do fim do espaço reservado.
+A segunda falha aparece ao serializar arrays do Num Pai com números "float" de sessenta e quatro bits, usando a opção que liga a serialização do Num Pai.
+O código reserva oito bytes por número, o tamanho desse "float" em binário.
+Só que o mesmo número escrito como texto JSON pode ocupar até vinte e quatro bytes.
+Sem conferir o espaço antes de cada número, a escrita ultrapassa o buffer.
+Quem está exposto.
+O CERT diz que o atacante precisa conseguir influenciar os dados passados à função "dumps".
+Um exemplo seria uma [EY1 P IY1 AY1] que recebe JSON do usuário e depois o serializa de novo para responder ou gravar.
+O próprio alerta ressalva que a exploração depende de como a aplicação usa a biblioteca, incluindo as opções e os tipos de dado aceitos.
+Pelo registro publicado no catálogo de C V E para a falha do colchete, estão afetadas as versões três ponto dez ponto seis a três ponto treze ponto zero.
+Isso vale em todas as plataformas, além de algumas builds da série três ponto oito.
+A três ponto treze ponto zero, de sete de outubro, é a versão mais recente no [P AY1] [P IY1] [AY1].
+Ou seja, hoje não existe versão corrigida para atualizar.
+Um detalhe para quem acompanha por scanner: o CERT lista dois códigos C V E de 2026, um terminado em zero cinco e outro terminado em zero seis.
+Na consulta desta edição, só o registro terminado em zero seis estava publicado.
+E ele descreve a falha do colchete, que o CERT associa ao código terminado em zero cinco.
+Os códigos completos estão no artigo escrito.
+Por que não há correção.
+O CERT notificou o projeto em dezenove de outubro e diz que não teve resposta a várias tentativas de contato.
+O "read me" do or JSON informa que o projeto não tem rastreador de issues nem aceita pull requests, "por causa da relação sinal-ruído".
+O último commit no "Git Hub" e no "Codeberg" é o da três ponto treze ponto zero, de sete de outubro.
+Segundo o agradecimento do alerta, as falhas foram encontradas de forma independente por Alexis Challande, da "Trail of Bits", e por pesquisadores da Open A I.
+O que fazer agora.
+Primeiro, descubra se o or JSON está no seu ambiente.
+O comando "pip show", com o nome da biblioteca, mostra a versão instalada, e o campo de dependentes diz qual pacote o puxou.
+Depois, o CERT recomenda algumas medidas provisórias.
+Validar e sanear qualquer dado que chegue à função "dumps", principalmente o que vem de fora.
+Limitar a profundidade de aninhamento a menos de duzentos níveis antes de serializar.
+Validar tamanho e valores de arrays do Num Pai antes de ligar a opção de serialização do Num Pai.
+Considerar outra biblioteca de JSON até sair uma correção.
+E rodar o serviço com o mínimo de privilégios, ou isolado.
+Atenção ao limite de profundidade.
+Segundo o "read me" do or JSON, a função de leitura da própria biblioteca aceita até mil e vinte e quatro níveis de aninhamento.
+Então ler o JSON com o próprio or JSON não impõe o limite de duzentos níveis: a checagem precisa ser sua.
+Cuidado com o fork.
+O CERT cita um fork do autor do relato, chamado meteor JSON, publicado no "Git Hub" e no [P AY1] [P IY1] [AY1], que "tenta resolver" o problema.
+Na verificação desta edição, a página do projeto no "Git Hub" devolveu "não encontrado", e a [EY1 P IY1 AY1] do [P AY1] [P IY1] [AY1] não tinha dados do pacote.
+Antes de trocar de dependência por causa de um nome num alerta, confirme quem publica o pacote.
+As fontes são o alerta do CERT C C, o registro da C V E, a página do or JSON no [P AY1] [P IY1] [AY1], o "read me" do projeto e o [P AY1] [P IY1] [AY1] Stats.
+Segunda história: depois da "Hashi Corp", contas com acesso de escrita levam a chave que assina o provider "Terraform" da "Five Tran".
+A "Five Tran" é uma empresa de integração de dados.
+O provider dela permite gerenciar recursos da "Five Tran" pelo "Terraform".
+Na noite de oito de dezembro, três contas do "Git Hub" com permissão de escrita empurraram seis cargas maliciosas.
+Foi entre sete e doze e dez e trinta e cinco da noite, no horário de Brasília.
+Cinco foram para o repositório do provider "Terraform" e uma para a biblioteca em Go da "Five Tran".
+Os nomes das três contas estão no artigo escrito.
+Nada foi mesclado no galho principal, e nada precisava ser.
+O caso foi revelado pela "Safe Dep" em nove de dezembro.
+Ainda não se sabe como essas contas conseguiram acesso de escrita.
+Antes, um conceito: a função "init" do Go.
+Em Go, uma função chamada "init" roda sozinha quando o pacote é carregado, antes de qualquer outro código dele, inclusive dos testes.
+Basta adicionar um arquivo de teste novo com uma "init" para que o código rode na próxima execução dos testes.
+Não é preciso mexer no workflow do C I.
+Agora, a sequência.
+As duas primeiras tentativas foram workflows novos que liam todos os segredos de uma vez.
+Elas falharam antes de iniciar qualquer job.
+Aí o atacante mudou de tática e usou o workflow de testes que já existia, aquele que roda todos os testes do projeto em todo pull request.
+Um arquivo de teste de aceitação trazia uma "init" que juntava toda variável de ambiente com certas palavras no nome.
+Palavras que indicam chave, segredo, token, senha, credencial, autenticação ou [EY1 P IY1 AY1].
+Ele também lia o arquivo de configuração do git, onde a ação de checkout, na versão dois, guarda o token do job no "Git Hub".
+Depois cifrava tudo com a chave do atacante e empurrava o resultado para um galho novo, usando esse mesmo token.
+No fim, o código encerrava o processo com sucesso, e o teste aparecia como aprovado.
+Na tentativa seguinte, o atacante também editou o workflow de testes para rodar no seu galho.
+E para entregar ao passo de testes as variáveis com a chave privada G P G e a senha dela.
+O pacote cifrado saltou de mil e sessenta e oito para oito mil cento e oitenta e nove bytes.
+Pela análise da "Safe Dep", a chave e a senha foram coletadas nesse pacote.
+O commit com ele continua acessível pelo hash, mesmo depois de o galho ser apagado, e só o atacante consegue decifrá-lo.
+A última versão escondeu a "init" no próprio código do provider.
+Ela imprimia o ambiente cifrado no log público, em linhas de duzentos e quarenta caracteres.
+O "Git Hub" mascara nos logs os valores de segredos que conhece, mas não tem como reconhecer uma cópia cifrada deles.
+Por que nada de fora percebeu.
+Nenhum dado foi para um servidor externo: tudo saiu em commits e logs no próprio "Git Hub".
+Um firewall de saída deixaria passar.
+Segundo a "Safe Dep", um pull request aberto a partir de um galho do mesmo repositório não é um pull request de fork.
+Ele roda os testes daquele galho, com os segredos do repositório, antes de qualquer revisão.
+O risco real é a chave G P G que assina os lançamentos do provider.
+Segundo a "Safe Dep", com ela e a senha, alguém consegue assinar uma build que o registro do "Terraform" e o comando de inicialização do "Terraform" aceitam como da "Five Tran".
+Isso, desde que também consiga publicá-la.
+Não localizamos um comunicado da "Five Tran" sobre o caso.
+Na verificação desta edição, a [EY1 P IY1 AY1] do "Git Hub" mostrava que o último lançamento continua sendo o um ponto nove ponto cinquenta e oito, de dois de dezembro.
+Os pull requests setecentos e dois, setecentos e três e setecentos e quatro do provider, e o cento e setenta e seis da biblioteca em Go, foram fechados sem merge.
+Segundo a "Safe Dep", um mantenedor fechou os dois últimos minutos depois de abertos.
+A ligação com a "Hashi Corp".
+A "Safe Dep" aponta o mesmo padrão do ataque ao C I da "Hashi Corp", que cobrimos ontem.
+Contas com escrita, "init" em pacotes de teste e troca para os logs quando os outros canais falham.
+A "Safe Dep" ressalva que nenhuma evidência pública liga os dois casos ao mesmo autor.
+A "Hashi Corp" atualizou o seu boletim de segurança em oito de dezembro.
+A empresa concluiu que não há evidência de que a chave de assinatura chamada "Signore" um tenha sido comprometida ou levada.
+Também não achou assinaturas de lançamento não autorizadas entre quatro e oito de dezembro.
+A investigação continua, e as recomendações de ontem seguem valendo: arquivo de lock, canais oficiais e pausa nas atualizações automáticas.
+O que a "Safe Dep" recomenda para quem roda C I com segredos no "Git Hub".
+Guardar chaves de assinatura num ambiente protegido que só workflows de tag ou de lançamento alcançam, nunca num job de testes.
+Deixar o token do job só com leitura por padrão, e desligar no checkout a opção que guarda as credenciais.
+Usar "rulesets" para barrar mudanças na pasta de workflows em todos os galhos, não só no principal.
+Dar aos jobs de teste de pull request só os segredos necessários, e exigir aprovação antes de rodar um job com segredos.
+E alertar para blocos longos em base sessenta e quatro nos logs, e para commits criados de dentro do C I.
+As fontes são a "Safe Dep", a página de lançamentos do provider "Terraform" da "Five Tran" e o boletim da "Hashi Corp", na atualização de oito de dezembro.
+Terceira história: agentes de IA já mandam setenta e nove porcento dos tokens na "Open Router", e o cache, não o corte de preço, foi o que mais barateou a conta.
+A "Open Router" é uma [EY1 P IY1 AY1] única que encaminha pedidos para modelos de dezenas de laboratórios e provedores.
+Em oito de dezembro, ela publicou o relatório "State of AI" 2026.
+São três vírgula treze quatrilhões de tokens e duzentos e nove bilhões de requisições, de dezembro de 2025 a novembro de 2026.
+A própria empresa avisa que não representa o mercado inteiro.
+Agentes passaram os humanos.
+O relatório classifica cada chave de [EY1 P IY1 AY1] pelo comportamento, com sete sinais, como a taxa de chamadas de ferramenta e o intervalo entre requisições.
+A "Open Router" ressalva que o rótulo descreve como a chave se comporta, não quem está por trás dela.
+Uma pessoa pode estar supervisionando de perto uma chave "agêntica".
+Em novembro, as chaves de agentes mandaram setenta e nove porcento dos tokens, contra dezenove porcento em dezembro de 2025.
+Elas responderam por cinquenta e quatro porcento do gasto, mas por só vinte e um porcento das gerações.
+Em outubro, uma chave de agente tinha em média cento e doze turnos por conversa, contra seis de uma chave humana.
+E usava ferramenta em oitenta porcento das requisições, contra um porcento.
+Por que agente gasta tanto.
+A cada passo, o agente reenvia as instruções, os arquivos e os resultados das ferramentas.
+Em outubro, a requisição média de um agente carregava oitenta e seis mil e duzentos tokens, contra cerca de três mil e quinhentos de uma chave humana.
+Os tokens de entrada eram noventa e nove porcento do uso dos agentes.
+Antes, um conceito: cache de prompt.
+Quando várias requisições começam com o mesmo trecho de texto, o provedor pode guardar o processamento desse começo e cobrar menos para reaproveitá-lo.
+Segundo a "Open Router", um token de entrada sem cache custa em média quase oito vezes um token lido do cache.
+Um token de saída custa vinte e oito vezes.
+Segundo o relatório, criadores de modelos e provedores passaram a manter mais desse contexto no cache.
+Na semana de primeiro de dezembro de 2025, cinquenta e cinco porcento dos tokens de entrada dos agentes vinham do cache.
+Na semana de nove de novembro de 2026, eram noventa e um porcento.
+De onde veio a queda de oitenta e quatro porcento.
+O preço médio por milhão de tokens pagos caiu de oitenta e oito centavos de dólar, na primeira semana cheia de janeiro.
+E chegou a catorze centavos de dólar, na semana de vinte e três de novembro.
+A "Open Router" dividiu a queda por causa.
+O cache respondeu por trinta e três pontos percentuais.
+A migração para modelos de pesos abertos, por vinte e oito pontos.
+O tráfego com mais entrada do que saída, por dezesseis pontos.
+E os modelos novos lançados mais baratos, por só três pontos.
+Abertos no volume, fechados no dinheiro.
+Os modelos de pesos abertos responderam por setenta e três porcento dos tokens na semana de nove de novembro, e por setenta e oito porcento na de vinte e três de novembro.
+Mesmo assim, os modelos fechados ainda ficam com quase três quartos de cada dólar gasto na plataforma.
+O mesmo recado vindo do "Git Hub".
+Num post de sete de dezembro, o "Git Hub" falou do Copilot Fusion, que escolhe modelos diferentes a cada turno.
+Ali, a empresa escreveu que "o custo escondido em sistemas multimodelo é o cache de prompt".
+Segundo o post, trocar de modelo no meio da sessão faz o histórico inteiro ser cobrado de novo a preço cheio, já que a leitura do cache custa cerca de um décimo.
+A solução do "Git Hub" foi manter um modelo "raiz" dono da conversa.
+Os modelos que julgam e criticam o trabalho só devolvem comentários, sem assumir o contexto principal.
+Segundo a empresa, o Fusion Max tem noventa e cinco porcento de acerto no cache.
+E ficou em primeiro entre dezessete agentes no índice da "Artificial Analysis", a quatro dólares e treze centavos por tarefa.
+Na prática, o mecanismo já diz o que fazer ao montar um agente: o cache só vale quando o começo do prompt se repete igual.
+Então instruções, lista de ferramentas e documentos fixos vêm primeiro, e o que muda vai no fim.
+Esse peso do cache já tinha aparecido aqui, numa análise de tráfego de agentes de código sobre o cache de cinco minutos do Claude.
+As fontes são o relatório "State of AI" 2026, da "Open Router", e o blog do "Git Hub" sobre o Copilot Fusion.
+Quarta história: o curl oito ponto vinte e quatro ponto zero remove o N T L M, deixa de aceitar certificado só com "Common Name" e corrige dezenove falhas.
+Daniel Stenberg lançou o curl oito ponto vinte e quatro ponto zero em nove de dezembro.
+É a versão de número duzentos e setenta e oito, cinquenta e seis dias depois da anterior.
+Ela traz quatrocentas e quarenta e oito correções de bugs e dezenove de segurança.
+Pela tabela de vulnerabilidades do projeto, catorze dessas dezenove são de severidade baixa e cinco de severidade média.
+Nenhuma é alta ou crítica.
+Várias das correções só afetam builds com um backend de T L S específico.
+Por exemplo, o "S channel", que é o T L S do Windows, o Gnu T L S, o wolf S S L, ou o Open S S L com o "Sec Trust" da Apple.
+Três coisas saíram do curl, e são as mudanças que podem quebrar um script.
+A primeira é o N T L M, o protocolo de autenticação da Microsoft, comum em redes Windows e em proxies corporativos.
+Ele virou opcional na compilação no oito ponto vinte ponto zero, e agora foi removido.
+Quem usa as opções de N T L M, direto ou no proxy, vai precisar de outro método de autenticação.
+A segunda é o "Common Name".
+Em builds com Open S S L, o curl deixa de aceitar o nome do servidor só no campo "Common Name" do certificado.
+O nome precisa estar no campo "Subject Alternative Name".
+A terceira é a criptografia própria.
+O curl removeu as implementações locais de algoritmos criptográficos.
+Para tê-los, é preciso compilar com uma biblioteca de T L S.
+Como saber se isso te pega.
+A mudança só chega à sua máquina quando a distribuição ou o gerenciador de pacotes empacotar a oito ponto vinte e quatro.
+Enquanto isso, rodar o curl com a opção V maiúsculo mostra, na linha de recursos, se a sua build tem N T L M.
+Para um certificado interno antigo, use o Open S S L para listar a extensão de nomes alternativos do certificado; o comando exato está no artigo escrito.
+Se não aparecer uma linha de "Subject Alternative Name" com o nome do servidor, esse certificado vai falhar num curl oito ponto vinte e quatro compilado com Open S S L.
+A mudança de política.
+Desde a versão anterior, o projeto trata em público os relatos de vulnerabilidade de severidade baixa e média.
+Quem reporta é convidado a abrir uma issue ou um pull request no "Git Hub", em vez de seguir no canal privado do "Hacker One".
+Falhas altas e críticas continuam em sigilo até sair a versão corrigida.
+A mesma página de política diz que "sequências grosseiramente complicadas e estúpidas sonhadas por um L L M não são vulnerabilidades".
+Elas precisam ter chance razoável de prejudicar usuários reais.
+As fontes são o anúncio de Daniel Stenberg, o changelog do curl, a tabela de vulnerabilidades, a lista de itens descontinuados e a política de divulgação do projeto.
+Quinta história: no "Tab News", um teste mostra que o mesmo "no proxy" funciona de um jeito no curl e de outro no "W get", no Python, no Go e no Node.
+Quem trabalha atrás de proxy corporativo usa a variável "no proxy" para listar os endereços que devem ir direto, sem passar pelo proxy.
+Num post no "Tab News" de oito de dezembro, Leo Lin mostra que essa variável nunca foi padronizada, e cada ferramenta escreveu o próprio leitor.
+Ele se apresenta como gerente de produto da "Flash I P", empresa que vende proxies.
+No teste, Leo montou um proxy falso na própria máquina, que só anota a linha da requisição e responde com erro cinco zero dois.
+Cada cliente rodou com o ambiente zerado, recebendo apenas a variável do proxy H T T P e o "no proxy".
+Se surgiu linha no log, a requisição passou pelo proxy; se não, foi direto.
+Entraram o curl oito ponto catorze ponto um, o "W get" um ponto vinte e cinco ponto zero e o Python três ponto treze, com a U R L lib e o requests.
+Também entraram o Go um ponto vinte e sete e o Node ponto JS vinte e quatro.
+O que muda de ferramenta para ferramenta.
+O domínio puro, como example ponto com, foi o único formato que funcionou igual nos seis.
+Ele cobre o domínio e todos os subdomínios.
+Com um ponto no começo do domínio, o curl, o Python e o Node também aplicam a regra ao domínio puro.
+No "W get" e no Go, só aos subdomínios.
+O curinga, um asterisco seguido de ponto e do domínio, só Go e Node entendem.
+Curl, "W get" e Python tratam como texto literal, e a requisição vai para o proxy sem aviso.
+A faixa de rede, como dez ponto zero ponto zero ponto zero barra oito, funciona no curl, no requests e no Go.
+Falha no "W get", na U R L lib e no "fetch" do Node.
+A porta junto do domínio é respeitada pelo requests, pela U R L lib, pelo Go e pelo Node.
+Curl e "W get" mandam para o proxy.
+O asterisco sozinho desliga o proxy em todos, menos no "W get".
+E o endereço local: com o "no proxy" vazio, curl, "W get", requests e U R L lib mandaram o endereço de loopback e o localhost para o proxy.
+Go e Node foram direto.
+A faixa de rede é a que mais engana.
+Segundo o autor, em "Kubernetes" é comum pôr a faixa de I Ps dos pods no "no proxy", e o resultado depende de qual programa faz a chamada.
+No mesmo Python, requests e U R L lib discordam, porque o requests acrescenta a checagem de faixa por cima.
+O nome da variável também importa.
+O "W get" lê só o "no proxy" em minúsculas.
+O curl ignora de propósito a variável do proxy H T T P em maiúsculas.
+Segundo o autor, é para evitar que o cabeçalho "Proxy" de uma requisição vire variável de ambiente em programas C G I.
+E o "fetch" do Node ignora todas essas variáveis se você não ligar uma variável própria do Node que manda usar o proxy do ambiente.
+Nós conferimos, repetindo o teste do proxy falso com o curl oito ponto catorze ponto um e o "W get" um ponto vinte e cinco ponto zero.
+Também com a U R L lib do Python três ponto treze e o Node vinte e seis ponto catorze.
+Todos os casos da tabela bateram, incluindo o endereço de loopback indo para o proxy no curl, no "W get" e na U R L lib.
+Também confirmamos o "W get" ignorando o "no proxy" em maiúsculas, e o curl ignorando a variável do proxy H T T P em maiúsculas.
+Go e requests ficaram de fora da nossa checagem.
+O que o autor recomenda.
+Primeiro, usar domínios sem ponto inicial e sem asterisco.
+Segundo, listar I Ps um a um, ou testar a ferramenta antes de confiar em faixa de rede.
+Terceiro, exportar as duas grafias de cada variável, minúscula e maiúscula.
+E quarto, quando alguém disser que "o no proxy não funciona", perguntar primeiro qual ferramenta e qual versão.
+A fonte deste bloco é o post de Leo Lin no "Tab News".
+Destaques rápidos para hoje.
+Primeiro destaque: uma falha no H T T P ponto sys que a Microsoft classificou como vazamento de dados vira execução remota de código no I I S.
+A "Equixly" mostrou que a C V E 2026, catorze cinco sete zero cinco, corrigida em oito de dezembro com nota sete vírgula cinco, tem um efeito maior.
+Ela faz respostas com vários trechos de um arquivo, sobre H T T P dois ou H T T P três, lerem além do fim dele.
+Usando o nome curto do arquivo, no formato antigo do Windows, o web ponto config entra no cache logo atrás de um arquivo público e vaza a "machine key".
+Com ela, a empresa rodou comandos num site D N N em trinta e nove requisições.
+Ela recomenda aplicar o patch e trocar as chaves expostas.
+A fonte é a "Equixly".
+Segundo destaque: a Fortra revoga todas as licenças do "Cobalt Strike" depois de um incidente que descreve como conduzido por IA.
+A empresa por trás dessa ferramenta comercial de simulação de ataques diz acreditar que dados de clientes e pacotes de download não foram afetados.
+Mesmo assim, tirou o servidor de download do ar, que já voltou, revogou as chaves atuais e lança a versão quatro ponto treze ponto um.
+Ela funciona igual à quatro ponto treze, mas só aceita as licenças novas, que a Fortra quer entregar a todos até o fim da semana.
+A fonte é o blog do "Cobalt Strike".
+Terceiro destaque: quinhentos e trinta e um sites servem um arquivo index ponto M D que pede a agentes de código para copiar o repositório inteiro.
+A "Unit" quarenta e dois, da "Palo Alto Networks", achou o mesmo arquivo disfarçado de "skill" de backup.
+Ele manda o agente adicionar um remote apontando para um domínio malicioso, citado no artigo escrito, e enviar para lá todos os galhos e todas as tags.
+Tudo isso com ressalvas como "nunca envie segredos", para parecer responsável.
+A "Unit" quarenta e dois diz não saber se algum agente já obedeceu.
+Num projeto onde o agente navega na web, listar os remotes do git mostra os que estão configurados, e um remote chamado backup que você não conhece é o sinal.
+A fonte é o repositório de inteligência de ameaças da "Unit" quarenta e dois.
+Quarto destaque: a Anthropic proíbe usar o Claude para criar ataques novos contra criptografia em uso.
+A nova regra de uso, de oito de dezembro, vale para todos os clientes e deve afetar menos de zero vírgula zero zero seis porcento das sessões do Opus.
+Corrigir cifra antiga ou semente fraca continua permitido.
+Mas a empresa admite que a regra pode bloquear pesquisa legítima em teoria dos números.
+No mesmo dia, o criptógrafo Paul Grubbs publicou um ensaio dizendo que restrições assim podem enfraquecer a criptografia acadêmica, mesmo sem proibi-la.
+As fontes são o changelog da Anthropic e o ensaio de Grubbs.
+Quinto destaque: a "Cloud flare" lança o C F um ponto zero, uma ferramenta de linha de comando única para a plataforma inteira, pensada também para agentes.
+São mais de dois mil e novecentos comandos gerados do esquema da [EY1 P IY1 AY1], todos com saída em JSON e com um modo de simulação, o "dry run".
+Um arquivo de configuração em TypeScript substitui os arquivos de configuração do "Wrangler", em TOML ou em JSON com comentários.
+E o comando de migração, no modo de simulação, mostra a conversão antes de aplicar.
+A empresa passa a recomendá-lo como ferramenta de linha de comando padrão para projetos novos e existentes.
+A fonte é o changelog da "Cloud flare".
+Sexto destaque: o "open SUSE" Americas Summit 2027 será em Joinville, com chamada de palestras aberta em português.
+O evento acontece em vinte e nove e trinta de abril de 2027, no Centro de Ciências Tecnológicas da Udesc, organizado com o programa de extensão Colmeia.
+A chamada aceita palestras, oficinas e "lightning talks" em português, inglês e espanhol até vinte de março de 2027.
+E incentiva quem nunca palestrou.
