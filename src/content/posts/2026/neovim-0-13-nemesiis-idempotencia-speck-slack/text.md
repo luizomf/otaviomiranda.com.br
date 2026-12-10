@@ -4,6 +4,7 @@ description: 'O editor aposta na própria arquitetura cliente-servidor; uma úni
 date: '2026-12-10T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/neovim-0-13-nemesiis-idempotencia-speck-slack.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/neovim-0-13-nemesiis-idempotencia-speck-slack/final.opus'
 ---
 
 ![Patch bordado com o logo do Neovim e o texto "NEOVIM 0.13" sobre um tecido de linho claro, ao lado de uma agulha com linha verde](./images/neovim-0-13-nemesiis-idempotencia-speck-slack.jpg)
