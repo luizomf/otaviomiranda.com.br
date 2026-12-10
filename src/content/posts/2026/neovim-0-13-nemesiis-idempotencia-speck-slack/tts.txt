@@ -1,0 +1,285 @@
+Neo vim zero ponto treze chega com multicursor e sessões que sobrevivem à queda do S S H, e a falha Nêmesis já é explorada em massa em servidores I I S.
+O Neo vim zero ponto treze saiu com multicursor nativo.
+E com um jeito simples de deixar o editor rodando quando a conexão S S H cai.
+No mesmo dia, uma falha no I I S, o servidor web da Microsoft, passou a ser explorada em massa.
+Ela dá execução remota de código com uma única requisição.
+Segundo a [HH AH1 N T R IH0 S], mais de mil e trezentos hosts já foram invadidos.
+Também nesta edição, dois desenvolvedores brasileiros mostram no Tab News como evitar pagamento em dobro quando a fila repete uma mensagem.
+E o "Git Hub" conta como novas tentativas sem freio pioraram uma pane do Actions.
+Fechamos com o Slack explicando como o "Speck", seu agente de código interno, ganhou três versões de arquitetura em nove meses.
+Começando pelo Neo vim zero ponto treze, que traz multicursor nativo, reconexão a sessões pelo S S H e concorrência estruturada em Lua.
+A versão foi publicada em nove de dezembro.
+O Neo vim é um editor de texto derivado do Vim, usado principalmente no terminal e configurado em Lua.
+Justin [K IY1 Z], que assina o anúncio, chama esta de a versão "mais completa, confiável, ágil e confortável" do projeto até hoje.
+Antes, um conceito: o Neo vim é cliente-servidor.
+O núcleo do editor roda como um processo servidor.
+A interface que você vê no terminal é só um cliente conectado a ele.
+Por isso, a interface pode cair sem levar o editor junto.
+A versão zero ponto treze transforma essa ideia em comandos do dia a dia.
+Primeiro, reconectar a uma sessão.
+O comando connect agora encontra sozinho as instâncias do Neo vim e os hosts S S H remotos, e mostra um menu.
+O comando detach, com exclamação, marca a interface atual como destacável.
+Se o terminal fechar ou a conexão S S H cair, o Neo vim continua rodando.
+Para voltar, basta usar o connect de novo.
+O anúncio chama isso de modo T mux.
+Agora, o multicursor, que é o recurso mais visível: editar em vários lugares ao mesmo tempo.
+Você coloca cursores com a tecla Q maiúscula, ou com control e clique.
+Edita no modo normal, visual ou de inserção, e limpa tudo com control L.
+O atalho Z Q põe cursores em todos os alvos de um movimento, e o G Q restaura os cursores anteriores.
+Por baixo, toda ação do usuário agora gera um evento estruturado, chamado C M D Atom.
+Uma macro grava uma sequência de teclas.
+Já o multicursor repete passos estruturados em cada posição.
+Para quem escreve plugins, cada cursor é só uma marca de posição, um "extmark", num namespace próprio do multicursor.
+Atenção à memória muscular.
+Segundo as notas da versão, o Q maiúsculo não repete mais a última macro gravada, porque agora adiciona cursores.
+As notas trazem um mapeamento em Lua para quem quiser o comportamento antigo de volta.
+Outra novidade é o async em Lua.
+O novo módulo vim ponto async traz concorrência estruturada com corrotinas.
+Um script pode disparar várias tarefas, esperar todas, tratar erros e cancelar o grupo inteiro.
+E uma tarefa só termina quando as filhas terminam.
+Diferente do async e await do JavaScript, qualquer função pode esperar dentro de uma tarefa, e control C interrompe a espera.
+Há também outras mudanças de uso diário.
+O netrw, explorador de arquivos herdado do Vim, foi substituído por um script pequeno chamado dir ponto lua.
+Menus embutidos, como os dos comandos browse, recover e tselect, passam pela função de seleção da interface do Neo vim.
+Então um seletor como o F Z F lua assume esses menus.
+Um novo recurso mostra imagens pelo protocolo gráfico do terminal kitty.
+A opção autoread usa observadores de arquivo e detecta mudanças externas na hora.
+E a janela de linha de comando, aberta com Q e dois-pontos, virou um buffer comum, sem as restrições antigas.
+O projeto também gera uma versão em WebAssembly a cada commit, um caminho para rodar o editor no navegador e em outros ambientes.
+As notas da versão avisam que isso ainda é muito experimental.
+No fim do anúncio, [K IY1 Z] diz que os agentes de IA voltam a questionar o papel dos editores.
+E defende que o Neo vim mantenha um nicho claro.
+As fontes são o anúncio do Neo vim zero ponto treze, as notas da versão e a página de lançamento no "Git Hub".
+Agora, a falha Nêmesis, que dá execução remota de código em servidores I I S com uma única requisição.
+E os ataques em massa começaram horas depois da correção.
+A Microsoft corrigiu em oito de dezembro a C V E 2026, quatorze dois sete quatro oito, apelidada de Nêmesis.
+A nota é nove vírgula oito, de dez.
+Ela atinge o I I S, o servidor web do Windows, quando roda aplicações A S P ponto NET no ponto NET Framework, a versão clássica da plataforma.
+Um atacante sem login manda uma única requisição do tipo GET e executa código no servidor.
+E quem está exposto a essa falha?
+Segundo o SANS Internet Storm Center, todo I I S com A S P ponto NET no ponto NET Framework sem a atualização está vulnerável.
+O A S P ponto NET Core e o ponto NET cinco ou posterior ficam de fora.
+O Bleeping Computer lembra que a falha está no próprio pipeline do I I S e do ponto NET Framework.
+Então até um servidor que só mostra a página padrão do I I S pode ser alvo.
+Isso inclui produtos da Microsoft que rodam sobre o I I S, segundo o Bleeping Computer.
+Entre eles, o Outlook na web do Exchange, o SharePoint Server e portais do W S U S.
+A Vuln Check, citada pela Dark Reading, contou pelo menos dois milhões de hosts na internet com produtos Microsoft que usam o I I S de alguma forma.
+Uma varredura externa não mostra quais deles já têm a correção.
+Antes, um conceito: compilação dinâmica.
+No A S P ponto NET clássico, uma página A S P X não precisa chegar compilada ao servidor.
+Na primeira requisição, o servidor gera código-fonte a partir dela e compila na hora.
+A Microsoft descreve a falha como injeção de código nesse passo.
+Caracteres especiais no caminho da URL escapam das diretivas do código gerado, e o servidor compila código do atacante.
+E como a cadeia de ataque funciona?
+O pesquisador Adam Kues, da Searchlight Cyber, juntou três peças numa só requisição.
+A primeira é uma brecha na checagem de travessia de diretório do A S P ponto NET.
+Ela só aparece com caminhos acima de duzentos e cinquenta e nove caracteres, no modo legado de tratar caminhos.
+Esse modo vem ligado por padrão em aplicações que miram versões do framework anteriores à quatro ponto seis ponto dois.
+A segunda peça é um ponteiro desatualizado no filtro que tira da URL os tokens de sessão sem cookie.
+É um recurso antigo, que continua ativo por padrão.
+A terceira é injeção de código no compilador V B ponto NET, usando uma página que o próprio Windows guarda na pasta Win S X S.
+O código roda com a conta do pool de aplicação do I I S.
+O SANS avisa que subir dali para SYSTEM, a conta máxima do Windows, é trivial.
+Isso porque essa conta tem por padrão o privilégio chamado "Se Impersonate Privilege".
+Seth Gibson, da Vuln Check, disse à Dark Reading que aplicações com um "Target Framework" moderno na configuração barram o método que a empresa usou.
+Mas o site padrão do I I S e o W S U S não barram.
+A IA ajudou, mas com muita condução.
+Kues conta que usou o GPT cinco ponto seis Sol, e depois o Daybreak Blue seis Astra, que testava em acesso privado.
+Os dois serviram para fazer engenharia reversa do I I S.
+Ele escreve que os modelos ainda precisaram de "muita condução" sobre onde procurar e como encadear as peças.
+A falha foi comunicada à Microsoft em dois de dezembro, em conjunto com a OpenAI.
+E a exploração começou em horas.
+A GreyNoise viu as primeiras tentativas por volta das sete da manhã, no horário U T C, de nove de dezembro.
+Isso dá quatro da manhã no horário de Brasília.
+Desde a correção, saíram várias provas de conceito públicas, entre elas uma da Vuln Check.
+Segundo o Bleeping Computer, um pesquisador da [HH AH1 N T R IH0 S] falou na noite de nove de dezembro.
+Ele disse que mais de mil e trezentos hosts, em centenas de organizações, já tinham sido invadidos.
+A [HH AH1 N T R IH0 S] relata o que vem depois da invasão.
+Comandos de reconhecimento, mineradores de criptomoeda, ferramentas de escalada de privilégio, coleta de credenciais e webshells.
+A CISA, agência de cibersegurança dos Estados Unidos, incluiu a falha no catálogo de vulnerabilidades exploradas em nove de dezembro.
+E deu às agências federais até doze de dezembro para corrigir.
+O NCSC britânico também emitiu alerta.
+Um detalhe para quem acompanha pelo site da Microsoft.
+Na página da falha, consultada na manhã de dez de dezembro, o campo "Exploited" ainda aparecia como "No".
+A CISA, o NCSC e várias empresas de segurança já registram ataques reais.
+Então não vale esperar esse campo mudar para agir.
+E tem a chave que sobrevive ao patch.
+Segundo o Bleeping Computer, os atacantes estão roubando a "machine key" do A S P ponto NET.
+É a chave que o servidor usa para assinar e cifrar dados como o "View State".
+O SANS explica o risco: com essa chave, dá para voltar a executar código por desserialização, mesmo depois da correção.
+Por isso, corrigir não basta para quem ficou exposto.
+O que a Microsoft e os pesquisadores recomendam?
+A Microsoft pede para aplicar a atualização de segurança do ponto NET Framework e reiniciar os servidores.
+E também para atualizar aplicações de terceiros baseadas em A S P ponto NET para versões com a correção.
+Charles Carmakal, C T O da Mandiant, citado pelo Bleeping Computer, recomenda priorizar os I I S expostos à internet.
+E, se não der para corrigir já, usar regras de firewall de aplicação web, o W A F, como medida temporária.
+A Microsoft frisa que o W A F complementa a correção e não a substitui.
+O SANS recomenda trocar a "machine key" de servidores expostos que ficaram sem correção.
+E o NCSC sugere, se possível, isolar o sistema afetado e substituí-lo por um novo, já atualizado.
+Ou então restringir o acesso à faixa de I Ps da organização.
+As fontes deste bloco são Searchlight Cyber, Microsoft, SANS, Bleeping Computer, Dark Reading, NCSC e CISA.
+A próxima história é sobre repetir operações com segurança.
+Dois posts do Tab News mostram como evitar pagamento em dobro quando a fila repete a mensagem.
+E o "Git Hub" conta como novas tentativas sem freio afetaram sessenta e cinco porcento das execuções do Actions.
+Dois desenvolvedores publicaram no Tab News, em nove de dezembro, estudos detalhados sobre o mesmo problema.
+O que fazer quando um sistema de pagamento recebe a mesma ordem duas vezes?
+No mesmo dia, o "Git Hub" publicou o relatório de disponibilidade de novembro, com um caso em que repetir pedidos sem freio piorou uma pane.
+Antes, um conceito: idempotência.
+Uma operação é idempotente quando executá-la duas vezes tem o mesmo efeito que executá-la uma vez.
+Nos dois posts, a fila entrega cada mensagem "pelo menos uma vez".
+Ela chega, mas pode chegar repetida.
+Então quem consome a fila precisa aguentar a repetição.
+Primeiro, a janela entre o commit e a confirmação.
+No primeiro post, o autor luan rodrigues dev imagina um "worker" que grava o pagamento no Postgri [EH1 S] [K Y UW1] [EH1 L] e faz o commit.
+Só que ele morre antes de confirmar a mensagem ao Rabbit M Q, o que se chama de "ack".
+A fila então entrega a mesma mensagem a outro "worker".
+Inverter a ordem só troca o problema.
+Com a confirmação antes do commit, uma queda no meio faz o pagamento nunca ser processado.
+O autor explica que são dois sistemas independentes, e a transação do banco não engloba a confirmação da fila.
+Por isso, reprocessar é normal nessa arquitetura.
+Nem é preciso o gateway de pagamento mandar o webhook duas vezes.
+Uma única notificação pode virar várias execuções dentro da própria infraestrutura.
+E por que perguntar "já vi esse evento?" não basta?
+A solução comum é guardar os IDs dos eventos processados e consultar antes de agir.
+Mas dois "workers" podem consultar ao mesmo tempo, receber "não" e processar os dois.
+No nível de isolamento padrão do Postgri [EH1 S] [K Y UW1] [EH1 L], o "read committed", isso acontece mesmo dentro de transações.
+E travar a linha com "select for update" não ajuda, porque não há linha para travar se o registro ainda não existe.
+A saída proposta é deixar a restrição de unicidade do banco coordenar os "workers".
+Isso com um insert que simplesmente não faz nada quando encontra conflito.
+Só uma transação consegue gravar aquela chave, e a outra encontra o conflito.
+O autor frisa que esse registro precisa estar na mesma transação da mudança financeira.
+Senão, o evento pode ficar marcado como processado sem a assinatura ter sido renovada.
+Outro ponto: deduplicar a operação, não a notificação.
+Dois eventos com IDs diferentes, um de "aprovado" e outro de "confirmado", podem representar o mesmo pagamento.
+O inverso também acontece, e um timeout pode levar a uma segunda tentativa.
+Se as duas cobranças da mesma fatura de quarenta e nove reais e noventa centavos são aprovadas, o cliente pagou de fato noventa e nove reais e oitenta centavos.
+Para esse caso, o autor sugere registrar os dois pagamentos, mas conceder só um período de assinatura por fatura.
+O excedente vira uma ocorrência a conciliar ou estornar.
+Ele também aponta que somar trinta dias à data de expiração não é idempotente, porque rodar duas vezes dá sessenta dias.
+A alternativa é a própria fatura definir o período concedido.
+E tem um detalhe: o outbox também repete.
+O padrão outbox transacional grava a intenção de publicar um evento na mesma transação do pagamento, e outro processo publica depois.
+Isso resolve a consistência entre banco e fila.
+Mas o publicador pode morrer depois de publicar e antes de anotar que publicou.
+Os consumidores continuam precisando lidar com repetição, um detalhe que o autor diz receber pouca atenção.
+O segundo post, do autor dedezza um D, descreve o PayWallet, com cinco camadas.
+É um projeto de demonstração com Java vinte e um, Spring Boot, Postgres, Redis e Kafka.
+O ponto de partida é o timeout no app.
+O servidor pode ter feito a transferência, e só a resposta se perdeu.
+Se o usuário tenta de novo e o servidor aceita, o dinheiro sai duas vezes.
+Na primeira camada, o app gera uma chave de idempotência uma vez por pagamento e envia num cabeçalho da requisição.
+Essa chave é reaproveitada nas novas tentativas por até uma hora.
+E um hash do formulário, com valor, destinatário e mensagem, indica se ainda é o mesmo pagamento.
+Na segunda camada, se a chave já existe no registro de transações, a [EY1 P IY1 AY1] devolve a resposta original, com status duzentos.
+E com um cabeçalho avisando que aquela resposta é uma repetição.
+Uma trava no Redis responde quatrocentos e nove a pedidos simultâneos, e a mesma chave com outro valor recebe quatrocentos e vinte e dois.
+Na terceira, no banco, uma coluna única na chave é a garantia final, caso a trava do Redis expire ou se perca.
+A quarta camada olha a rede externa.
+Antes de estornar um Pix recusado, um "worker" consulta o status na rede.
+Isso porque a recusa pode ser só de um reenvio duplicado de um Pix que já foi pago.
+A quinta camada cuida dos eventos, com outbox transacional no Kafka e consumidores que ignoram duplicados.
+O autor descreve testes em que dez requisições paralelas com a mesma chave criam uma só transferência.
+Ele também lista as limitações: a chave do app expira em uma hora e fica presa à aba do navegador.
+Uma nova tentativa em outra aba vira outro pagamento para a [EY1 P IY1 AY1].
+E quando a nova tentativa vira o problema?
+No relatório de novembro, o "Git Hub" conta que, em nove de novembro, migrava um banco central do Actions para uma nova região.
+Os limites internos de taxa da região nova estavam baixos demais, e os pedidos começaram a ser rejeitados.
+Segundo o "Git Hub", os serviços repetiram esses pedidos sem tratar a resposta de limite de taxa como falha, então não recuaram.
+As novas tentativas jogaram ainda mais tráfego numa região já acima do limite.
+No pior momento, sessenta e cinco porcento das execuções de workflow foram afetadas.
+A empresa diz que está mudando os serviços do Actions para recuar e esperar diante desse tipo de erro.
+As três histórias tratam a mesma questão por lados diferentes.
+Repetir só é seguro quando a operação aguenta a repetição, e quando quem repete sabe a hora de esperar.
+O blog já tratou do assunto quando a Uber freou tempestades de novas tentativas.
+E também quando agentes de IA pagaram duas vezes por causa de um timeout.
+As fontes são os dois posts do Tab News, o repositório do PayWallet e o blog do "Git Hub".
+Para fechar as histórias principais, o Slack conta como o "Speck", seu agente de código interno, ganhou três versões de arquitetura em nove meses.
+E como ele já faz mais da metade dos merges nos repositórios principais.
+A equipe de engenharia do Slack publicou em nove de dezembro a história do "Speck", o agente de código que a empresa usa internamente.
+Segundo o Slack, na primeira semana de dezembro o "Speck" fez o merge de mais de cinco mil pull requests.
+Isso é mais da metade dos PRs nos repositórios principais.
+São números da própria empresa, num texto que também divulga a plataforma Slack Code.
+A versão um foi um sidecar com o Claude [EY1 JH AH0 N T] S D K.
+O projeto começou em fevereiro de 2026, e o alfa saiu em maio.
+Um serviço pequeno, o sidecar, rodava ao lado do código no ambiente de desenvolvimento remoto, executando o Claude [EY1 JH AH0 N T] S D K.
+O app do Slack só repassava as mensagens.
+Como o S D K já trazia o loop do agente e as ferramentas, o alfa ficou pronto em cerca de três meses.
+Depois veio a ideia de um canal por tarefa.
+Em junho, o Slack lançou internamente os canais do Slack Code.
+Cada tarefa ganha um canal com a conversa, o ambiente, o diff, a documentação e o PR.
+A ideia é alguém ler o plano e dizer "não é assim" antes de qualquer PR existir.
+Isso leva a discussão da revisão para a autoria.
+Um detalhe importante: o agente não tem acesso próprio.
+Cada mensagem roda com a conta do "Git Hub", a conexão do Slack e as ferramentas M C P de quem a enviou.
+O "Speck" faz commits e abre PRs em nome dessa pessoa.
+Se duas pessoas trabalham no mesmo canal, cada pedido gera commits com o nome de quem pediu, e cada um responde pelo que pediu.
+A versão dois trouxe um harness próprio.
+O sidecar prendia o agente a um ambiente por sessão, pensado para uma pessoa num branch.
+Pedidos que cruzavam dois repositórios davam erro, e as sessões demoravam a começar.
+No fim de agosto, a equipe desenhou um harness em que o agente roda fora dos ambientes, num serviço de backend.
+Esse harness usa um framework open source para o loop do agente, e um motor de workflow que roda cada turno como um workflow.
+O estado das sessões fica no Redis, e o mesmo loop roda modelos da Anthropic e da OpenAI.
+O próprio modelo decide quais repositórios e quantos ambientes a tarefa precisa.
+No fim de outubro, a primeira resposta saía em oito vírgula cinco segundos na mediana, três vezes mais rápido que antes.
+E o que acontece depois do PR?
+Resultados de C I, revisões e conflitos de merge chegam ao "Speck" por webhook e iniciam um turno em nome de quem abriu o PR.
+O modelo decide o que fazer, e cada pessoa pode desligar a reação automática para cada tipo de evento.
+A versão três usa micro V Ms.
+O crescimento esbarrou na capacidade: faltaram ambientes, e até os limites de taxa da [EY1 P IY1 AY1] do próprio Slack frearam o agente.
+A terceira versão, em andamento, roda o agente dentro de uma micro V M com o código e as ferramentas, que pode ser parada e retomada.
+Nas palavras do Slack, o agente volta para dentro do ambiente, mas agora num ambiente feito para agentes.
+O texto também descreve o que o Slack chama de "fábricas de software": canais que ficam abertos e pegam trabalho sozinhos.
+Um deles procura testes instáveis a cada hora e prepara a correção para o time responsável.
+Nesses fluxos, o "Speck" propõe mudanças para uma pessoa fazer o merge, e chama alguém quando a ação passa das suas permissões.
+A fonte deste bloco é o blog de engenharia do Slack.
+Agora, os destaques rápidos de hoje.
+A HashiCorp confirma acesso indevido ao H C P Terraform e suspende o serviço.
+Numa atualização de nove de dezembro do seu boletim de segurança, a empresa diz ter encontrado acesso não autorizado ao H C P Terraform, o antigo Terraform Cloud.
+E suspendeu o serviço para conter o ataque.
+O Vault, o Terraform e os outros produtos auto-hospedados ficam fora do escopo, e a HashiCorp promete avisar os clientes afetados.
+A atualização saiu no mesmo boletim do ataque ao C I da HashiCorp, mas a empresa não diz se os dois casos estão ligados.
+A fonte é a própria HashiCorp.
+No próximo destaque, quatro falhas encadeadas no G Visor levam de um contêiner a root no host.
+O G Visor é a sandbox do Google que põe um kernel em espaço de usuário entre o contêiner e o Linux.
+A Xint publicou em oito de dezembro uma cadeia em que uma imagem de contêiner maliciosa, na configuração padrão, escreve no disco raiz do host e executa código como root.
+Afeta as versões do G Visor datadas de dezenove de outubro a nove de novembro de 2026.
+A correção está na versão de trinta de novembro.
+A Xint relatou ainda um desvio de um patch anterior, que está em análise.
+A fonte é o blog da Xint, que publicou a pesquisa.
+Em seguida, a CISA marca como explorada uma falha do kernel Linux corrigida em junho.
+A C V E 2026, cinquenta e dois nove um zero, é uma condição de corrida no reuseport com B P F.
+Um programa C B P F era liberado enquanto ainda podia ser lido, e a memória liberada seguia em uso.
+A CISA diz que um atacante local pode usá-la para virar root.
+A agência a pôs no catálogo de exploradas em nove de dezembro, sem detalhar os ataques.
+As séries estáveis já têm a correção, como a seis ponto seis ponto cento e quarenta e três e a seis ponto doze ponto noventa e quatro.
+Também a seis ponto dezoito ponto trinta e seis e a sete ponto zero ponto treze.
+As fontes são a CISA e o N V D.
+Outro destaque: a G lib C deixa a variável "output charset" chegar a programas setuid desde a versão dois ponto dois.
+A falha é a C V E 2026, treze seis dois sete zero, de nota sete vírgula oito.
+Nela, a G lib C das versões dois ponto dois a dois ponto quarenta e quatro não limpa essa variável de ambiente para programas privilegiados.
+Quem já tem acesso local e roda programas setuid pode escalar privilégios.
+A correção entrou no código da futura dois ponto quarenta e cinco, e Ubuntu e Debian já publicaram pacotes corrigidos.
+Processos abertos continuam com a biblioteca antiga até serem reiniciados.
+As fontes são o aviso da G lib C na lista O S S Security, além de Ubuntu e Debian.
+O Node ponto J S publica correções de segurança nas três linhas L T S.
+As versões vinte e seis ponto quinze ponto zero, vinte e quatro ponto vinte e quatro ponto zero e vinte e dois ponto vinte e quatro ponto zero saíram em nove de dezembro.
+As três são lançamentos de segurança.
+Só a vinte e seis ponto quinze ponto zero corrige dezessete falhas, quatro de severidade alta.
+Uma está no H T T P dois, duas em checagens de T L S, e uma na leitura de chaves públicas no formato P E M.
+Ela também atualiza o Open S S L para três ponto cinco ponto dez.
+Quem empacota Node em contêiner precisa reconstruir as imagens.
+As fontes são as notas de lançamento das três versões do Node ponto J S.
+Agora, uma falha explorada no FortiManager deixa atacante sem login executar comandos.
+A C V E 2026, quatorze sete cinco sete sete, de nota nove vírgula seis, atinge o FortiManager e o FortiAnalyzer.
+São consoles da Fortinet para gerenciar equipamentos e analisar logs.
+A empresa confirma ataques ao FortiManager.
+A correção está nas versões oito ponto zero ponto três e sete ponto seis ponto nove, e as séries sete ponto quatro e sete ponto dois não são afetadas.
+Um sinal de invasão é um arquivo de backup de chaves de autenticação na pasta temporária, visível com um comando de diagnóstico do sistema de arquivos.
+O nome exato do arquivo e o comando estão no artigo escrito.
+A fonte é o aviso de segurança da Fortinet.
+Para fechar, uma pegadinha do cron.
+Uma linha que pede meia-noite, no dia treze, na sexta-feira, não quer dizer "sexta-feira treze".
+Um post no Tab News lembra que, quando os campos de dia do mês e de dia da semana estão ambos restritos, o cron roda quando qualquer um bate, como diz o manual do crontab.
+Então a linha roda todo dia treze e toda sexta.
+São seiscentas e vinte e sete vezes entre 2027 e 2036, contra quinze sextas-feiras treze.
+Recontamos o calendário, e os números conferem.
