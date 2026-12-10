@@ -178,7 +178,8 @@ Refactor) before starting.
 ## Deploy
 
 Triggered manually via GitHub Actions. Go to **Actions → Deploy to GitHub Pages
-→ Run workflow**.
+→ Run workflow**, or from a terminal:
+`gh workflow run deploy.yml --ref main`.
 
 ---
 
