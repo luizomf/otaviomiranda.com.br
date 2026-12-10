@@ -3,28 +3,20 @@
 > **Public repository.** Code, commits, issues and PRs here are public: keep
 > secrets, credentials, private IPs or paths, and personal context out of them.
 
-AI context for this repository. Read this before doing anything.
+Personal site and blog. Astro SSG, deployed to GitHub Pages by
+`.github/workflows/deploy.yml`, manual dispatch only:
+`gh workflow run deploy.yml --ref main`.
 
----
+## Checks
 
-## Who / Environment
+- `npm run build`: search-index, CSS-token and social-meta checks around
+  `astro check` and the build.
+- `npm run lint`: `astro check` plus Prettier (`npm run lint:fix` rewrites).
+- `npm run test:search`, `test:fonts`, `test:css-tokens`, `test:rss`; CI
+  (`test.yml`) runs these plus `test:editor` on every PR and push to `main`.
+- `npm run test:editor`: Playwright against a running dev server (README).
 
-- **Owner:** Luiz Otávio — Tech Lead, content creator, educator (300k+
-  students).
-- **Stack:** macOS, Neovim, Tmux, Node.js, TypeScript.
-- **Tone:** teammate, direct, no corporate fluff.
-- **Language:** Match the owner's language in chat. Keep code, comments,
-  documentation, commits, PRs, issues, and other repository artifacts in
-  English. The owner's native language is Brazilian Portuguese; ignore typos and
-  casual spelling in conversation.
-
----
-
-## Project — otaviomiranda.com.br
-
-Personal site + blog. Astro SSG, deployed to GitHub Pages via Actions.
-
-### Key paths
+## Key paths
 
 | Path                    | What                                                                         |
 | ----------------------- | ---------------------------------------------------------------------------- |
@@ -32,14 +24,29 @@ Personal site + blog. Astro SSG, deployed to GitHub Pages via Actions.
 | `src/components/`       | All UI components (see comments inside each file)                            |
 | `src/layouts/`          | `BaseLayout` (all pages) · `BlankLayout` (editor only)                       |
 | `src/styles/global.css` | Global CSS only — variables, reset, cross-component rules                    |
-| `src/content/posts/`    | Markdown posts (`text.md` + frontmatter)                                     |
+| `src/content/posts/`    | Posts: `<year>/<slug>/text.md` + frontmatter, `images/`, `tts.txt`           |
 | `src/content.config.ts` | Zod schema for content collection                                            |
 | `src/config/`           | Static data (courses, testimonials, contacts, coupon)                        |
 | `src/utils/`            | `post-date.ts`, `post-path.ts` — helpers for content collection              |
-| `scripts/`              | One-off Node.js migration scripts, NOT part of the build                     |
+| `scripts/`              | Build checks, their tests, `new_post.mjs`, one-off migration scripts         |
 | `astro.config.mjs`      | Astro config — site URL, integrations, image settings                        |
 
-### Architecture decisions (stable)
+## Automated daily posts
+
+An automated job publishes a daily news roundup from a checkout of this repo: it
+commits a new post under `src/content/posts/<year>/<slug>/`, pushes straight to
+`main` and dispatches a deploy; later it adds the post's `audio:` frontmatter
+and deploys again. Its working files live in the ignored `run_dir/`.
+
+- Pushing your own work to `main` is fine, and so is a PR; pick what fits.
+- The job fetches first and stops when its checkout isn't a clean `main` equal
+  to `origin/main`. After landing something on `main` from elsewhere,
+  fast-forward the job's checkout (`git pull --ff-only`), and leave any checkout
+  you work in back on a clean `main`.
+- Force-pushing `main` would drop or fork the job's published posts; push
+  normally.
+
+## Architecture decisions (stable)
 
 - **Scoped styles by default.** CSS that belongs to one component lives in its
   `<style>` block. Only truly global/cross-component CSS goes in `global.css`.
@@ -55,101 +62,19 @@ Personal site + blog. Astro SSG, deployed to GitHub Pages via Actions.
   `.section-title`, `.section-line`) because `.section-line` is used as slotted
   content in contacts.astro and scoped styles wouldn't reach it.
 
----
+## Conventions
 
-## Workflow
-
-**Prefer test-driven development (TDD) whenever practical.**
-
-**Issues → branch → PR → merge.** That's it.
-
-### Worktree location
-
-All new Git worktrees must live under
-`~/sannux-data/worktrees/<repo>/<worktree_name>`. Never create them inside a
-project checkout or as its sibling. This host-local root is excluded from
-`synchosts`; transfer anything needed on another host deliberately. Do not move
-or remove existing worktrees solely to satisfy this policy.
-
-1. **Pick an issue** from GitHub Issues. If none exists, create one first using
-   the appropriate issue template.
-2. **Create a branch** for that issue.
-3. **Work in small conventional commits** (`feat`, `fix`, `refactor`, `chore`,
-   `docs`).
-4. **Open a PR** using the PR template and reference the issue in the body
-   (`closes #N`).
-5. **Merge** the PR. GitHub closes the linked issue automatically.
-6. **Clean up** the completed task locally and remotely (see below).
-
-Before reviewing, updating, or commenting on a PR, check its current state.
-Merged or closed PRs are historical, read-only records: do not modify or comment
-on them unless the user explicitly asks. Put follow-up work in an issue or a new
-PR.
-
-No local task files. No MEMORY.md ceremony. The git log + Issues + PRs are the
-record.
-
-### Post-delivery cleanup
-
-Delivery includes cleanup, not just a merged PR. Once the work is merged:
-
-- Confirm the primary checkout is available to this task before switching or
-  updating it, even if it is clean. If another task owns or actively uses it,
-  leave it untouched and report the return to `main` as blocked pending
-  coordination. Otherwise, switch it to `main` and fast-forward to the remote.
-- Remove the completed task's branches locally and remotely after verifying
-  their work is included in `main`.
-- Remove clean temporary worktrees created for the task, then prune stale
-  worktree and remote-tracking references.
-- Remove task-owned scratch directories and disposable artifacts, including
-  `.scratch`, temporary `run_dir` outputs, test reports, screenshots, and logs.
-  Keep committed deliverables and reusable dependencies/build caches.
-- Stop task-owned servers and watchers; close browser tabs or sessions created
-  for the task unless the owner explicitly wants them left running.
-- Verify the checkout is clean and report any intentionally retained resources
-  or cleanup blockers before calling the task complete.
-
-This is standing authorization for **task-scoped, post-merge cleanup**. It is
-not permission to delete other people's work or every non-`main` branch. Inspect
-ownership, uncommitted changes, and unmerged commits first. If ownership is
-unclear or cleanup could discard unmerged work, preserve it and ask the owner.
-Never force-remove dirty worktrees or use blanket cleanup commands to bypass
-these checks. Preserve `main` and the primary worktree.
-
-### Commit style
-
-```
-type(scope): short imperative description
-
-Optional (but desired for context) body explaining the why.
-
-Co-Authored-By: <AGENT_NAME> <noreply@AGENT_COMPANY.com>
-```
-
-### Safety rules
-
-- Never force-push `main`.
-- Destructive git operations outside the standing post-delivery cleanup
-  authorization require explicit user confirmation.
-- Never commit `.env` or secrets.
-
----
+- Conventional commits (`feat`, `fix`, `refactor`, `chore`, `docs`), with the
+  why in the body.
+- Repository artifacts (code, docs, commits, PRs, issues) are in English; post
+  content is in Brazilian Portuguese.
 
 ## GitHub Discussions
 
-GitHub Discussions is enabled on this repo as a **general dev forum** and as the
-**blog comment system** (via [giscus](https://giscus.app)).
-
-- **Forum:** community-facing space for Q&A, ideas, polls, show-and-tell, and
-  announcements. Not widely advertised yet — organic traffic only for now, but
-  intended to grow into a proper forum.
-- **Blog comments:** each blog post has a giscus widget that maps to a
-  Discussion in the "Geral" category. The giscus bot creates the Discussion
-  automatically on first comment.
-- **Categories:** Geral, Novidades, Perguntas e Respostas, Mostrar algo, Ideias,
-  Enquetes.
-
----
+Discussions is the site's dev forum and its **blog comment system** via
+[giscus](https://giscus.app): each post maps to a Discussion in the "Geral"
+category, which the giscus bot creates on the first comment. Categories: Geral,
+Novidades, Perguntas e Respostas, Mostrar algo, Ideias, Enquetes.
 
 ## Editor page note
 
