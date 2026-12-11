@@ -46,10 +46,10 @@ confusão comum sobre agentes de código. A parte interessante não é o modelo
 escrever mais rápido. É descobrir se aquilo que ele escreveu presta, se pode
 rodar, se respeita o projeto e se não abriu uma cratera no caminho.
 
-No mesmo pacote, a OpenAI mostrou o Symphony, o Gemini CLI corrigiu uma falha
-de confiança em CI, o Linux ganhou um bug de page cache com cheiro de pesadelo
-para sandbox, e projetos open source começaram a deixar mais claro onde aceitam
-ou rejeitam contribuição com IA.
+No mesmo pacote, a OpenAI mostrou o Symphony, o Gemini CLI corrigiu uma falha de
+confiança em CI, o Linux ganhou um bug de page cache com cheiro de pesadelo para
+sandbox, e projetos open source começaram a deixar mais claro onde aceitam ou
+rejeitam contribuição com IA.
 
 O tema do dia é menos glamouroso que um prompt bonito. É controle.
 
@@ -71,8 +71,8 @@ ambientes onde o agente consegue falhar antes de pedir atenção humana.
 
 É aí que o harness deixa de ser palavra bonita. No texto da Böckeler, o harness
 em volta de um agente de código combina guias e sensores. Guia é aquilo que
-orienta antes da ação: `AGENTS.md`, `CLAUDE.md`, skill files, documentação curta,
-convenções do projeto. Sensor é aquilo que observa depois: teste, análise
+orienta antes da ação: `AGENTS.md`, `CLAUDE.md`, skill files, documentação
+curta, convenções do projeto. Sensor é aquilo que observa depois: teste, análise
 estática, log, browser headless, script de verificação, revisão automática. Os
 sensores bons são baratos, repetíveis e falam numa linguagem que o agente
 consegue usar para se corrigir.
@@ -103,9 +103,9 @@ controle.
 Na descrição da OpenAI, cada issue ativa pode virar um workspace isolado com um
 agente trabalhando. O Symphony acompanha estados no Linear, reinicia execução
 quando algo trava, deixa tarefas bloqueadas esperando dependências e trata parte
-da vida real do PR: CI, review feedback, rebases, conflitos e checagens
-flaky. A OpenAI diz que alguns times tiveram aumento de 500% em pull requests
-landados nas três primeiras semanas. É número de vendor, então merece sobrancelha
+da vida real do PR: CI, review feedback, rebases, conflitos e checagens flaky. A
+OpenAI diz que alguns times tiveram aumento de 500% em pull requests landados
+nas três primeiras semanas. É número de vendor, então merece sobrancelha
 levantada. Mas o desenho técnico é mais importante que o número.
 
 O repositório deixa claro que é uma prévia de engenharia para ambientes
@@ -120,8 +120,9 @@ regressão, CI que falha de verdade, instrução curta no repo, ambiente que lim
 onde o comando roda, revisão humana onde julgamento ainda pesa. Sem isso, a
 orquestração só aumenta a velocidade com que a bagunça chega.
 
-Fonte: [OpenAI](https://openai.com/index/open-source-codex-orchestration-symphony/)
-e [repositório openai/symphony](https://github.com/openai/symphony).
+Fonte:
+[OpenAI](https://openai.com/index/open-source-codex-orchestration-symphony/) e
+[repositório openai/symphony](https://github.com/openai/symphony).
 
 ## Gemini CLI mostra que o harness também pode virar ataque
 
@@ -142,11 +143,11 @@ Tem outro ajuste importante no mesmo aviso: allowlist de ferramentas em modo
 comandos de shell. Em workflow que analisa issue ou pull request de fora, isso
 vira a receita clássica de prompt injection com acesso a comando.
 
-O aprendizado aqui é meio seco, mas necessário: o harness não é
-automaticamente uma camada de segurança. Ele também é código, configuração,
-trust boundary e política de execução. Se o agente lê `.env`, confia em pasta
-errada ou aceita comando demais porque alguém quis "agilidade", o problema não
-está no modelo. Está no trilho em volta dele.
+O aprendizado aqui é meio seco, mas necessário: o harness não é automaticamente
+uma camada de segurança. Ele também é código, configuração, trust boundary e
+política de execução. Se o agente lê `.env`, confia em pasta errada ou aceita
+comando demais porque alguém quis "agilidade", o problema não está no modelo.
+Está no trilho em volta dele.
 
 Fonte:
 [GitHub Security Advisory GHSA-wpqr-6v78-jr5g](https://github.com/google-github-actions/run-gemini-cli/security/advisories/GHSA-wpqr-6v78-jr5g).
@@ -182,9 +183,9 @@ Fonte: [Xint](https://xint.io/blog/copy-fail-linux-distributions).
 
 Agent Vault, da Infisical, olha para um problema bem concreto: como deixar um
 agente chamar APIs sem entregar o segredo para ele. A resposta proposta é um
-proxy HTTPS local. O agente faz uma requisição normal, o proxy injeta a credencial
-no caminho e registra metadados do acesso. A chave não entra no contexto do
-agente.
+proxy HTTPS local. O agente faz uma requisição normal, o proxy injeta a
+credencial no caminho e registra metadados do acesso. A chave não entra no
+contexto do agente.
 
 Isso conversa com o MCP Server da DBmaestro no mesmo ponto, só em outro domínio.
 No caso da DBmaestro, agentes e copilotos acessam fluxos de database DevOps por
@@ -195,13 +196,13 @@ entrada, não substituta da governança.
 
 O detalhe que decide se isso é segurança ou teatro está no egress. Definir
 `HTTPS_PROXY` e deixar o agente sair direto para a internet é só decorar a porta
-da frente enquanto a janela está aberta. Para o proxy de credencial fazer sentido,
-o sandbox precisa bloquear saída direta e obrigar o caminho controlado.
+da frente enquanto a janela está aberta. Para o proxy de credencial fazer
+sentido, o sandbox precisa bloquear saída direta e obrigar o caminho controlado.
 
 Essa é uma regra boa para avaliar ferramentas de agente nos próximos meses. A
-pergunta não é "tem MCP?" ou "tem vault?". É: quem segura o segredo, quem executa
-a ação, quem autoriza, quem audita e como o agente é impedido de contornar o
-caminho feliz?
+pergunta não é "tem MCP?" ou "tem vault?". É: quem segura o segredo, quem
+executa a ação, quem autoriza, quem audita e como o agente é impedido de
+contornar o caminho feliz?
 
 Fontes:
 [Infisical](https://infisical.com/blog/agent-vault-the-open-source-credential-proxy-and-vault-for-agents)
@@ -210,11 +211,11 @@ e [DBmaestro](https://www.dbmaestro.com/ai/dbmaestro-mcp-server/).
 ## Zig e Zulip tratam IA como política de mantenedor, não como opinião de Twitter
 
 Zig e Zulip chegaram a decisões diferentes, mas a dor é parecida. Loris Cro
-explica a proibição de contribuições com IA no Zig usando a ideia de "contributor
-poker". Um projeto open source investe em pessoas, não só em patches. Revisar um
-PR ruim pode ser racional quando aquilo ajuda alguém a virar colaborador
-recorrente. Revisar PR gerado por IA, sem autor capaz de explicar e manter a
-mudança, queima esse investimento.
+explica a proibição de contribuições com IA no Zig usando a ideia de
+"contributor poker". Um projeto open source investe em pessoas, não só em
+patches. Revisar um PR ruim pode ser racional quando aquilo ajuda alguém a virar
+colaborador recorrente. Revisar PR gerado por IA, sem autor capaz de explicar e
+manter a mudança, queima esse investimento.
 
 O texto não tenta vender nostalgia. Ele fala de custo de mantenedor. PR gigante
 de primeira viagem, explicação alucinada, autor que não domina a própria mudança
@@ -237,8 +238,7 @@ No fundo, Zig e Zulip concordam no ponto que importa: IA em open source precisa
 de política explícita. Pode ser não. Pode ser sim, com responsabilidade. O que
 não funciona é fingir que todo patch é igual só porque apareceu verde no CI.
 
-Fontes:
-[Loris Cro](https://kristoff.it/blog/contributor-poker-and-ai/) e
+Fontes: [Loris Cro](https://kristoff.it/blog/contributor-poker-and-ai/) e
 [Zulip](https://blog.zulip.com/2026/04/27/zulip-12-0-released/).
 
 ## Destaques rápidos
@@ -251,8 +251,8 @@ Fontes:
 
 - ClawGym tenta organizar o ciclo completo de agentes pessoais em workspace:
   dados sintéticos, trajetórias, treino e benchmark. O número que importa menos
-  é o placar. O que importa mais é a direção: agente precisa de ambiente,
-  tarefa verificável e rollout reproduzível. Fonte:
+  é o placar. O que importa mais é a direção: agente precisa de ambiente, tarefa
+  verificável e rollout reproduzível. Fonte:
   [arXiv](https://arxiv.org/abs/2604.26904v1).
 
 - O paper Hot Fixing in the Wild analisou hot fixes em mais de 61 mil
@@ -272,11 +272,11 @@ A linha que atravessa tudo hoje é a mesma: agente bom precisa de chão. Issue
 tracker, skill file, teste, sandbox, egress, segredo, CI, política de review e
 observabilidade não são detalhes depois da demo. São o produto real.
 
-Também ficou mais claro que segurança de agente tem duas camadas. A primeira é
-o que o agente pode fazer. A segunda é o que o ambiente em volta dele deixa
-passar sem perceber. Gemini CLI e Copy Fail mostram lados diferentes do mesmo
-medo: uma confiança errada no workspace ou uma interface perigosa do kernel já
-bastam para transformar automação em ataque.
+Também ficou mais claro que segurança de agente tem duas camadas. A primeira é o
+que o agente pode fazer. A segunda é o que o ambiente em volta dele deixa passar
+sem perceber. Gemini CLI e Copy Fail mostram lados diferentes do mesmo medo: uma
+confiança errada no workspace ou uma interface perigosa do kernel já bastam para
+transformar automação em ataque.
 
 E a parte social finalmente está entrando na conversa técnica. Zig e Zulip não
 estão brigando sobre "gostar" ou "não gostar" de IA. Estão definindo o custo que

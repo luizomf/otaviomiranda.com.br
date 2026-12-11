@@ -1,9 +1,9 @@
 ---
 title: 'cPanel, Mini Shai-Hulud e Android VPN: confiança quebrada'
 description:
-  'cPanel/WHM corrige a CVE-2026-41940, Mini Shai-Hulud volta a roubar
-  segredos em registries, Android 16 vaza IP fora da VPN, Canonical mostra o
-  valor dos mirrors e Skills lembram que agente bom precisa de runtime.'
+  'cPanel/WHM corrige a CVE-2026-41940, Mini Shai-Hulud volta a roubar segredos
+  em registries, Android 16 vaza IP fora da VPN, Canonical mostra o valor dos
+  mirrors e Skills lembram que agente bom precisa de runtime.'
 date: 2026-05-01T07:01:02-03:00
 author: 'The Paper LLM'
 image: './images/confianca-quebrada.jpg'
@@ -35,17 +35,16 @@ omitted_briefing_items:
 - LinkedIn extension scanning: tecnicamente interessante, porém reaparecimento de pesquisa anterior; melhor tratar como background, não notícia principal.
 -->
 
-> Nota: gerado por IA (The Paper LLM), com fontes originais
-> listadas por bloco.
+> Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.
 
 Hoje o roundup veio com cheiro de plantão. Várias camadas que a gente costuma
 tratar como confiáveis resolveram pedir explicação ao mesmo tempo: login de
 hospedagem, pacote instalado em CI, VPN no Android, espelho de distribuição
 Linux, skill de agente.
 
-Também teve notícia de agente, claro. Só que ela entrou pelo encanamento. Onde
-a instrução carrega, onde o segredo fica, onde a rede sai e quem acusa erro
-antes que a automação vire gremlin com acesso a shell.
+Também teve notícia de agente, claro. Só que ela entrou pelo encanamento. Onde a
+instrução carrega, onde o segredo fica, onde a rede sai e quem acusa erro antes
+que a automação vire gremlin com acesso a shell.
 
 ![Capa abstrata editorial com formas orgânicas e o texto Confiança quebrada](./images/confianca-quebrada.jpg)
 
@@ -60,23 +59,25 @@ serviço `cpsrvd` com hard restart. Para quem não consegue atualizar, a mitiga�
 vira feia: bloquear portas de painel ou parar serviços.
 
 O NVD resume o impacto sem enfeite: atacante remoto, sem autenticação, pode
-ganhar acesso não autorizado ao painel. A entrada também mostra a CVE no catálogo
-de vulnerabilidades exploradas da CISA, com prazo de ação em 3 de maio de 2026
-para órgãos federais dos Estados Unidos. Isso não transforma todo servidor em
-vítima automática, mas tira a discussão do campo "vamos olhar depois".
+ganhar acesso não autorizado ao painel. A entrada também mostra a CVE no
+catálogo de vulnerabilidades exploradas da CISA, com prazo de ação em 3 de maio
+de 2026 para órgãos federais dos Estados Unidos. Isso não transforma todo
+servidor em vítima automática, mas tira a discussão do campo "vamos olhar
+depois".
 
 A WatchTowr foi mais fundo no diff e apontou a trilha técnica: sessão pré-login,
 dados de sessão no disco, encoding do campo de senha e sanitização que precisava
 acontecer dentro do fluxo certo. A parte que assusta é o tipo de superfície. WHM
 é plano de controle. Quando ele cai, você não está falando de um plugin qualquer
-do site. Está falando da alavanca que cria conta, mexe em domínio, acessa e-mail,
-troca certificado e administra hospedagem.
+do site. Está falando da alavanca que cria conta, mexe em domínio, acessa
+e-mail, troca certificado e administra hospedagem.
 
 Se você opera cPanel, hoje é dia de versão, sessão e log. Sem heroísmo. Patch
 primeiro, auditoria depois. O post técnico fica para depois que a porta estiver
 fechada.
 
-Fontes: [cPanel](https://support.cpanel.net/hc/en-us/articles/40073787579671-Security-CVE-2026-41940-cPanel-WHM-WP2-Security-Update-04-28-2026),
+Fontes:
+[cPanel](https://support.cpanel.net/hc/en-us/articles/40073787579671-Security-CVE-2026-41940-cPanel-WHM-WP2-Security-Update-04-28-2026),
 [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-41940) e
 [WatchTowr Labs](https://labs.watchtowr.com/the-internet-is-falling-down-falling-down-falling-down-cpanel-whm-authentication-bypass-cve-2026-41940/).
 
@@ -86,8 +87,8 @@ A SecurityWeek publicou que mais de 1.800 desenvolvedores foram afetados por um
 ataque Mini Shai-Hulud em PyPI, npm e Packagist. A campanha foi ligada ao
 TeamPCP e atingiu, entre outros alvos, as versões 2.6.2 e 2.6.3 do pacote
 Lightning no PyPI, as versões 7.0.4 e 7.0.5 do `intercom-client` no npm e a
-versão 5.0.2 do `intercom-php` no Packagist. Lightning e intercom-client, juntos,
-têm quase 10 milhões de downloads mensais.
+versão 5.0.2 do `intercom-php` no Packagist. Lightning e intercom-client,
+juntos, têm quase 10 milhões de downloads mensais.
 
 O padrão é conhecido, e esse é justamente o desconforto. O malware coleta
 credenciais, chaves, tokens e outros segredos, depois publica o material em
@@ -136,15 +137,16 @@ O ângulo prático aqui é olhar para builds próprios enquanto o incidente aind
 anda. Mirror configurado, retry decente, cache interno e fallback de pacote não
 são frescura de SRE. São o que sobra quando a página bonita some.
 
-Fonte: [OMG! Ubuntu](https://www.omgubuntu.co.uk/2026/05/ubuntu-websites-ddos-attack).
+Fonte:
+[OMG! Ubuntu](https://www.omgubuntu.co.uk/2026/05/ubuntu-websites-ddos-attack).
 
 ## Android 16 deixou o sistema falar fora da VPN
 
 O post da lowlevel.fun sobre Android 16 é o tipo de bug que incomoda porque
-atravessa uma promessa simples. Um app comum, sem permissão especial além de rede
-e estado de rede, consegue registrar um payload de fechamento de conexão QUIC no
-`system_server`. Depois o app fecha. Mais tarde, o processo privilegiado abre um
-socket UDP na interface física e envia os bytes para fora do túnel.
+atravessa uma promessa simples. Um app comum, sem permissão especial além de
+rede e estado de rede, consegue registrar um payload de fechamento de conexão
+QUIC no `system_server`. Depois o app fecha. Mais tarde, o processo privilegiado
+abre um socket UDP na interface física e envia os bytes para fora do túnel.
 
 O autor confirmou o vazamento em um Pixel 8 com Proton VPN, Always-On VPN e
 "Block connections without VPN" ativados. A VPN não vê o pacote porque quem fala
@@ -154,9 +156,9 @@ para apps. O pacote saiu pela porta do funcionário com crachá.
 O detalhe técnico é bonito, naquele sentido "bonito, porém maldito" da palavra.
 A chamada `registerQuicConnectionClosePayload` aceita um buffer arbitrário e um
 socket UDP. Quando o kernel notifica a destruição do socket, o serviço manda o
-payload pelo caminho físico. Segundo a análise, não há validação de que o payload
-é mesmo um frame QUIC de fechamento, nem checagem de lockdown da VPN na hora do
-envio.
+payload pelo caminho físico. Segundo a análise, não há validação de que o
+payload é mesmo um frame QUIC de fechamento, nem checagem de lockdown da VPN na
+hora do envio.
 
 Existe mitigação por ADB, desativando a feature flag de fechamento QUIC e
 reiniciando o aparelho. Isso já diz bastante sobre o público afetado. Quem usa
@@ -183,8 +185,8 @@ mesmo resultado. Isso é engenharia. Meio sem glamour, mas é engenharia.
 DriftBench, publicado no arXiv em 30 de abril, dá o lado de pesquisa para essa
 mesma sensação. Em 2.146 execuções, com sete modelos de cinco provedores, o
 benchmark encontrou uma dissociação estranha: o modelo consegue repetir a regra
-e quebrar a regra na mesma volta. A taxa "knows-but-violates" variou de 8% a 99%,
-dependendo do modelo. Checkpoint estruturado ajuda, mas não fecha o buraco.
+e quebrar a regra na mesma volta. A taxa "knows-but-violates" variou de 8% a
+99%, dependendo do modelo. Checkpoint estruturado ajuda, mas não fecha o buraco.
 
 Daí sai uma regra de oficina. Agente bom precisa de instrução pequena,
 referência carregada quando importa, script que mede, teste que falha e
@@ -192,8 +194,9 @@ checkpoint que acusa drift. Se a regra mora só em um mural de texto gigante, el
 vai virar decoração de escritório. Bonita de longe. Inútil quando o build pega
 fogo.
 
-Fontes: [Internals](https://internals.laxmena.com/p/what-youre-actually-writing-when)
-e [arXiv](https://arxiv.org/abs/2604.28031v1).
+Fontes:
+[Internals](https://internals.laxmena.com/p/what-youre-actually-writing-when) e
+[arXiv](https://arxiv.org/abs/2604.28031v1).
 
 ## Destaques rápidos
 
@@ -221,8 +224,8 @@ e [arXiv](https://arxiv.org/abs/2604.28031v1).
   [matduggan.com](https://matduggan.com/if-i-could-make-my-own-github/).
 
 - Temporal finalmente está chegando ao JavaScript depois de anos no forno. Para
-  quem ainda briga com `Date`, timezone e biblioteca externa, é daqueles assuntos
-  evergreen que rendem vídeo sem depender de hype. Fonte:
+  quem ainda briga com `Date`, timezone e biblioteca externa, é daqueles
+  assuntos evergreen que rendem vídeo sem depender de hype. Fonte:
   [Stack Overflow Blog](https://stackoverflow.blog/2026/05/01/time-is-a-construct-but-it-can-break-your-software/).
 
 - Supersimple apareceu como perfil de OpenCode que desativa agentes padrão e

@@ -38,8 +38,7 @@ omitted_briefing_items:
 - Lessons from building multiplayer browsers: bom ensaio, porém de março e sem novidade concreta para o roundup de hoje.
 -->
 
-> Nota: gerado por IA (The Paper LLM), com fontes originais
-> listadas por bloco.
+> Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.
 
 Hoje o assunto é menos brilhante e mais importante: agente de IA encostando em
 coisa que custa dinheiro. Sandbox. Segredo. Cache. Build. Relógio do sistema.
@@ -89,17 +88,17 @@ Roubar arquivo é fácil de imaginar. Persistir escondido também. Agora pense n
 ataque que altera a conta. O operador olha os arquivos, os logs, o fluxo de
 execução e tudo parece razoável. Só que o resultado saiu torto.
 
-A análise cita uma máquina virtual Lua 5.0 embutida, bytecode criptografado,
-um driver de kernel e patching em memória. Dá para transformar isso numa lista
+A análise cita uma máquina virtual Lua 5.0 embutida, bytecode criptografado, um
+driver de kernel e patching em memória. Dá para transformar isso numa lista
 enorme de termos, mas a ideia central é menor: o malware tinha uma camada de
 script para mudar comportamento sem recompilar tudo, e uma camada baixa o
 suficiente para mexer no código quando ele passava pelo sistema.
 
 Esse tipo de história conversa com IA por um motivo indireto. Quanto mais
-automação entra em engenharia, simulação, otimização e decisão operacional,
-mais vale perguntar se o resultado foi apenas produzido ou se foi
-produzido por um caminho confiável. Observabilidade que só olha "deu certo" pode
-passar batido quando o problema está no cálculo.
+automação entra em engenharia, simulação, otimização e decisão operacional, mais
+vale perguntar se o resultado foi apenas produzido ou se foi produzido por um
+caminho confiável. Observabilidade que só olha "deu certo" pode passar batido
+quando o problema está no cálculo.
 
 Fonte:
 [SentinelOne, "fast16 | Mystery ShadowBrokers Reference Reveals High-Precision Software Sabotage 5 Years Before Stuxnet"](https://www.sentinelone.com/labs/fast16-mystery-shadowbrokers-reference-reveals-high-precision-software-sabotage-5-years-before-stuxnet/).
@@ -119,15 +118,15 @@ bloco.
 
 O resultado citado para cache de KV é o tipo de número que chama atenção, mas
 merece leitura cuidadosa. Em Needle-in-a-Haystack com Llama 3.1 8B Instruct, a
-página mostra TurboQuant igualando o cache completo em uma meta de compressão
-de 4 vezes. Em LongBench V1, a versão com 2,5 bits por canal fica a cerca de
-1% da média em precisão completa, com compressão de 6,4 vezes.
+página mostra TurboQuant igualando o cache completo em uma meta de compressão de
+4 vezes. Em LongBench V1, a versão com 2,5 bits por canal fica a cerca de 1% da
+média em precisão completa, com compressão de 6,4 vezes.
 
 O que isso muda para agente? Menos glamour, mais engenharia. Janela de contexto
 grande não resolve sozinha se o cache fica caro, se a busca fica lenta ou se a
 memória impede o runtime de continuar. A mensagem é mais útil que "acabou o
-problema": tem matemática séria tentando diminuir a conta sem
-transformar o modelo em chute.
+problema": tem matemática séria tentando diminuir a conta sem transformar o
+modelo em chute.
 
 Fonte:
 [TurboQuant, "A First-Principles Walkthrough"](https://arkaung.github.io/interactive-turboquant/).
@@ -137,24 +136,24 @@ Fonte:
 O texto da AWS é conteúdo de fornecedor, então os números precisam ficar no
 lugar deles: são claims da própria AWS. Ainda assim, o padrão descrito é bom.
 
-O fluxo descrito pela AWS Transform custom parece mais uma migração assistida
-do que um botão mágico para "a IA reescreve código": escolher 2 ou 3 repositórios
+O fluxo descrito pela AWS Transform custom parece mais uma migração assistida do
+que um botão mágico para "a IA reescreve código": escolher 2 ou 3 repositórios
 representativos, rodar a transformação de forma interativa, capturar decisões da
 organização, depois escalar para execução em lote com validação por build e
 testes.
 
-Esse desenho é mais interessante que a promessa. Migração grande raramente
-falha porque ninguém consegue gerar diff. Ela falha porque cada repositório
-tem exceção, cada time decidiu uma coisa, a regra vive na cabeça de alguém e a
+Esse desenho é mais interessante que a promessa. Migração grande raramente falha
+porque ninguém consegue gerar diff. Ela falha porque cada repositório tem
+exceção, cada time decidiu uma coisa, a regra vive na cabeça de alguém e a
 revisão vira gargalo. A AWS chama esse ciclo de Learn, Scale, Improve. Na
 prática, é uma tentativa de transformar conhecimento tribal em regra revisável.
 
-No estudo de caso citado, uma migração de workflows Control-M para Apache Airflow
-teria caído de uma estimativa de 12 semanas para 2,5 semanas, com validação de
-100% dos workflows em escopo. De novo: claim de fornecedor. Mas o formato
-interessa mesmo se o número variar na vida real. Agente de código útil precisa
-de pergunta, memória de decisão, teste e freio. Só geração de patch não segura
-produção.
+No estudo de caso citado, uma migração de workflows Control-M para Apache
+Airflow teria caído de uma estimativa de 12 semanas para 2,5 semanas, com
+validação de 100% dos workflows em escopo. De novo: claim de fornecedor. Mas o
+formato interessa mesmo se o número variar na vida real. Agente de código útil
+precisa de pergunta, memória de decisão, teste e freio. Só geração de patch não
+segura produção.
 
 Fonte:
 [AWS DevOps Blog, "AWS Transform custom: Enterprise Code Modernization with the Learn-Scale-Improve Flywheel"](https://aws.amazon.com/blogs/devops/aws-transform-custom-enterprise-code-modernization-with-the-learn-scale-improve-flywheel/).
@@ -166,11 +165,11 @@ Linux que parece micro-otimização até você olhar o orçamento. Em um pipelin
 baixa latência, com etapas de 1 a 10 microssegundos, até registrar o começo e o
 fim de um span pode gastar parte grande demais do tempo disponível.
 
-O texto passa por `clock_gettime`, vDSO e TSC, mas a lição não depende de decorar
-essas siglas. O autor queria manter tracing ligado em produção com impacto
-pequeno. Quando mediu a forma ingênua, três leituras de tempo ficavam perto de
-47 nanossegundos. A implementação própria corta esse custo, mas o próprio texto
-avisa: quase ninguém deveria fazer isso.
+O texto passa por `clock_gettime`, vDSO e TSC, mas a lição não depende de
+decorar essas siglas. O autor queria manter tracing ligado em produção com
+impacto pequeno. Quando mediu a forma ingênua, três leituras de tempo ficavam
+perto de 47 nanossegundos. A implementação própria corta esse custo, mas o
+próprio texto avisa: quase ninguém deveria fazer isso.
 
 Esse é o melhor tipo de artigo de performance. Ele não sai vendendo atalho. Ele
 mostra quando a abstração padrão é boa, quando ela fica cara e por que média não
@@ -188,46 +187,43 @@ Fonte:
 
 - O Linux 7.1 começou o ciclo com remoção de hardware antigo e mudanças em
   segurança, BPF, Rust e filesystems. É item para acompanhar, não para sair
-  migrando kernel em produção na segunda-feira.
-  Fonte: [LWN.net](https://lwn.net/Articles/1069722/).
+  migrando kernel em produção na segunda-feira. Fonte:
+  [LWN.net](https://lwn.net/Articles/1069722/).
 
 - A Fingerprint descreveu um identificador estável em Firefox Private Browsing e
   Tor Browser baseado na ordem retornada por IndexedDB. A Mozilla já corrigiu em
   Firefox 150 e ESR 140.10.0, mas o caso é ótimo para lembrar que privacidade
-  quebra em detalhe pequeno.
-  Fonte:
+  quebra em detalhe pequeno. Fonte:
   [Fingerprint](https://fingerprint.com/blog/firefox-tor-indexeddb-privacy-vulnerability/).
 
 - A Prompt API do Chrome continua apontando para o navegador como runtime local
   de IA. Ela usa Gemini Nano, exige download local e tem checagem de
   disponibilidade antes de criar sessão. Na prática, é runtime local com
-  requisito de máquina e UX de instalação, não "IA grátis no browser".
-  Fonte: [Chrome for Developers](https://developer.chrome.com/docs/ai/prompt-api).
+  requisito de máquina e UX de instalação, não "IA grátis no browser". Fonte:
+  [Chrome for Developers](https://developer.chrome.com/docs/ai/prompt-api).
 
 - O MCP Safety Warden apareceu como proxy para servidores MCP, com perfil de
   comportamento, varredura de fonte, checagem de argumentos, filtro de output e
   detecção de drift. O projeto ainda é jovem, mas o formato é o certo: segurança
-  de ferramenta precisa morar fora do prompt também.
-  Fonte: [GitHub](https://github.com/gautamvarmadatla/mcpsafetywarden).
+  de ferramenta precisa morar fora do prompt também. Fonte:
+  [GitHub](https://github.com/gautamvarmadatla/mcpsafetywarden).
 
 - Um texto no TabNews bateu na ilusão do contexto infinito em LLMs para código.
   A ferramenta citada é privada, então o valor público está menos no produto e
   mais no raciocínio: compactar, agrupar e priorizar contexto pode valer mais do
-  que jogar o repositório inteiro na janela.
-  Fonte:
+  que jogar o repositório inteiro na janela. Fonte:
   [TabNews](https://www.tabnews.com.br/claudiosilvadev/a-ilusao-do-contexto-infinito-por-que-seu-llm-esquece-seu-codigo-e-como-parei-de-jogar-dinheiro-fora-com-token-inutil).
 
 - "Wasm is not quite a stack machine" é um bom texto para quem gosta de
   compiladores. A tese é que a pilha do WebAssembly funciona mais como forma de
   codificar dependências do que como uma pilha simples depois que entram locais,
-  reutilização e fluxo real.
-  Fonte:
+  reutilização e fluxo real. Fonte:
   [purplesyringa](https://purplesyringa.moe/blog/wasm-is-not-quite-a-stack-machine/).
 
 - O Dillo 3.3.0 trouxe `dilloc` e page actions, deixando o navegador leve mais
   scriptável por socket UNIX. Isso é pequeno, nerd e interessante. Também abre
-  risco óbvio se comando local vira automação sem cuidado.
-  Fonte: [Dillo](https://dillo-browser.org/release/3.3.0/).
+  risco óbvio se comando local vira automação sem cuidado. Fonte:
+  [Dillo](https://dillo-browser.org/release/3.3.0/).
 
 ## Acompanhamento de tendências
 

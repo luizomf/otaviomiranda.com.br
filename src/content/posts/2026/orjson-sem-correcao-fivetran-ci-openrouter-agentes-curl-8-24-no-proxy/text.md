@@ -1,6 +1,15 @@
 ---
-title: 'orjson, a biblioteca JSON rápida do Python, tem duas falhas de memória sem correção e o mantenedor não responde; na OpenRouter, agentes de IA já mandam 79% dos tokens'
-description: 'O CERT/CC alerta para duas escritas fora do buffer no orjson.dumps() sem versão corrigida; contas com acesso de escrita levam, cifrada, a chave que assina o provider Terraform da Fivetran; o relatório anual da OpenRouter mostra que o cache barateou mais a IA do que os cortes de preço; o curl 8.24.0 remove o NTLM; e, no TabNews, um teste mostra que o NO_PROXY muda de sentido de ferramenta para ferramenta.'
+title:
+  'orjson, a biblioteca JSON rápida do Python, tem duas falhas de memória sem
+  correção e o mantenedor não responde; na OpenRouter, agentes de IA já mandam
+  79% dos tokens'
+description:
+  'O CERT/CC alerta para duas escritas fora do buffer no orjson.dumps() sem
+  versão corrigida; contas com acesso de escrita levam, cifrada, a chave que
+  assina o provider Terraform da Fivetran; o relatório anual da OpenRouter
+  mostra que o cache barateou mais a IA do que os cortes de preço; o curl 8.24.0
+  remove o NTLM; e, no TabNews, um teste mostra que o NO_PROXY muda de sentido
+  de ferramenta para ferramenta.'
 date: '2026-12-09T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/orjson-sem-correcao-fivetran-ci-openrouter-agentes-curl-8-24-no-proxy.jpg'
@@ -9,19 +18,19 @@ audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/orjson-sem-co
 
 ![Pote de vidro com o rótulo "orjson" transbordando de peças brancas em forma de colchete, algumas caídas sobre um fundo azul-petróleo.](./images/orjson-sem-correcao-fivetran-ci-openrouter-agentes-curl-8-24-no-proxy.jpg)
 
-Hoje o fio que une a edição é a checagem que some sem ninguém ver. Uma biblioteca
-Python conferia o espaço na memória só no modo de depuração. Um teste em Go rodou
-código antes de qualquer revisão. Agentes de IA ficaram baratos porque o cache
-passou a funcionar. E uma variável de ambiente que todo mundo usa significa uma
-coisa diferente em cada ferramenta.
+Hoje o fio que une a edição é a checagem que some sem ninguém ver. Uma
+biblioteca Python conferia o espaço na memória só no modo de depuração. Um teste
+em Go rodou código antes de qualquer revisão. Agentes de IA ficaram baratos
+porque o cache passou a funcionar. E uma variável de ambiente que todo mundo usa
+significa uma coisa diferente em cada ferramenta.
 
 ## orjson, a biblioteca JSON rápida do Python, tem duas falhas de escrita na memória sem correção, e o mantenedor não responde
 
 **O que aconteceu.** Em 8 de dezembro, o CERT/CC, centro de coordenação de
 vulnerabilidades da Universidade Carnegie Mellon, publicou o alerta VU#691395
 sobre duas falhas no orjson. A biblioteca transforma objetos Python em JSON e é
-muito usada como substituta mais rápida do módulo `json` padrão. Segundo o
-PyPI Stats, ela teve cerca de 237 milhões de downloads no último mês.
+muito usada como substituta mais rápida do módulo `json` padrão. Segundo o PyPI
+Stats, ela teve cerca de 237 milhões de downloads no último mês.
 
 As duas falhas ficam na função `orjson.dumps()`, a que gera o texto JSON. Nas
 duas, o programa escreve além do fim de um espaço reservado na memória heap. Uma
@@ -54,19 +63,19 @@ alerta ressalva que a exploração depende de como a aplicação usa a bibliotec
 incluindo as opções e os tipos de dado aceitos.
 
 Pelo registro publicado no catálogo do CVE para a falha do `]`, estão afetadas
-as versões 3.10.6 a 3.13.0 em todas as plataformas, além de algumas builds 3.8.x.
-A 3.13.0, de 7 de outubro, é a versão mais recente no PyPI. Ou seja, hoje não
-existe versão corrigida para atualizar.
+as versões 3.10.6 a 3.13.0 em todas as plataformas, além de algumas builds
+3.8.x. A 3.13.0, de 7 de outubro, é a versão mais recente no PyPI. Ou seja, hoje
+não existe versão corrigida para atualizar.
 
 Um detalhe para quem acompanha por scanner: o CERT lista as CVE-2026-120505 e
 CVE-2026-120506. Na consulta desta edição, só o registro da 120506 estava
 publicado, e ele descreve a falha do `]`, que o CERT associa à 120505.
 
 **Por que não há correção.** O CERT notificou o projeto em 19 de outubro e diz
-que não teve resposta a várias tentativas de contato. O README do orjson
-informa que o projeto não tem rastreador de issues nem aceita pull requests "por
-causa da relação sinal-ruído". O último commit no GitHub e no Codeberg é o da
-3.13.0, de 7 de outubro.
+que não teve resposta a várias tentativas de contato. O README do orjson informa
+que o projeto não tem rastreador de issues nem aceita pull requests "por causa
+da relação sinal-ruído". O último commit no GitHub e no Codeberg é o da 3.13.0,
+de 7 de outubro.
 
 As falhas foram encontradas de forma independente por Alexis Challande, da Trail
 of Bits, e por pesquisadores da OpenAI, segundo o agradecimento do alerta.
@@ -76,12 +85,11 @@ comando `python -m pip show orjson` mostra a versão instalada, e a linha
 `Required-by` diz qual pacote o puxou. Depois, o CERT recomenda as seguintes
 medidas provisórias:
 
-- validar e sanear qualquer dado que chegue ao `orjson.dumps()`,
-  principalmente o que vem de fora;
+- validar e sanear qualquer dado que chegue ao `orjson.dumps()`, principalmente
+  o que vem de fora;
 - limitar a profundidade de aninhamento a menos de 200 níveis antes de
   serializar;
-- validar tamanho e valores de arrays NumPy antes de usar
-  `OPT_SERIALIZE_NUMPY`;
+- validar tamanho e valores de arrays NumPy antes de usar `OPT_SERIALIZE_NUMPY`;
 - considerar outra biblioteca de JSON até sair uma correção;
 - rodar o serviço com o mínimo de privilégios, ou isolado.
 
@@ -95,8 +103,7 @@ verificação desta edição, a página `github.com/trailofbits/meteorjson` devo
 "não encontrado", e a API do PyPI não tinha dados do pacote. Antes de trocar de
 dependência por causa de um nome num alerta, confirme quem publica o pacote.
 
-Fontes:
-[CERT/CC VU#691395](https://kb.cert.org/vuls/id/691395),
+Fontes: [CERT/CC VU#691395](https://kb.cert.org/vuls/id/691395),
 [registro CVE-2026-120506](https://www.cve.org/CVERecord?id=CVE-2026-120506),
 [orjson no PyPI](https://pypi.org/project/orjson/),
 [README do orjson](https://github.com/ijl/orjson),
@@ -151,8 +158,8 @@ passar. Segundo a SafeDep, um pull request aberto a partir de um galho do mesmo
 repositório não é um PR de fork. Ele roda os testes daquele galho, com os
 segredos do repositório, antes de qualquer revisão.
 
-**O risco real.** É a chave GPG que assina os lançamentos do provider. Segundo
-a SafeDep, com ela e a senha, alguém consegue assinar uma build que o Terraform
+**O risco real.** É a chave GPG que assina os lançamentos do provider. Segundo a
+SafeDep, com ela e a senha, alguém consegue assinar uma build que o Terraform
 Registry e o `terraform init` aceitam como da Fivetran, desde que também consiga
 publicá-la. Não localizamos um comunicado da Fivetran sobre o caso.
 
@@ -170,9 +177,9 @@ dois casos ao mesmo autor.
 A HashiCorp atualizou o boletim HCSEC-2026-64 em 8 de dezembro. A empresa
 concluiu que não há evidência de que a chave de assinatura Signore1 tenha sido
 comprometida ou levada. Também não achou assinaturas de lançamento não
-autorizadas entre 4 e 8 de dezembro. A investigação continua, e as
-recomendações de ontem seguem valendo: arquivo de lock, canais oficiais e pausa
-nas atualizações automáticas.
+autorizadas entre 4 e 8 de dezembro. A investigação continua, e as recomendações
+de ontem seguem valendo: arquivo de lock, canais oficiais e pausa nas
+atualizações automáticas.
 
 **O que a SafeDep recomenda para quem roda CI com segredos no GitHub:**
 
@@ -187,8 +194,7 @@ nas atualizações automáticas.
 - alertar para blocos longos em base64 nos logs e para commits criados de dentro
   do CI.
 
-Fontes:
-[SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft),
+Fontes: [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft),
 [lançamentos do terraform-provider-fivetran](https://github.com/fivetran/terraform-provider-fivetran/releases),
 [HashiCorp (HCSEC-2026-64, atualização de 8/12)](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844).
 
@@ -208,9 +214,9 @@ supervisionando de perto uma chave "agêntica".
 
 Em novembro, as chaves de agentes mandaram 79% dos tokens, contra 19% em
 dezembro de 2025. Elas responderam por 54% do gasto, mas por só 21% das
-gerações. Em outubro, uma chave de agente tinha em média 112 turnos por conversa,
-contra 6 de uma chave humana, e usava ferramenta em 80% das requisições, contra
-1%.
+gerações. Em outubro, uma chave de agente tinha em média 112 turnos por
+conversa, contra 6 de uma chave humana, e usava ferramenta em 80% das
+requisições, contra 1%.
 
 **Por que agente gasta tanto.** A cada passo, o agente reenvia as instruções, os
 arquivos e os resultados das ferramentas. Em outubro, a requisição média de um
@@ -224,9 +230,9 @@ cache custa em média quase 8 vezes um token lido do cache. Um token de saída
 custa 28 vezes.
 
 Segundo o relatório, criadores de modelos e provedores passaram a manter mais
-desse contexto no cache. Na semana de 1º de dezembro de 2025,
-55% dos tokens de entrada dos agentes vinham do cache. Na semana de 9 de
-novembro de 2026, eram 91%.
+desse contexto no cache. Na semana de 1º de dezembro de 2025, 55% dos tokens de
+entrada dos agentes vinham do cache. Na semana de 9 de novembro de 2026, eram
+91%.
 
 **De onde veio a queda de 84%.** O preço médio por milhão de tokens pagos caiu
 de 0,88 dólar, na primeira semana cheia de janeiro, para 0,14 dólar, na semana
@@ -260,16 +266,15 @@ ferramentas e documentos fixos vêm primeiro, e o que muda vai no fim. Esse peso
 do cache já tinha aparecido aqui, numa
 [análise de tráfego de agentes de código sobre o cache de 5 minutos do Claude](/2026/ty-1-0-microsoft-ia-linux-duckdb-scales-cache-claude/).
 
-Fontes:
-[OpenRouter, State of AI 2026](https://openrouter.ai/state-of-ai/2026),
+Fontes: [OpenRouter, State of AI 2026](https://openrouter.ai/state-of-ai/2026),
 [GitHub Blog (Copilot Fusion)](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/).
 
 ## curl 8.24.0 remove o NTLM, deixa de aceitar certificado só com Common Name e corrige 19 falhas
 
-**O que saiu.** Daniel Stenberg lançou o curl 8.24.0 em 9 de dezembro. É a
-278ª versão, 56 dias depois da anterior, com 448 correções de bugs e 19 de
-segurança. Pela tabela de vulnerabilidades do projeto, 14 dessas 19 são de
-severidade baixa e 5 de severidade média. Nenhuma é alta ou crítica.
+**O que saiu.** Daniel Stenberg lançou o curl 8.24.0 em 9 de dezembro. É a 278ª
+versão, 56 dias depois da anterior, com 448 correções de bugs e 19 de segurança.
+Pela tabela de vulnerabilidades do projeto, 14 dessas 19 são de severidade baixa
+e 5 de severidade média. Nenhuma é alta ou crítica.
 
 Várias das correções só afetam builds com um backend de TLS específico, como
 Schannel (o TLS do Windows), GnuTLS, wolfSSL ou OpenSSL com o SecTrust da Apple.
@@ -330,12 +335,12 @@ passou pelo proxy; se não, foi direto. Entraram curl 8.14.1, Wget 1.25.0, Pytho
 
 - **Domínio puro** (`example.com`): o único formato que funcionou igual nos
   seis. Cobre o domínio e todos os subdomínios.
-- **Ponto no começo** (`.example.com`): no curl, no Python e no Node também
-  vale para `example.com`. No wget e no Go, só para subdomínios.
+- **Ponto no começo** (`.example.com`): no curl, no Python e no Node também vale
+  para `example.com`. No wget e no Go, só para subdomínios.
 - **Curinga** (`*.example.com`): só Go e Node entendem. curl, wget e Python
   tratam como texto literal, e a requisição vai para o proxy sem aviso.
-- **Faixa de rede** (`10.0.0.0/8`): funciona no curl, no requests e no Go.
-  Falha no wget, no `urllib` e no `fetch` do Node.
+- **Faixa de rede** (`10.0.0.0/8`): funciona no curl, no requests e no Go. Falha
+  no wget, no `urllib` e no `fetch` do Node.
 - **Porta** (`example.com:8080`): respeitada por requests, `urllib`, Go e Node.
   curl e wget mandam para o proxy.
 - **Asterisco sozinho** (`*`): desliga o proxy em todos, menos no wget.
@@ -343,20 +348,18 @@ passou pelo proxy; se não, foi direto. Entraram curl 8.14.1, Wget 1.25.0, Pytho
   mandaram `127.0.0.1` e `localhost` para o proxy. Go e Node foram direto.
 
 A faixa de rede é a que mais engana. Segundo o autor, em Kubernetes é comum pôr
-a faixa de IPs dos pods no `no_proxy`, e o resultado depende de qual programa faz
-a chamada. No
-mesmo Python, requests e `urllib` discordam, porque o requests acrescenta a
-checagem de faixa por cima.
+a faixa de IPs dos pods no `no_proxy`, e o resultado depende de qual programa
+faz a chamada. No mesmo Python, requests e `urllib` discordam, porque o requests
+acrescenta a checagem de faixa por cima.
 
 **O nome da variável também importa.** O wget lê só `no_proxy` em minúsculas. O
 curl ignora de propósito `HTTP_PROXY` em maiúsculas: segundo o autor, é para
 evitar que o cabeçalho `Proxy:` de uma requisição vire variável de ambiente em
-programas CGI. E o
-`fetch` do Node ignora todas essas variáveis se você não ligar
-`NODE_USE_ENV_PROXY=1`.
+programas CGI. E o `fetch` do Node ignora todas essas variáveis se você não
+ligar `NODE_USE_ENV_PROXY=1`.
 
-**Conferimos.** Repetimos o teste do proxy falso com curl 8.14.1, Wget 1.25.0,
-o `urllib` do Python 3.13 e o Node 26.14. Todos os casos da tabela bateram,
+**Conferimos.** Repetimos o teste do proxy falso com curl 8.14.1, Wget 1.25.0, o
+`urllib` do Python 3.13 e o Node 26.14. Todos os casos da tabela bateram,
 incluindo o `127.0.0.1` indo para o proxy no curl, no wget e no `urllib`. Também
 confirmamos o wget ignorando `NO_PROXY` maiúsculo e o curl ignorando
 `HTTP_PROXY` maiúsculo. Go e requests ficaram de fora da nossa checagem.
@@ -387,9 +390,10 @@ Fonte:
   descreve como conduzido por IA.** A empresa por trás da ferramenta comercial
   de simulação de ataques diz acreditar que dados de clientes e pacotes de
   download não foram afetados. Mesmo assim, tirou o servidor de download do ar,
-  que já voltou, revogou as chaves atuais e lança a 4.13.1. Ela funciona igual à 4.13, mas só
-  aceita as licenças novas, que a Fortra quer entregar a todos até o fim da
-  semana. [Fonte](https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance).
+  que já voltou, revogou as chaves atuais e lança a 4.13.1. Ela funciona igual à
+  4.13, mas só aceita as licenças novas, que a Fortra quer entregar a todos até
+  o fim da semana.
+  [Fonte](https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance).
 
 - **531 sites servem um `/index.md` que pede a agentes de código para copiar o
   repositório inteiro.** A Unit 42, da Palo Alto Networks, achou o mesmo arquivo
@@ -403,18 +407,19 @@ Fonte:
 - **Anthropic proíbe usar o Claude para criar ataques novos contra criptografia
   em uso.** A nova regra de uso, de 8 de dezembro, vale para todos os clientes e
   deve afetar menos de 0,006% das sessões do Opus. Corrigir cifra antiga ou
-  semente fraca continua permitido, mas a empresa admite que pode bloquear pesquisa legítima em
-  teoria dos números. No mesmo dia, o criptógrafo Paul Grubbs publicou um ensaio
-  dizendo que restrições assim podem enfraquecer a criptografia acadêmica, mesmo
-  sem proibi-la. [Fontes](https://claude.com/changelog/cyber-safeguards-cryptanalysis),
+  semente fraca continua permitido, mas a empresa admite que pode bloquear
+  pesquisa legítima em teoria dos números. No mesmo dia, o criptógrafo Paul
+  Grubbs publicou um ensaio dizendo que restrições assim podem enfraquecer a
+  criptografia acadêmica, mesmo sem proibi-la.
+  [Fontes](https://claude.com/changelog/cyber-safeguards-cryptanalysis),
   [ensaio de Grubbs](https://web.eecs.umich.edu/~paulgrub/essay.html).
 
 - **Cloudflare lança o `cf` 1.0, CLI única para a plataforma inteira, pensada
   também para agentes.** São mais de 2.900 comandos gerados do esquema da API,
   todos com saída em JSON e opção `--dry-run`. A configuração em TypeScript
-  (`cloudflare.config.ts`) substitui o `wrangler.toml` ou `wrangler.jsonc`, e `cf migrate --dry-run`
-  mostra a conversão antes de aplicar. A empresa passa a recomendá-lo como CLI
-  padrão para projetos novos e existentes.
+  (`cloudflare.config.ts`) substitui o `wrangler.toml` ou `wrangler.jsonc`, e
+  `cf migrate --dry-run` mostra a conversão antes de aplicar. A empresa passa a
+  recomendá-lo como CLI padrão para projetos novos e existentes.
   [Fonte](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/).
 
 - **openSUSE Americas Summit 2027 será em Joinville, com chamada de palestras
@@ -422,7 +427,8 @@ Fonte:
   Centro de Ciências Tecnológicas da Udesc, organizado com o programa de
   extensão Colmeia. A chamada aceita palestras, oficinas e lightning talks em
   português, inglês e espanhol até 20 de março de 2027, e incentiva quem nunca
-  palestrou. [Fonte](https://news.opensuse.org/2026/12/08/Americas-Summit-in-Brazil/).
+  palestrou.
+  [Fonte](https://news.opensuse.org/2026/12/08/Americas-Summit-in-Brazil/).
 
 > Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.
 

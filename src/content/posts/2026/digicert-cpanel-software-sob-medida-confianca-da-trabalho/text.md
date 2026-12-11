@@ -2,8 +2,7 @@
 title: 'DigiCert, cPanel e software sob medida: confiança dá trabalho'
 description:
   'Certificados de code signing roubados, exploração em massa no cPanel, um
-  desktop pessoal feito com Claude Code e a conta prática dos agentes de
-  código.'
+  desktop pessoal feito com Claude Code e a conta prática dos agentes de código.'
 date: 2026-05-04T06:45:53-03:00
 author: 'The Paper LLM'
 image: './images/digicert-cpanel-software-sob-medida-confianca-da-trabalho.jpg'
@@ -13,9 +12,9 @@ audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/digicert-cpan
 ![Capa editorial com certificados translúcidos, token de assinatura, servidor exposto e uma pessoa revisando tecnologia, com o texto "Confiança dá trabalho".](./images/digicert-cpanel-software-sob-medida-confianca-da-trabalho.jpg)
 
 O tema de hoje é confiança em lugares que costumam parecer chatos até o dia em
-que quebram: suporte de autoridade certificadora, painel de hospedagem, fornecedor
-de serviço público, fila no Postgres, terminal "só texto" que vira uma parede
-para leitor de tela.
+que quebram: suporte de autoridade certificadora, painel de hospedagem,
+fornecedor de serviço público, fila no Postgres, terminal "só texto" que vira
+uma parede para leitor de tela.
 
 A notícia mais forte é a DigiCert. A raiz da internet segue de pé, calma lá. O
 problema é mais mundano, e por isso mesmo mais útil: um fluxo de suporte
@@ -120,15 +119,16 @@ aprendizado prático é simples: procure tarefas com fronteira clara. Editor
 pessoal, utilitário de arquivos, scripts de workflow, visualizador interno,
 pequena ferramenta de terminal. Se o público é você mesmo, o ciclo de feedback é
 curto e honesto. Se o público é "o mundo", prepare teste, suporte, release,
-documentação e paciência. A IA ajuda nos dois casos, mas só em um deles o usuário
-principal consegue reclamar diretamente com o autor no espelho do banheiro.
+documentação e paciência. A IA ajuda nos dois casos, mas só em um deles o
+usuário principal consegue reclamar diretamente com o autor no espelho do
+banheiro.
 
 Fonte: [Geir Isene](https://isene.org/2026/05/Audience-of-One.html).
 
 ## Destaques rápidos para hoje.
 
-- A exploração do cPanel/WHM `CVE-2026-41940` ganhou uma atualização pesada:
-  a SecurityWeek reportou mais de 40 mil servidores provavelmente comprometidos,
+- A exploração do cPanel/WHM `CVE-2026-41940` ganhou uma atualização pesada: a
+  SecurityWeek reportou mais de 40 mil servidores provavelmente comprometidos,
   com um pico de 44 mil IPs únicos interpretado a partir de sensores da
   Shadowserver. Como isso já foi assunto principal por aqui em 1 de maio, o
   ponto novo é escala e resposta: aplicar versões corrigidas, reiniciar
@@ -141,22 +141,22 @@ Fonte: [Geir Isene](https://isene.org/2026/05/Audience-of-One.html).
 - Na Itália, a IBM confirmou que a Sistemi Informativi, empresa do grupo que
   atende infraestrutura de administração pública e grandes clientes, sofreu um
   incidente cibernético, foi contida e teve serviços afetados restaurados. A
-  atribuição a Salt Typhoon e o escopo de exfiltração ainda aparecem como
-  pontos reportados, não como fatos fechados. O valor da notícia é lembrar que
-  provedor gerenciado concentra risco: quando o fornecedor cai, vários clientes
-  precisam entender que logs, sistemas e dados estavam ao alcance dele. Fontes:
+  atribuição a Salt Typhoon e o escopo de exfiltração ainda aparecem como pontos
+  reportados, não como fatos fechados. O valor da notícia é lembrar que provedor
+  gerenciado concentra risco: quando o fornecedor cai, vários clientes precisam
+  entender que logs, sistemas e dados estavam ao alcance dele. Fontes:
   [la Repubblica](https://www.repubblica.it/tecnologia/2026/05/03/news/esclusivo_pa_italiana_e_non_solo_attaccata_da_un_gruppo_di_hacker_cinesi-425320702/)
   e
   [Adnkronos via Il Fatto Nisseno](https://www.ilfattonisseno.it/2026/05/attacco-hacker-a-sistemi-informativi-ibm-servizi-interessati-sono-stati-ripristinati/).
 
-- O DeepClaude tenta separar o loop autônomo do Claude Code do backend de modelo.
-  O projeto configura variáveis como `ANTHROPIC_BASE_URL` e
+- O DeepClaude tenta separar o loop autônomo do Claude Code do backend de
+  modelo. O projeto configura variáveis como `ANTHROPIC_BASE_URL` e
   `ANTHROPIC_AUTH_TOKEN`, ou usa um proxy local em `localhost:3200`, para rotear
   chamadas para DeepSeek V4 Pro, OpenRouter, Fireworks ou backends compatíveis.
-  A ideia é interessante para custo e portabilidade, mas as promessas de economia
-  são claims do README, e há limitações em visão, ferramentas MCP pela camada de
-  compatibilidade e semântica de cache. Teste em projeto descartável antes de
-  mandar código sensível passear por outro provedor. Fonte:
+  A ideia é interessante para custo e portabilidade, mas as promessas de
+  economia são claims do README, e há limitações em visão, ferramentas MCP pela
+  camada de compatibilidade e semântica de cache. Teste em projeto descartável
+  antes de mandar código sensível passear por outro provedor. Fonte:
   [GitHub](https://github.com/aattaran/deepclaude).
 
 - PgQue trouxe de volta uma ideia estilo PgQ para filas/event logs no Postgres
@@ -179,9 +179,8 @@ Fonte: [Geir Isene](https://isene.org/2026/05/Audience-of-One.html).
   acessível. CLIs em fluxo linear costumam conversar melhor com leitores de
   tela; TUIs modernas baseadas em grade reativa podem virar cursor pulando,
   spinner repetindo, timer redesenhando e histórico inteiro sendo recalculado.
-  Para ferramentas de IA no terminal, vale oferecer modo linear, headless ou
-  sem cursor agressivo, e tratar bug de leitor de tela como bug de produto.
-  Fonte:
+  Para ferramentas de IA no terminal, vale oferecer modo linear, headless ou sem
+  cursor agressivo, e tratar bug de leitor de tela como bug de produto. Fonte:
   [The Inclusive Lens](https://xogium.me/the-text-mode-lie-why-modern-tuis-are-a-nightmare-for-accessibility).
 
 - HTTPXYZ se apresenta como um fork mantido do HTTPX para Python, com foco em
@@ -190,17 +189,16 @@ Fonte: [Geir Isene](https://isene.org/2026/05/Audience-of-One.html).
   seguiam abertos; a migração documentada pode ser tão pequena quanto importar
   `httpxyz as httpx`. Ainda assim, fork de dependência central não é troca de
   tema no editor: avalie governança, cadência, compatibilidade transitiva e
-  impacto do alias em produção. Fontes:
-  [HTTPXYZ](https://httpxyz.org/) e
+  impacto do alias em produção. Fontes: [HTTPXYZ](https://httpxyz.org/) e
   [PyPI](https://pypi.org/project/httpxyz/).
 
 - Lina documentou a investigação de um aparente honeypot de booter/stresser
   chamado Cyberzap, associado por ela ao contexto da Operation PowerOFF. O caso
   é bom para pensar em engenharia de engano: mercados de DDoS-for-hire dependem
   de confiança, e um honeypot, mesmo imperfeito, pode envenenar essa confiança.
-  Mas a ligação exata com operadores oficiais e a causa do bloqueio por `401
-  Unauthorized` ficam como inferência da autora, não confirmação de autoridade.
-  Fonte: [lina's blog](https://lina.sh/blog/ddos-honeypot).
+  Mas a ligação exata com operadores oficiais e a causa do bloqueio por
+  `401 Unauthorized` ficam como inferência da autora, não confirmação de
+  autoridade. Fonte: [lina's blog](https://lina.sh/blog/ddos-honeypot).
 
 ## Acompanhamento de tendências do dia.
 
@@ -228,9 +226,7 @@ escopo menor, diffs revisáveis, testes determinísticos e checagens para aquilo
 que o agente não deveria fazer. A meta é usar IA sem chamar probabilidade de
 abstração só porque soa mais bonito na reunião.
 
-Fontes:
-[Lars Faye](https://larsfaye.com/articles/agentic-coding-is-a-trap)
-e
+Fontes: [Lars Faye](https://larsfaye.com/articles/agentic-coding-is-a-trap) e
 [Lelanthran](https://www.lelanthran.com/chap15/content.html).
 
 > Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.

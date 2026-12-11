@@ -1,6 +1,13 @@
 ---
-title: 'Falha de atalho no kernel deixa usuário sem privilégio roubar a porta TCP de outro serviço no Linux, e dois robôs da HashiCorp enchem 12 repositórios de código que rouba segredos'
-description: 'CVE-2026-143532 permite sequestrar uma porta em escuta e receber as conexões alheias; a HashiCorp confirma atividade potencialmente maliciosa no CI e segura novos lançamentos; agentes de IA pagam duas vezes quando o timeout engana; e o SQLite 3.55 é o primeiro lançamento com ajuda de IA.'
+title:
+  'Falha de atalho no kernel deixa usuário sem privilégio roubar a porta TCP de
+  outro serviço no Linux, e dois robôs da HashiCorp enchem 12 repositórios de
+  código que rouba segredos'
+description:
+  'CVE-2026-143532 permite sequestrar uma porta em escuta e receber as conexões
+  alheias; a HashiCorp confirma atividade potencialmente maliciosa no CI e
+  segura novos lançamentos; agentes de IA pagam duas vezes quando o timeout
+  engana; e o SQLite 3.55 é o primeiro lançamento com ajuda de IA.'
 date: '2026-12-08T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/porta-tcp-linux-sequestrada-hashicorp-ci-agentes-pagam-duas-vezes-sqlite-ia.jpg'

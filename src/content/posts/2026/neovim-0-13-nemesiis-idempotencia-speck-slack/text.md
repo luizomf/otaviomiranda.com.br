@@ -1,6 +1,13 @@
 ---
-title: 'Neovim 0.13 chega com multicursor e sessões que sobrevivem à queda do SSH, e a falha NemesIIS já é explorada em massa em servidores IIS'
-description: 'O editor aposta na própria arquitetura cliente-servidor; uma única requisição GET dá execução remota de código em IIS com ASP.NET clássico; dois posts do TabNews e o relatório do GitHub mostram por que repetir uma operação precisa ser seguro; e o Slack conta como desenhou três versões de arquitetura para o agente Speck.'
+title:
+  'Neovim 0.13 chega com multicursor e sessões que sobrevivem à queda do SSH, e
+  a falha NemesIIS já é explorada em massa em servidores IIS'
+description:
+  'O editor aposta na própria arquitetura cliente-servidor; uma única requisição
+  GET dá execução remota de código em IIS com ASP.NET clássico; dois posts do
+  TabNews e o relatório do GitHub mostram por que repetir uma operação precisa
+  ser seguro; e o Slack conta como desenhou três versões de arquitetura para o
+  agente Speck.'
 date: '2026-12-10T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/neovim-0-13-nemesiis-idempotencia-speck-slack.jpg'
@@ -11,8 +18,8 @@ audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/neovim-0-13-n
 
 O Neovim 0.13 saiu com multicursor nativo e um jeito simples de deixar o editor
 rodando quando a conexão SSH cai. No mesmo dia, uma falha no IIS da Microsoft
-que dá execução remota de código com uma única requisição passou a ser
-explorada em massa, com mais de 1.300 hosts invadidos segundo a Huntress.
+que dá execução remota de código com uma única requisição passou a ser explorada
+em massa, com mais de 1.300 hosts invadidos segundo a Huntress.
 
 Também nesta edição: dois desenvolvedores brasileiros mostram no TabNews como
 evitar pagamento em dobro quando a fila repete uma mensagem, e o GitHub conta
@@ -34,9 +41,9 @@ versão 0.13 transforma essa ideia em comandos do dia a dia.
 
 **Reconectar a uma sessão.** O comando `:connect` agora encontra sozinho as
 instâncias do Neovim e os hosts SSH remotos e mostra um menu. O `:detach!` marca
-a interface atual como destacável: se o terminal fechar ou a conexão SSH cair,
-o Neovim continua rodando. Para voltar, basta `:connect`. O anúncio chama isso
-de "modo tmux".
+a interface atual como destacável: se o terminal fechar ou a conexão SSH cair, o
+Neovim continua rodando. Para voltar, basta `:connect`. O anúncio chama isso de
+"modo tmux".
 
 **Multicursor.** O recurso mais visível é editar em vários lugares ao mesmo
 tempo. Você coloca cursores com `Q` ou Ctrl+clique, edita no modo normal, visual
@@ -76,8 +83,7 @@ isso ainda é muito experimental. No fim do anúncio, Keyes diz que os agentes d
 IA voltam a questionar o papel dos editores e defende que o Neovim mantenha um
 nicho claro.
 
-Fontes:
-[anúncio do Neovim 0.13](https://neovim.io/news/release-0.13/),
+Fontes: [anúncio do Neovim 0.13](https://neovim.io/news/release-0.13/),
 [notas da versão](https://github.com/neovim/neovim/blob/v0.13.0/runtime/doc/news.txt),
 [lançamento no GitHub](https://github.com/neovim/neovim/releases/tag/v0.13.0).
 
@@ -127,8 +133,8 @@ empresa usou, mas o site padrão do IIS e o WSUS não barram.
 **A IA ajudou, com muita condução.** Kues conta que usou o GPT 5.6-Sol e depois
 o Daybreak Blue 6 Astra, que testava em acesso privado, para fazer engenharia
 reversa do IIS. Ele escreve que os modelos ainda precisaram de "muita condução"
-sobre onde procurar e como encadear as peças. A falha foi comunicada à
-Microsoft em 2 de dezembro, em conjunto com a OpenAI.
+sobre onde procurar e como encadear as peças. A falha foi comunicada à Microsoft
+em 2 de dezembro, em conjunto com a OpenAI.
 
 **A exploração começou em horas.** A GreyNoise viu as primeiras tentativas por
 volta das 7h UTC de 9 de dezembro, 4h no horário de Brasília. Desde a correção,
@@ -168,8 +174,7 @@ corrigir não basta para quem ficou exposto.
 - se possível, isolar o sistema afetado e substituí-lo por um novo, já
   atualizado, ou restringir o acesso à faixa de IPs da organização (NCSC).
 
-Fontes:
-[Searchlight Cyber](https://www.slcyber.io/research/nemesiis-writeup),
+Fontes: [Searchlight Cyber](https://www.slcyber.io/research/nemesiis-writeup),
 [Microsoft (MSRC)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748),
 [Microsoft (orientações e WAF)](https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359),
 [SANS ISC](https://isc.sans.edu/diary/33592),
@@ -217,8 +222,8 @@ registro precisa estar na mesma transação da mudança financeira. Senão, o ev
 pode ficar marcado como processado sem a assinatura ter sido renovada.
 
 **Deduplicar a operação, não a notificação.** Dois eventos com IDs diferentes,
-um de "aprovado" e outro de "confirmado", podem representar o mesmo pagamento.
-O inverso também acontece: se um timeout leva a uma segunda tentativa e as duas
+um de "aprovado" e outro de "confirmado", podem representar o mesmo pagamento. O
+inverso também acontece: se um timeout leva a uma segunda tentativa e as duas
 cobranças da mesma fatura de R$ 49,90 são aprovadas, o cliente pagou de fato R$
 99,80.
 
@@ -331,9 +336,9 @@ evento.
 
 **Versão 3: microVMs.** O crescimento esbarrou na capacidade: faltaram
 ambientes, e até os limites de taxa da API do próprio Slack frearam o agente. A
-terceira versão, em andamento, roda o agente dentro de uma microVM com o código e
-as ferramentas, que pode ser parada e retomada. Nas palavras do Slack, o agente
-volta para dentro do ambiente, mas agora num ambiente feito para agentes.
+terceira versão, em andamento, roda o agente dentro de uma microVM com o código
+e as ferramentas, que pode ser parada e retomada. Nas palavras do Slack, o
+agente volta para dentro do ambiente, mas agora num ambiente feito para agentes.
 
 O texto também descreve o que o Slack chama de "fábricas de software": canais
 que ficam abertos e pegam trabalho sozinhos. Um deles procura testes instáveis a
@@ -353,12 +358,11 @@ Fonte:
   outros produtos auto-hospedados ficam fora do escopo, e a HashiCorp promete
   avisar os clientes afetados. A atualização saiu no mesmo boletim do
   [ataque ao CI da HashiCorp](/2026/porta-tcp-linux-sequestrada-hashicorp-ci-agentes-pagam-duas-vezes-sqlite-ia/),
-  mas a empresa não diz se os dois casos estão ligados.
-  Fonte:
+  mas a empresa não diz se os dois casos estão ligados. Fonte:
   [HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844).
 
-- **Quatro falhas encadeadas no gVisor levam de um contêiner a root no host.**
-  O gVisor é a sandbox do Google que põe um kernel em espaço de usuário entre o
+- **Quatro falhas encadeadas no gVisor levam de um contêiner a root no host.** O
+  gVisor é a sandbox do Google que põe um kernel em espaço de usuário entre o
   contêiner e o Linux. A Xint publicou em 8 de dezembro uma cadeia em que uma
   imagem de contêiner maliciosa, na configuração padrão, escreve no disco raiz
   do host e executa código como root. Afeta as versões release-20261019.0 a
@@ -378,10 +382,10 @@ Fonte:
 - **glibc deixa a variável OUTPUT_CHARSET chegar a programas setuid desde a
   versão 2.2.** Na CVE-2026-136270, de nota 7,8, a glibc das versões 2.2 a 2.44
   não limpa essa variável de ambiente para programas privilegiados. Quem já tem
-  acesso local e roda programas setuid pode escalar privilégios. A correção entrou
-  no código da futura 2.45, e Ubuntu e Debian já publicaram pacotes corrigidos.
-  Processos abertos continuam com a biblioteca antiga até serem reiniciados.
-  Fontes:
+  acesso local e roda programas setuid pode escalar privilégios. A correção
+  entrou no código da futura 2.45, e Ubuntu e Debian já publicaram pacotes
+  corrigidos. Processos abertos continuam com a biblioteca antiga até serem
+  reiniciados. Fontes:
   [glibc (oss-security)](https://www.openwall.com/lists/oss-security/2026/12/08/8),
   [Ubuntu](https://ubuntu.com/security/notices/USN-9730-1),
   [Debian](https://security-tracker.debian.org/tracker/CVE-2026-136270).
@@ -399,11 +403,11 @@ Fonte:
 - **Falha explorada no FortiManager deixa atacante sem login executar
   comandos.** A CVE-2026-147577, de nota 9,6, atinge o FortiManager e o
   FortiAnalyzer, consoles da Fortinet para gerenciar equipamentos e analisar
-  logs. A empresa
-  confirma ataques ao FortiManager. A correção está nas versões 8.0.3 e 7.6.9; as
-  séries 7.4 e 7.2 não são afetadas. Um sinal de invasão é o arquivo
-  `/tmp/a_auth_keys.bak`, visível com `diagnose system filesystem list tmp`.
-  Fonte: [Fortinet](https://www.fortiguard.com/psirt/FG-IR-26-290).
+  logs. A empresa confirma ataques ao FortiManager. A correção está nas versões
+  8.0.3 e 7.6.9; as séries 7.4 e 7.2 não são afetadas. Um sinal de invasão é o
+  arquivo `/tmp/a_auth_keys.bak`, visível com
+  `diagnose system filesystem list tmp`. Fonte:
+  [Fortinet](https://www.fortiguard.com/psirt/FG-IR-26-290).
 
 - **No cron, `0 0 13 * 5` não quer dizer "sexta-feira 13".** Um post no TabNews
   lembra que, quando os campos de dia do mês e de dia da semana estão ambos

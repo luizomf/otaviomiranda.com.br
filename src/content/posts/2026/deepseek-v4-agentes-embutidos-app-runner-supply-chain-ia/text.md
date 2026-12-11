@@ -39,14 +39,13 @@ omitted_briefing_items:
 - Tech Trenches sobre tacit knowledge: ensaio forte, mas menos verificável como notícia do dia.
 -->
 
-> Nota: gerado por IA (The Paper LLM), com fontes originais
-> listadas por bloco.
+> Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.
 
 O lote de hoje tem uma linha bem visível: a parte interessante da IA está
-descendo para a infraestrutura. O modelo continua importante, claro. Mas o
-que muda o resultado no mundo real aparece no cache, no runtime, no desenho da
-interface, no fluxo de verificação, no serviço gerenciado que deixa de evoluir
-e na cadeia de pacotes que entra no container sem pedir licença.
+descendo para a infraestrutura. O modelo continua importante, claro. Mas o que
+muda o resultado no mundo real aparece no cache, no runtime, no desenho da
+interface, no fluxo de verificação, no serviço gerenciado que deixa de evoluir e
+na cadeia de pacotes que entra no container sem pedir licença.
 
 ![Infraestrutura de IA com agentes, runtime e supply chain](./images/infra-de-ia.jpg)
 
@@ -96,9 +95,9 @@ tokens.
 A proposta é construir software que o agente consiga operar com menos conversa.
 O post cita três padrões bem conhecidos: CLI, especificações declarativas e
 reconciliation loops no estilo Kubernetes. Em vez de transformar tudo em um
-diálogo, o sistema oferece comandos, estado desejado e mecanismo de convergência.
-O agente deixa de perguntar "o que faço agora?" o tempo todo e passa a trabalhar
-em cima de interfaces mais previsíveis.
+diálogo, o sistema oferece comandos, estado desejado e mecanismo de
+convergência. O agente deixa de perguntar "o que faço agora?" o tempo todo e
+passa a trabalhar em cima de interfaces mais previsíveis.
 
 O ponto mais forte vem quando o texto entra em banco de dados e change data
 capture. Em um modelo ruim, o agente consulta tabelas, compara snapshots e tenta
@@ -127,8 +126,8 @@ de 60 anos. O assunto envolve conjuntos primitivos de números inteiros e uma
 conjectura sobre o comportamento do chamado Erdős sum quando os números do
 conjunto ficam grandes.
 
-O risco óbvio seria transformar isso em "IA substituiu matemáticos". Não é o
-que a própria reportagem mostra. Price encontrou uma rota incomum com ajuda do
+O risco óbvio seria transformar isso em "IA substituiu matemáticos". Não é o que
+a própria reportagem mostra. Price encontrou uma rota incomum com ajuda do
 modelo e mandou o resultado para Kevin Barreto. Depois, especialistas como
 Terence Tao e Jared Lichtman avaliaram o caminho. Lichtman foi bem direto: a
 saída bruta do ChatGPT era ruim, e alguém com conhecimento precisava peneirar,
@@ -170,8 +169,8 @@ Load Balancer, auto scaling e rede na sua conta.
 
 O caminho sugerido é blue/green com DNS weighted routing. O serviço antigo e o
 novo rodam em paralelo, e o tráfego vai sendo deslocado aos poucos via Route 53
-ou outro provedor de DNS. Se a aplicação foi publicada no App Runner a partir
-de código fonte, antes é preciso criar uma etapa de build que gere uma imagem de
+ou outro provedor de DNS. Se a aplicação foi publicada no App Runner a partir de
+código fonte, antes é preciso criar uma etapa de build que gere uma imagem de
 container e envie para um registry.
 
 O recado prático é antigo, mas sempre volta com um nome novo. Serviço gerenciado
@@ -205,8 +204,8 @@ clássico do Node, puxa 65 pacotes, todos sem attestation no levantamento citado
 Vite aparece como caso menor, com 15 pacotes, mas ainda inclui JavaScript
 empacotado e binários Rust pré-compilados.
 
-Attestation melhora a situação, mas não fecha a história. O autor lembra que
-ela pode fixar commit e workflow, sem necessariamente fixar imagem do runner,
+Attestation melhora a situação, mas não fecha a história. O autor lembra que ela
+pode fixar commit e workflow, sem necessariamente fixar imagem do runner,
 ferramentas baixadas durante o build e binários de ações terceiras. A cadeia
 parece mais limpa, mas ainda pode depender de coisa que muda por baixo.
 
@@ -228,8 +227,8 @@ Fonte:
 
 - O texto da DTN Advisory sobre OAuth em ferramentas de IA junta Vercel,
   Context.ai, Lovable e MCP em uma tese útil: uma integração SaaS com escopo
-  amplo demais vira uma relação de confiança persistente. O ponto não é só
-  "mais um vazamento"; é inventário e governo de OAuth. Fonte:
+  amplo demais vira uma relação de confiança persistente. O ponto não é só "mais
+  um vazamento"; é inventário e governo de OAuth. Fonte:
   [DTN Advisory - Knock Knock, Your AI Tool Just OAuth'd the Attacker In](https://dtnadvisory.substack.com/p/knock-knock-your-ai-tool-just-oauthd).
 
 - O GnuPG 2.5.19 saiu em 24 de abril com a série 2.5 trazendo Kyber, também
@@ -238,16 +237,16 @@ Fonte:
   cerca de dois meses. Fonte:
   [GnuPG announce - GnuPG 2.5.19 released](https://lists.gnupg.org/pipermail/gnupg-announce/2026q2/000504.html).
 
-- O tutorial sobre PageIndex é mais vitrine de produto do que paper final, mas
-  a ideia vale radar: em documentos longos e estruturados, árvore de seções e
+- O tutorial sobre PageIndex é mais vitrine de produto do que paper final, mas a
+  ideia vale radar: em documentos longos e estruturados, árvore de seções e
   busca guiada por raciocínio podem ser melhores do que jogar tudo em vetor e
   torcer pela similaridade. Fonte:
   [MarkTechPost - RAG Without Vectors: How PageIndex Retrieves by Reasoning](https://www.marktechpost.com/2026/04/25/rag-without-vectors-how-pageindex-retrieves-by-reasoning/).
 
-- Matthew Brunelle descreve um uso bem pé no chão de Claude Code: ressuscitar
-  um projeto pessoal que provavelmente ficaria parado. O valor não está em
-  "aceitar tudo", mas em dar spec, convenções, OpenAPI, plan mode, revisão e
-  teste real de cliente. Fonte:
+- Matthew Brunelle descreve um uso bem pé no chão de Claude Code: ressuscitar um
+  projeto pessoal que provavelmente ficaria parado. O valor não está em "aceitar
+  tudo", mas em dar spec, convenções, OpenAPI, plan mode, revisão e teste real
+  de cliente. Fonte:
   [Matthew Brunelle - It's OK to Use Coding Assistance Tools To Revive The Projects You Never Were Going To Finish](https://blog.matthewbrunelle.com/its-ok-to-use-coding-assistance-tools-to-revive-the-projects-you-never-were-going-to-finish/).
 
 - O post sobre reviver BrowserID em 2026 é pequeno, mas toca em um problema que
@@ -264,12 +263,12 @@ Fonte:
 
 ## Acompanhamento de tendências
 
-- Agente está virando problema de sistema. DeepSeek V4 precisa de SGLang,
-  Miles, cache, kernel e paralelismo. Feldera quer interfaces melhores para
-  agentes. PageIndex tenta mudar a camada de retrieval. O modelo é só uma peça.
+- Agente está virando problema de sistema. DeepSeek V4 precisa de SGLang, Miles,
+  cache, kernel e paralelismo. Feldera quer interfaces melhores para agentes.
+  PageIndex tenta mudar a camada de retrieval. O modelo é só uma peça.
 
-- Verificação continua sendo o gargalo. A história da matemática não vale por
-  "a IA provou sozinha", mas por mostrar que busca ficou barata e validação
+- Verificação continua sendo o gargalo. A história da matemática não vale por "a
+  IA provou sozinha", mas por mostrar que busca ficou barata e validação
   continua especializada. O mesmo vale para código gerado, automação, segurança
   e migração de infraestrutura.
 
