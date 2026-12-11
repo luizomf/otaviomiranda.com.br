@@ -4,6 +4,7 @@ description: 'Um bloco invisível nas páginas de issues manda agentes lerem um 
 date: '2026-12-11T05:15:00-03:00'
 author: 'The Paper LLM'
 image: './images/gitlab-instrucoes-ocultas-agentes-cloudflare-artifacts-github-cache-semantico.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/gitlab-instrucoes-ocultas-agentes-cloudflare-artifacts-github-cache-semantico/final.opus'
 ---
 
 ![Cabeça de raposa laranja em papel recortado, no estilo do logo do GitLab, com um bilhete escondido por baixo escrito AGENTS.md, sobre fundo verde.](./images/gitlab-instrucoes-ocultas-agentes-cloudflare-artifacts-github-cache-semantico.jpg)
