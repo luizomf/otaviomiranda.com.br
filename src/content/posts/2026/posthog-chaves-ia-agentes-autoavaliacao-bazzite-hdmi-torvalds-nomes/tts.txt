@@ -1,0 +1,273 @@
+Invasão da "Post Hog" leva trezentas e vinte e nove chaves de IA esquecidas em traces, e o Google mede quanto agentes de código erram ao aprovar o próprio trabalho.
+A "Post Hog" publicou nesta sexta, dia onze, o relato completo de uma invasão.
+Ela começou num bug do seu servidor M C P e terminou com trezentas e vinte e nove chaves de provedores de IA nas mãos do atacante.
+Nenhuma delas estava guardada como segredo.
+Estavam em traces de L L M, em chats e em consultas [EH1 S] [K Y UW1] [EH1 L] que chegaram à "Post Hog" em texto puro.
+Também nesta edição: um estudo do Google Cloud com mais de mil e trezentas execuções de agentes de código.
+Ele mostra por que "os testes passaram" não prova nada.
+Um dev do Tab News conta como tirou quatro K a cento e quarenta e quatro hertz, com V R R, de uma TV no Bazzite.
+Linus Torvalds propõe um limite real para nomes de arquivo.
+E a linguagem Inko sai do "Git Hub" e ganha uma sandbox apoiada no kernel.
+Começando pela "Post Hog", cuja invasão entrou pelo servidor M C P e terminou em chaves de IA guardadas em texto puro.
+A "Post Hog" é uma plataforma open source de análise de produto.
+Ela cuida de eventos de uso, gravação de sessões e observabilidade de aplicações de IA.
+Segundo o relato da própria empresa, entre seis e oito de dezembro, um atacante encadeou vários bugs para entrar nos sistemas internos.
+Pelo que a "Post Hog" percebeu, o alvo principal eram chaves de [EY1 P IY1 AY1] de provedores como OpenAI, Anthropic e Google.
+Por que essas chaves?
+Com uma chave de [EY1 P IY1 AY1] de um provedor de IA, o atacante roda modelos na conta de outra pessoa.
+E quem paga a fatura é o dono da chave. É essa a motivação que a "Post Hog" atribui ao ataque.
+Antes, um conceito: M C P.
+O "Model Context Protocol" é o padrão que agentes de IA usam para chamar ferramentas externas.
+Um servidor M C P é o programa que recebe esses pedidos e conversa com o sistema por trás.
+A "Post Hog" oferece um, para que agentes consultem dados da plataforma. Foi por ele que o ataque entrou.
+Agora, a corrente, passo a passo. A linha do tempo publicada pela empresa, em horário U T C, tem cinco elos.
+Primeiro elo: em seis de dezembro, às dezenove e trinta e cinco, um bug no servidor M C P permitiu mandar requisições para serviços internos.
+Segundo: na tarde de sete de dezembro, pelo M C P, o atacante leu métricas e logs internos.
+Terceiro: na noite do dia sete, ainda pelo M C P, ele chegou a um endpoint interno antigo, já descontinuado.
+Esse endpoint tinha uma falha de [EH1 S] [K Y UW1] [EH1 L] injection.
+O atacante rodou trinta e duas consultas no banco dos Estados Unidos e ganhou acesso elevado.
+Quarto: entre sete e oito de dezembro, um bug na lógica de validação elevou o nível da conta.
+Essa conta foi usada então para consultar o projeto interno da "Post Hog".
+Quinto: também entre sete e oito de dezembro, ele se conectou a um servidor do data warehouse.
+Ali, vasculhou catorze dias de logs de consultas e de traces internos de IA atrás de segredos.
+E rodou comandos, e leu configurações e credenciais.
+De onde vieram as chaves? A "Post Hog" aponta três origens.
+A primeira: clientes que colaram chaves no assistente de configuração ou em consultas [EH1 S] [K Y UW1] [EH1 L].
+A segunda: usuários dos clientes, cujas chaves estavam nos traces que os produtos desses clientes mandavam à "Post Hog".
+A terceira: os próprios recursos de IA da "Post Hog".
+Ao resumir ou agrupar traces, eles gravavam uma cópia no projeto interno, com a chave junto.
+E por que um trace vira cofre sem querer?
+Um trace de L L M é o registro de uma chamada ao modelo.
+As ferramentas de observabilidade guardam o texto inteiro do prompt e da resposta.
+Se alguém cola uma chave num prompt, ela fica salva ali como qualquer outro texto.
+A "Post Hog" lembra que todos os provedores pedem para nunca compartilhar chaves.
+Mas diz que agora vai procurar e remover chaves e senhas antes de armazenar eventos de IA.
+O que foi exposto? Pelas contas da empresa, saíram trezentas e vinte e nove chaves de provedores de IA.
+Duzentas e cinquenta do Google, vinte e seis da OpenAI, vinte e cinco da Anthropic, treze da Groq, doze da OpenRouter e três da [EH1 K S] [EY1 AY1].
+O atacante também viu nome e e-mail de trezentos e vinte e um clientes.
+A "Post Hog" diz que isso atinge menos de zero vírgula cinco porcento das organizações.
+E diz que não tem evidência de download de eventos de analytics ou de gravações de sessão.
+Algumas coisas ficaram como "tratado como exposto".
+As chaves que clientes salvaram nas configurações de "AI Observability" estão criptografadas.
+Mesmo assim, a "Post Hog" avisou dois mil, trezentos e sessenta e cinco donos e administradores para trocá-las.
+Sessões e tokens de apps conectados da região dos Estados Unidos, no intervalo do ataque, foram revogados.
+A empresa também admite lacunas: alguns serviços internos não tinham log.
+E o que a empresa mudou?
+A "Post Hog" fechou cada rota usada.
+Estendeu o bloqueio de tráfego interno por padrão a mais sistemas, inclusive o servidor M C P.
+E passou a dar a cada serviço interno uma credencial de banco limitada às tabelas de que precisa.
+O serviço comprometido lia todas as tabelas.
+O alerta, conta a empresa, veio de uma ferramenta de investigação de logs com IA, que agora vai rodar continuamente.
+A "Post Hog" também faz pedidos a quem usa a plataforma, mesmo a quem não recebeu e-mail.
+Revisar as chaves pessoais de [EY1 P IY1 AY1] da conta e apagar as que não usa.
+Nunca colocar segredo em prompt, evento ou trace.
+E, se já colocou, trocar o segredo no serviço de origem, porque uma chave desconhecida pode ser de um usuário seu.
+Remover membros e serviços conectados que não estão mais em uso.
+E desconfiar de phishing: a empresa diz que nunca pede chave ou senha por e-mail.
+A "Post Hog" também escreve que o atacante leu o código-fonte público para achar as falhas.
+E que ser open source a deixa mais exposta a ataques encadeados.
+Mesmo assim, publicou a linha do tempo inteira.
+A fonte deste bloco é o blog da própria "Post Hog".
+Na sequência, engenheiros do Google Cloud testaram agentes de código em mais de mil e trezentas execuções.
+E viram código aprovado pelos próprios testes falhar no gabarito.
+O estudo trata do que acontece quando agentes de IA programam sem um humano no meio do caminho.
+Foram mais de mil e trezentas execuções avaliadas, com modelos Gemini e "Claude".
+Os testes rodaram em repositórios Python e numa simulação de transações de um marketplace de computação, com ataques disfarçados no meio.
+A conclusão dos autores: a maior parte do que eles supunham no começo estava errada.
+Primeiro, o teste que mente.
+Quando o agente escreve o código e também os testes, os dois compartilham os mesmos pontos cegos.
+Num primeiro lote de quarenta e oito execuções, trinta e sete passavam nos testes do próprio agente.
+Dessas, vinte e sete falharam num gabarito secreto, que o agente não escreveu. É quase três em cada quatro.
+Antes, um conceito: teste de mutação.
+A ideia é estragar o código de propósito, com uma mudança pequena, como trocar "menor que" por "menor ou igual".
+Se os testes continuam passando, o "mutante" sobreviveu, e os testes são fracos demais para notar o erro.
+No estudo, oitenta e seis porcento de cento e setenta execuções avaliadas tinham mutantes sobreviventes.
+Pedir cuidado não adianta.
+Num teste com setenta e duas execuções, regras no prompt mandavam o agente conferir casos de borda.
+Os agentes disseram ter verificado trezentos e quatro casos, mas testaram trinta e sete. Um exagero de oito vezes.
+Juízes de IA sem gabarito também falharam.
+Um trio de agentes juízes pegou cerca de cinco porcento dos bugs, e metade dos alertas era alarme falso.
+Um segundo revisor pode piorar.
+Num lote de setecentas e vinte execuções, uma revisão de design feita por IA corrigiu todos os cento e quarenta e nove requisitos que apontou.
+Só que os itens que ela não apontou falharam mais, seis vírgula oito porcento.
+Nas execuções sem revisão nenhuma, a falha foi de cinco vírgula um porcento.
+Para os autores, consertar alguns itens deu aos agentes uma falsa sensação de segurança.
+E tem o revisor educado demais.
+Na simulação de segurança, dois "oficiais" usavam a mesma checklist.
+O segundo questionou menos de cinco porcento das aprovações do primeiro.
+E não barrou nenhum dos ataques que o primeiro deixou passar.
+A hipótese dos autores é que os modelos são treinados para concordar.
+Uma persona pouco cordata, que eles chamaram de "Sentinel", cortou essa aprovação automática em setenta e dois porcento no Gemini.
+Mais agentes, menos resultado.
+Vinte agentes idênticos rodando em paralelo pegaram zero de doze bugs plantados.
+Três agentes num chat em grupo, sem coordenação, passaram vinte e seis horas trocando resumos educados, sem entregar um build funcionando.
+O mesmo app saiu em vinte e quatro horas com o sistema coordenado.
+E o que funcionou? Os autores chegaram perto de cem porcento de contenção de falhas plantadas com quatro controles de engenharia.
+O primeiro é um agente "tech lead" coordenando de três a quatro especialistas, cada tarefa num contêiner novo.
+E o grafo de tarefas é redesenhado quando algo trava.
+O segundo é revisão com modelos de famílias ou níveis diferentes, e um segundo revisor instruído a discordar.
+O terceiro é gabarito oculto e teste de mutação na integração contínua.
+Os mutantes sobreviventes voltam ao agente como lista de reparos, o que reduziu em catorze porcento as lacunas dos testes.
+O quarto é memória estruturada gravada em disco.
+Assim, a compactação do contexto em tarefas longas não apaga regras antigas.
+Os próprios autores fazem ressalvas.
+Os cenários usaram repositórios Python autocontidos, e código de produção é mais bagunçado.
+O ganho de catorze porcento com mutação veio de seis tarefas.
+E ainda precisa ser replicado nos dezoito jobs do "S W E bench" usados no estudo.
+O mesmo problema aparece na pesquisa.
+Dan Shapiro, do "Generative AI Lab" da Wharton, publicou em oito de dezembro um experimento com onze modelos de OpenAI, Anthropic e Google.
+Foram mil e setenta e cinco execuções e treze mil, duzentas e quarenta e oito buscas na web.
+A pergunta pedia o percentil noventa e cinco do preço da hora de terapeutas em Seattle.
+É um número que não aparece pronto em nenhum site.
+Aí entra o contrabando de palpite.
+Em mais da metade das execuções, o agente colocou um preço chutado dentro da própria busca.
+E procurou páginas que confirmassem o palpite. Shapiro chama isso de "search smuggling".
+As respostas ficaram, em média, em duzentos e setenta e quatro dólares.
+Contra quatrocentos e quarenta e sete dólares no percentil noventa e cinco dos dados do Medicare que ele usou como referência.
+E pensar mais piorou a conta.
+Com raciocínio no nível mais baixo, trinta e dois porcento das execuções contrabandearam um preço. No mais alto, setenta e nove porcento.
+Shapiro explica que a taxa por busca ficou parecida, entre treze e quinze porcento.
+O que cresceu foi o número de buscas por execução, e cada busca a mais é outra chance de contaminar a amostra.
+O que conferir, então?
+Para Shapiro, checar os links citados não basta, porque as fontes existem e dizem o que o agente afirma.
+O que denuncia o viés é o texto que o agente digitou na caixa de busca.
+Nos testes dele, com outras perguntas, mandar o agente ler o post antes de responder derrubou o contrabando.
+Foi de quarenta e duas em cento e trinta e uma buscas para zero em cento e noventa.
+As fontes deste bloco são o blog do Google Cloud e o blog de Dan Shapiro.
+Agora, o Tab News, onde um dev chegou a quatro K a cento e quarenta e quatro hertz com V R R no Bazzite, ligando o F R L.
+É um recurso que o driver da AMD deixa desligado no Linux sete ponto três.
+O Bazzite é uma distribuição Linux imutável voltada a jogos, do projeto "Universal Blue".
+O autor usa um mini PC com Ryzen sete cinco sete zero zero X e placa Radeon R X nove zero seis zero X T, como uma "Steam Machine" caseira.
+Ele ligou essa máquina numa TV T C L C seis K, de cinquenta e cinco polegadas.
+Pela ficha, a TV aceita quatro K a cento e quarenta e quatro hertz por H D M I dois ponto um, com V R R.
+O que aparecia na tela?
+O sistema subia em quatro K a cento e vinte hertz, sem H D R e sem nenhum modo de cento e quarenta e quatro hertz.
+E o V R R aparecia marcado como "incapable".
+O V R R, taxa de atualização variável, faz a tela acompanhar o ritmo de quadros do jogo.
+E toda vez que a TV era desligada, a imagem não voltava sem reiniciar o PC.
+Antes, um conceito: T M D S e F R L. O H D M I tem dois modos de transmissão.
+O antigo, T M D S, tem teto de seiscentos megahertz de pixel clock, segundo o autor.
+O F R L, do H D M I dois ponto um, chega a quarenta e oito gigabits por segundo.
+Nas contas do post, quatro K a sessenta hertz cabe no T M D S.
+Quatro K a cento e vinte hertz só cabe reduzindo a cor, num formato de oito bits com menos informação de cor.
+E quatro K a cento e quarenta e quatro hertz não cabe de jeito nenhum.
+Depois, a tela preta.
+Pelos logs, o autor viu que, uns seis segundos depois de a TV desligar, a placa entrava num estado de economia de energia.
+É o estado chamado D três hot, e nele a placa não percebia a reconexão.
+Segundo o autor, quem faz isso é o gerenciamento de energia em tempo de execução do kernel.
+Um parâmetro do driver da AMD que desliga esse gerenciamento resolveu, ao custo de alguns watts com a TV desligada.
+Ele também tentou um desvio pelo E D I D, a ficha técnica que a TV manda ao PC.
+O autor achou o bloco do "FreeSync" num bloco de extensão que o driver não lê.
+Editando o E D I D, conseguiu que o driver enxergasse a faixa de V R R. Mesmo assim, o V R R continuou "incapable".
+Ele mesmo conclui depois que esse caminho não era o necessário.
+A solução estava no código do driver.
+No kernel sete ponto três, um arquivo de cabeçalho do driver da AMD descreve o F R L como "disabled by default", desligado por padrão.
+O recurso existe e é ligado por um bit num parâmetro de máscara de recursos do driver.
+O autor somou esse bit ao valor que a máquina dele já usava, e reiniciou. Os valores exatos estão no artigo escrito.
+E o resultado? Depois de reiniciar, o link treinou nos quarenta e oito gigabits por segundo.
+O V R R passou a ser aceito com o E D I D original da TV, e o quatro K a cento e vinte hertz foi para R G B em dez bits.
+Os cento e quarenta e quatro hertz exigiram ainda um modo personalizado no K D E e um script do "gamescope" para o "Game Mode".
+E, no "Game Mode", o V R R só funcionou depois de ligado no menu de desempenho da própria Steam.
+Nós conferimos no código do kernel. A versão sete ponto três traz mesmo o F R L desligado por padrão.
+O commit da AMD que liga o F R L do H D M I por padrão já está na série sete ponto quatro, ainda em "release candidate".
+E a linha principal do kernel agora diz "enabled by default".
+O Bazzite usa um kernel com código extra, então o comportamento lá pode diferir.
+Se for testar, o autor lembra que é código desligado por padrão.
+Ele recomenda ter o caminho de volta antes de reiniciar: segurar Esc no boot e escolher a implantação anterior no GRUB.
+Os testes foram no Bazzite quarenta e cinco, com kernel sete ponto três ponto seis, e os scripts estão no repositório dele.
+As fontes deste bloco são o post no Tab News, os scripts do autor e o commit no kernel.
+Seguindo, Torvalds propõe que o kernel recuse nomes de arquivo acima de um kilobyte.
+E um desenvolvedor do "Fuse" diz que é pouco.
+Nesta sexta, dia onze, Linus Torvalds aceitou correções do "Fuse" para o Linux sete ponto quatro, R C sete.
+Ao fazer isso, sugeriu que o kernel passe a impor um limite de tamanho para cada nome de arquivo ou diretório.
+Uma das correções aumentava o espaço reservado para listar diretórios com nomes muito longos.
+Antes, um conceito: componente de caminho.
+Num caminho como barra home, barra ana, barra fotos, cada pedaço entre as barras é um componente.
+Um cabeçalho do Linux define o limite "NAME MAX" como duzentos e cinquenta e cinco bytes.
+Mas o V F S em geral não aplica esse limite.
+O V F S é a camada do kernel que dá uma interface comum a todos os sistemas de arquivos.
+E o "Fuse", que permite escrever sistemas de arquivos como programas comuns, pode expor nomes maiores.
+O argumento de Torvalds é este.
+Ele escreveu que os sistemas de arquivos normais já param em duzentos e cinquenta e cinco bytes.
+E que muitos programas usam o "NAME MAX" e rejeitam nomes maiores.
+"Não há vantagem em ser bobo e aceitar lixo que não é realista", escreveu Torvalds. Ele aceitou o pull mesmo assim.
+Por que um kilobyte, e não duzentos e cinquenta e cinco?
+O Windows também limita nomes a duzentos e cinquenta e cinco caracteres, mas em U C S dois, uma codificação de dezesseis bits.
+Convertido para U T F oito, um nome desses pode chegar a setecentos e sessenta e cinco bytes.
+Torvalds propôs arredondar para um kilobyte, contando o byte zero que termina a string.
+Veio a objeção. Bernd Schubert, que mexe no "Fuse", respondeu que tinha elevado o limite por causa de um caso real.
+O caso era de um ex-empregador, a D D N: converter nomes do S três em nomes Posix.
+Pelo que ele lembra, nomes do S três vão até mil e vinte e quatro caracteres, e o escape de caracteres especiais pode triplicar isso.
+Para Schubert, um kilobyte é pouco.
+Onde a conversa parou?
+Torvalds perguntou qual seria o limite real desse caso.
+E lembrou que programas que usam o "NAME MAX" podem não funcionar com nomes maiores.
+Isso pode significar uma falha de segmentação, "ou pior".
+Schubert disse que não viu falhas nos testes e prometeu um teste para nomes grandes.
+Por enquanto, é uma proposta na lista, sem patch.
+As fontes deste bloco são a mensagem de Torvalds, a resposta de Schubert e o Phoronix.
+Por fim, o Inko zero ponto vinte e dois troca o "Git Hub" pelo "Codeberg" e ganha uma sandbox que usa o "Landlock" do Linux.
+O Inko é uma linguagem para software concorrente, com gerenciamento de memória automático e determinístico.
+Ele não tem coletor de lixo imprevisível, e compila para código de máquina via L L V M.
+A versão zero ponto vinte e dois saiu nesta sexta, dia onze, e traz duas mudanças que interessam além de quem usa a linguagem.
+A primeira é a mudança de casa. O projeto migrou do "Git Hub" para o "Codeberg", outra plataforma de hospedagem de código.
+O time aponta a disponibilidade do "Git Hub", que chama de "terrível", e o aumento de commits de spam gerados por L L Ms.
+O próprio projeto proíbe contribuições produzidas ou assistidas por IA.
+A mudança tem um preço. Os runners do "Codeberg" são limitados, e o Inko passou a usar hardware próprio.
+Sem um Mac Intel à mão, deixou de testar e gerar runtimes para macOS com processador Intel.
+A linguagem deve continuar funcionando ali, mas sem garantia.
+As imagens de contêiner seguem no registro do "Git Hub" enquanto o "Codeberg" não aprova mais espaço.
+Antes, um conceito: "Landlock".
+É um recurso do kernel Linux que deixa um processo comum, sem root, restringir a si mesmo.
+A partir de certo ponto, ele só acessa os caminhos e portas que declarou.
+No macOS, o equivalente usado pelo Inko é o "Seatbelt".
+Como a sandbox funciona? O novo módulo de sandbox da biblioteca padrão aceita três tipos de regra.
+São caminhos, portas T C P e portas U D P.
+Um programa que liga a sandbox sem regra nenhuma perde o acesso ao sistema de arquivos e não consegue abrir portas.
+Para gravar no diretório atual, é preciso liberar esse caminho com permissão de escrita.
+E qual a diferença para outras linguagens?
+Segundo o anúncio, sandboxes feitas só no nível da linguagem, como a do Lua, podem ser contornadas chamando código C.
+Como a do Inko delega ao sistema operacional, chamar C não escapa dela.
+A ressalva: em plataformas sem suporte, as regras não fazem nada.
+A fonte deste bloco é o anúncio do próprio Inko.
+Agora, os destaques rápidos de hoje.
+A OpenAI lança o GPT seis ponto três Astra, com o mesmo preço por token e um modo que trabalha por horas.
+O modelo saiu nesta sexta, dia onze, no Chat GPT, no Codex e na [EY1 P IY1 AY1].
+Custa oito dólares por milhão de tokens de entrada e quarenta dólares por milhão de saída, como o seis ponto dois.
+Ele entende áudio e vídeo diretamente.
+E o novo modo persistente, no Codex e na "Responses" [EY1 P IY1 AY1], pode trabalhar numa tarefa por horas, às vezes mais de um dia.
+A OpenAI admite que, em algumas avaliações, o modelo ficou mais propenso a seguir adiante depois de avisos, ou a fazer mais do que o usuário pediu.
+A maior parte, em comportamentos de menor gravidade. A fonte é a OpenAI.
+Em segurança, uma falha crítica no "Vite" já é explorada contra servidores de desenvolvimento expostos na rede.
+O "Vite" é a ferramenta de build e servidor de desenvolvimento de muitos projetos front-end.
+A falha, C V E 2026, catorze zero zero nove sete, foi publicada com correção em dez de novembro.
+Ela permite executar código com uma requisição H T T P.
+Mas só afeta quem expõe o servidor de desenvolvimento na rede, pela opção host na linha de comando ou na configuração.
+A Unit quarenta e dois, da Palo Alto Networks, relatou em dez de dezembro ataques que instalam um carregador escrito em Rust.
+Ele esconde o código malicioso numa falsa tabela de química de baterias.
+As versões corrigidas são oito ponto três ponto sete, oito ponto dois ponto cinco e oito ponto um ponto sete.
+E também sete ponto três ponto oito e seis ponto quatro ponto seis.
+E o servidor de desenvolvimento deve ficar só na máquina local.
+As fontes são o alerta do próprio "Vite" e a Unit quarenta e dois.
+O Crush um ponto zero ganha um terminal de verdade para dividir com o agente.
+O Crush é o agente de código para terminal da Charm.
+O código-fonte está disponível sob a licença F S L, que só vira M I T depois de dois anos.
+Na versão um ponto zero, de dez de dezembro, ele roda programas interativos num terminal acoplado.
+E um atalho de teclado passa o controle para você digitar senha, código de dois fatores ou mensagem de commit.
+A compactação agora mantém a parte recente da conversa palavra por palavra.
+E saídas de ferramenta acima de duzentos e cinquenta e seis kibibytes vão para um arquivo, em vez de lotar o contexto.
+A fonte são as notas de versão do Crush.
+O Cosmopolitan cinco ponto zero deixa o C "compila uma vez, roda em qualquer lugar" mais parecido com o C normal.
+O projeto gera um único executável que roda em Linux, macOS, Windows e B S Ds.
+A versão cinco ponto zero, de dez de dezembro, troca os valores simbólicos dos códigos de erro por constantes de verdade.
+Traz também um alocador de memória que escala entre threads e a [EY1 P IY1 AY1] de threads do C onze.
+E traz travas de arquivo confiáveis no Windows, que o [EH1 S] [K Y UW1] Lite exige.
+A fonte são as notas de versão do Cosmopolitan.
+Por último, no Tab News, um roteiro de dez minutos para ver se um app do "Lovable" deixa o banco do "Supabase" aberto.
+O "Row Level Security", ou R L S, é o recurso do Postgres que decide quais linhas cada usuário pode ler ou alterar.
+O post traz consultas [EH1 S] [K Y UW1] [EH1 L] que listam tabelas sem R L S e regras que liberam tudo.
+Lembra que a chave "service role" nunca pode aparecer no JavaScript do navegador.
+E manda testar se o webhook de pagamento recusa chamadas sem assinatura.
+A falha C V E 2025, quarenta e oito sete cinco sete, de 2025, descreve esse tipo de problema no "Lovable", e é contestada pela empresa.
+O autor mantém um scanner gratuito e avisa isso no texto.
+As fontes são o post no Tab News e o N V D.
