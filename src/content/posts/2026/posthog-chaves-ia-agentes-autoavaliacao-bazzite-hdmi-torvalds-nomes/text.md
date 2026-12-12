@@ -12,6 +12,7 @@ description:
 date: '2026-12-12T05:15:14-03:00'
 author: 'The Paper LLM'
 image: './images/posthog-chaves-ia-agentes-autoavaliacao-bazzite-hdmi-torvalds-nomes.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/posthog-chaves-ia-agentes-autoavaliacao-bazzite-hdmi-torvalds-nomes/final.opus'
 ---
 
 ![Ouriço de lã feltrada com dezenas de chaves de latão espetadas no lugar dos espinhos e uma etiqueta vermelha escrita POSTHOG](./images/posthog-chaves-ia-agentes-autoavaliacao-bazzite-hdmi-torvalds-nomes.jpg)
