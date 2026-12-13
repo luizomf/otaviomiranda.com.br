@@ -1,0 +1,303 @@
+OpenAI diz ter provado a hipótese de Riemann e a conjectura a b c, e driver Wi-Fi da "Media Tek" deixa estranhos entrarem em redes W P A três sem a senha.
+A OpenAI publicou em doze de dezembro doze manuscritos de matemática.
+Eles dizem provar, entre outras coisas, a hipótese de Riemann e a conjectura a b c, dois dos problemas abertos mais famosos da área.
+Os resultados principais vêm com versões no verificador formal "Lean".
+E um matemático do M I T já rodou todas as checagens na de Riemann: passaram.
+O que essas checagens não respondem também está nesta matéria.
+Também nesta edição: falhas no driver Wi-Fi fechado da "Media Tek" deixam entrar em redes W P A três sem a senha.
+A biblioteca "or JSON" continua sem correção, a Trail of Bits lança um fork e o Home Assistant muda de biblioteca às pressas.
+O sistema de arquivos B cache F S termina a migração de C para Rust.
+E um dev do Tab News mostra como uma única pessoa assistindo vídeo saturou a V P S dele.
+Começando pela matemática: a OpenAI diz ter provado a hipótese de Riemann e a conjectura a b c.
+E um matemático do M I T conferiu o "Lean" da primeira sem encontrar erro.
+Primeiro, o que foi publicado.
+A OpenAI mantém no "Git Hub" um repositório chamado math, com manuscritos de matemática.
+Segundo o "Read Me" do repositório, eles foram produzidos por "um modelo interno da OpenAI ainda não lançado".
+Cada resultado usou em média três horas de computação de raciocínio do Chat GPT Pro.
+Em doze de dezembro, o histórico do repositório registrou doze manuscritos novos, datados do dia onze, em três famílias.
+A primeira família é a hipótese de Riemann estendida, com um manuscrito de cento e quarenta e cinco páginas.
+A segunda reúne problemas diofantinos, com três manuscritos, entre eles o da conjectura a b c.
+A terceira é a de transcendência, com oito manuscritos, entre eles o da conjectura de "Schanuel".
+Antes, um conceito: a hipótese de Riemann e a versão estendida.
+A hipótese de Riemann, de 1859, diz onde ficam os zeros de uma função chamada zeta.
+E isso controla com que regularidade os números primos aparecem.
+Em novembro, explicamos aqui por que ela vale um dos prêmios do Milênio.
+A versão estendida faz a mesma afirmação para a função zeta de cada corpo de números.
+Corpos de números são os sistemas numéricos que estendem os racionais, como os números da forma a mais b vezes raiz de dois.
+Essa família inclui a zeta original como caso particular.
+É por isso que a introdução do manuscrito diz que, aplicada aos números racionais, a prova "dá uma nova prova da hipótese de Riemann".
+O mesmo texto também afirma resultados para outras famílias de funções, as funções L de Hecke e de Artin.
+Agora, a conjectura a b c, em uma frase.
+Pegue três inteiros positivos sem fator comum, em que a mais b é igual a c.
+Multiplique os primos distintos que aparecem em a, b e c. Isso é o "radical".
+A conjectura diz que c quase nunca fica muito maior que esse radical.
+Em um mais oito igual a nove, os primos são dois e três, o radical é seis e c vale nove. Casos assim são raros.
+O manuscrito da OpenAI vai além de provar que a afirmação vale.
+Ele dá um limite explícito para c em termos do radical.
+E o nome tem bagagem. Em 2012, Shinichi Mochizuki divulgou artigos que dizem provar a a b c.
+Em 2018, Peter Scholze e Jakob Stix apontaram o que chamaram de lacuna "séria e impossível de corrigir".
+E Mochizuki contesta, como relatou a Quanta Magazine.
+E a conjectura de "Schanuel". Ela trata de números transcendentes, os que não são raiz de nenhum polinômio com coeficientes racionais.
+O "Read Me" do manuscrito cita um corolário.
+O número e, o pi, o logaritmo de pi, e elevado a pi, e pi elevado a e são algebricamente independentes.
+Ou seja, nenhuma equação polinomial com coeficientes racionais liga esses números entre si.
+Onde o "Lean" entra? O "Lean" é um assistente de provas.
+Cada passo do argumento é escrito num formato que um programa pequeno, o núcleo do "Lean", confere.
+Os documentos de escopo do repositório dizem que o "Lean" prova a hipótese de Riemann estendida, a clássica e a generalizada.
+E também o limite explícito da a b c e a conjectura de "Schanuel" sobre os números complexos.
+Agora, a checagem de fora. Andrew Sutherland, matemático do M I T, publicou uma página com a verificação independente da prova de Riemann em "Lean".
+Ela soma mil e oitenta e um módulos e cento e noventa e nove mil setecentas e oitenta e quatro linhas de "Lean", sobre a biblioteca "Math lib".
+As checagens rodaram numa máquina de cento e noventa e dois núcleos na A W S, num ambiente sem rede.
+E a página diz que foram feitas com o Claude Code, a ferramenta de agentes da Anthropic.
+Na última atualização da página, às nove da noite em U T C do dia doze, o resultado é "todas passam".
+Os cinco teoremas dependem só dos três axiomas padrão do "Lean".
+Vários verificadores independentes do núcleo aceitaram todos os módulos.
+Os novecentos e vinte e sete módulos da prova da a b c também passaram pela releitura dos módulos.
+Mas não pelo conjunto completo de checagens.
+E o que a checagem não diz? A própria página avisa que os enunciados conferidos são os escritos pela OpenAI.
+Ela diz textualmente que saber se eles dizem o que os artigos afirmam "é uma questão separada, não resolvida por essas checagens".
+O "Lean" garante que a prova prova o enunciado escrito. Se uma definição estiver torta, prova-se outra coisa.
+Há um exemplo concreto disso no próprio arquivo de enunciados.
+Ele explica que a função zeta de corpos de números da "Math lib" vale zero fora da região em que a série converge.
+É um valor de preenchimento. Por isso o enunciado da OpenAI fala de qualquer continuação analítica da função, em vez de usar a definição pronta.
+É esse tipo de escolha que especialistas ainda precisam ler.
+Agora, a corrida com a Anthropic.
+Em vinte de novembro, Levent Alpöge, matemático que trabalha na Anthropic, disse ter provado com o Claude a hipótese de Riemann generalizada.
+Segundo o histórico da OpenAI, em sete de dezembro ele e um colega anunciaram resultados do Claude sobre problemas de duas destas famílias.
+Eram a da a b c e a de Riemann, e eles divulgaram só os enunciados em "Lean".
+O manuscrito da OpenAI diz que não reivindica prioridade.
+Diz também que o trabalho foi feito sem conhecer as provas desse anúncio e que o argumento "é muito diferente" do de Alpöge.
+O texto cita ainda provas da versão estendida para tipos específicos de corpos, anunciadas com ajuda de IA por outros grupos.
+O que falta? São preprints, sem revisão por pares.
+O "Read Me" do repositório avisa que "alguns dos resultados não formalizados podem ter problemas".
+Para os resultados de Riemann, a formalização existe e passou numa checagem externa.
+O que ainda depende de leitura humana é se os enunciados em "Lean" correspondem às afirmações clássicas.
+As fontes deste bloco são o repositório math da OpenAI, com histórico, manuscritos e documentos de escopo do "Lean".
+E também a página de checagem de Andrew Sutherland e a Quanta Magazine.
+A segunda história é sobre um driver Wi-Fi da "Media Tek".
+Ele está presente em alguns roteadores da TP-Link, Xiaomi, ASUS e outras marcas, e deixa estranhos entrarem em redes W P A três sem a senha.
+O que aconteceu? Em doze de dezembro, o pesquisador Mohammed al-Ramadany publicou uma série de falhas no blog dele e na lista O S S Security.
+As falhas estão no M T wifi, o driver Wi-Fi proprietário da "Media Tek" para pontos de acesso.
+Segundo ele, o driver vem no firmware original de alguns roteadores da G L ponto i Net, ASUS, Xiaomi, TP-Link, Cudy e outras marcas.
+Ele não publica uma lista de modelos afetados.
+Os testes foram feitos pelo ar, contra o roteador do próprio autor.
+É um G L ponto i Net Flint dois, com o firmware quatro ponto onze ponto quatro, o estável mais recente.
+Esse firmware traz o M T wifi sete ponto seis ponto sete ponto um.
+O autor publicou tudo sem avisar o fabricante antes, junto com o código das provas de conceito.
+As falhas novas não têm C V E.
+Antes, um conceito: como um aparelho entra na rede Wi-Fi. São três etapas.
+A primeira é a autenticação. No W P A dois, nada é conferido aqui. No W P A três, a senha já é checada nesta etapa.
+A segunda é a associação. O aparelho pede para entrar e manda um "elemento R S N", a lista da segurança que quer usar.
+E o roteador recusa o que não bate com a rede.
+A terceira etapa é o handshake de quatro vias.
+Os dois lados já têm uma chave mestra, que só quem sabe a senha consegue ter.
+Eles trocam dois números aleatórios, chamados nonces.
+E cada um calcula a chave da sessão a partir da chave mestra, dos dois nonces e dos dois endereços Mac.
+Por que o driver importa? Na maioria dos roteadores Linux, o driver só move os quadros de rede.
+O login fica com o host A P D, um programa open source que pesquisadores examinam há uns vinte anos.
+O M T wifi faz tudo dentro do kernel.
+Ele lê os quadros, roda os handshakes do W P A dois e do W P A três, implementa o W P S e gera os próprios números aleatórios.
+E o código é fechado. Agora, a falha mais grave.
+O W P S é o jeito de entrar "apertando o botão do roteador".
+Segundo o autor, quando o pedido de associação traz um elemento W P S de seis bytes, o M T wifi deixa de conferir o elemento R S N.
+Isso acontece mesmo com o W P S desligado.
+Numa rede só W P A três, com o W P S desligado, pedidos que deveriam ser recusados passaram a ser aceitos.
+Daí em diante, o autor encadeia dois erros.
+Um pedido recusado antes deixa no registro do aparelho a marca S A E, o login do W P A três.
+E o roteador inicia o handshake com uma chave mestra de trinta e dois bytes zerados.
+O nonce do roteador, que deveria ser aleatório, sai de uma conta sem segredo.
+Essa conta se baseia num contador de tempo que sobe duzentas e cinquenta vezes por segundo.
+O resultado: o atacante calcula os cento e vinte e oito valores mais prováveis e testa um a um.
+Na rede só W P A três, o palpite certo estava entre os quarenta primeiros e levou zero vírgula sete segundo.
+O roteador entregou um endereço I P por D H C P e respondeu a pings cifrados.
+Numa rede W P A dois, o autor ganhou um endereço depois de trinta e dois palpites.
+As condições mudam conforme a rede.
+Na rede só W P A três, o ataque precisa de uma mensagem que o roteador tenha mandado pouco antes a um cliente de verdade.
+Se ninguém estiver entrando, o atacante pode forçar um cliente a se reconectar.
+Já no W P A dois, não precisa de cliente nenhum.
+E as outras falhas. O autor diz que o gerador de números aleatórios do login W P A três tem só trinta e dois bits de estado.
+Isso permite recuperar a chave mestra de um login a partir de uma captura passiva, com uma busca de uns dez segundos.
+Quadros falsos derrubam clientes mesmo com a proteção de quadros de gerenciamento ligada.
+E dois ou três quadros fazem o roteador reiniciar, deixando todos offline por cerca de setenta e cinco segundos.
+O post na O S S Security lista ainda quarenta e sete problemas adicionais, dezessete deles de segurança de memória.
+Esses não foram testados no aparelho.
+Por que sem aviso prévio? O autor diz que os modelos de linguagem ajudaram a encontrar a maior parte das falhas.
+Então, ele provavelmente não é o primeiro a achá-las.
+Ele também diz que esperar não garantiria correção.
+Segundo ele, já existe uma correção no código da "Media Tek", na versão sete ponto seis ponto sete ponto três.
+Mas ela não está em nenhum firmware da série sete ponto seis que ele examinou.
+Quem escapa? Segundo o autor, os roteadores Wi-Fi sete que ele checou usam o host A P D para o login.
+E não devem estar vulneráveis às falhas mais graves das provas de conceito.
+Ele ressalva que há um truque para expor as falhas de memória do driver nesses aparelhos.
+Esse truque ele só leu nos binários, e não testou.
+O que fazer? O autor recomenda instalar atualizações quando chegarem, mas não esperar por elas.
+Para muitas das falhas, ele diz que a correção prática é trocar o firmware pelo Open W R T, que usa o driver open source M T setenta e seis.
+O próprio Flint dois usado nos testes, ironicamente, é um bom aparelho para Open W R T, nas palavras dele.
+As fontes deste bloco são o blog do pesquisador, o subjective ponto work, e a lista O S S Security.
+A terceira história volta ao "or JSON", que segue sem correção.
+A Trail of Bits lança o fork "meteor JSON", e o Home Assistant corta o acesso remoto de quem não atualizar.
+O que já sabíamos? No dia nove, contamos que o CERT C C tinha publicado duas falhas de escrita na memória no "or JSON", a biblioteca JSON rápida do Python.
+E que o mantenedor não respondia.
+Em dez de dezembro, a Trail of Bits e a OpenAI publicaram o quadro completo, e ele é maior.
+O que há de novo? Segundo a Trail of Bits, as falhas permitem executar código ao serializar dados não confiáveis.
+E permitem alterar o que a aplicação lê ao interpretar JSON não confiável.
+Outra peça é um cache de chaves com uma função de hash fraca.
+A demonstração usou esse cache para forjar uma reivindicação de administrador num token J W T.
+E também para envenenar um cache compartilhado entre requisições.
+As versões afetadas são a três ponto treze ponto zero e as séries três ponto doze e três ponto onze inteiras.
+E também versões até pelo menos a três ponto dez ponto seis, de julho de 2024.
+A Trail of Bits desaconselha voltar para uma versão antiga como solução.
+Segundo a empresa, cerca de três mil pacotes dependem do "or JSON" diretamente, e dezessete mil indiretamente.
+E a biblioteca é baixada uns oito milhões de vezes por dia.
+Como chegou aqui? A Trail of Bits encontrou o problema em vinte e cinco de julho e mandou o primeiro e-mail ao mantenedor em seis de agosto.
+Depois disso saíram duas versões novas, a três ponto doze ponto zero e a três ponto treze ponto zero, sem a correção e sem resposta.
+A OpenAI encontrou as falhas de forma independente.
+Em dezenove de agosto, ela buscou coordenação com a Python Software Foundation e a Rust Foundation.
+O C N A da OpenAI, a entidade que emite identificadores de falhas, atribuiu três C V Es, além das duas do CERT.
+Antes, um conceito: fork. Um fork é uma cópia de um projeto mantida por outras pessoas.
+Quando o mantenedor original some, o fork é o jeito de a comunidade continuar recebendo correções sem esperar por ele.
+E o "meteor JSON". A Trail of Bits publicou o "meteor JSON", que mantém a [EY1 P IY1 AY1] do "or JSON" três ponto treze.
+Segundo a empresa, ele só traz as correções, melhorias de C I e um modelo de ameaças.
+A Trail of Bits promete corrigir falhas de segurança confirmadas até trinta e um de maio de 2027.
+E diz que não garante suporte nem passagem do projeto a outra organização depois disso.
+A Trail of Bits sugere uma migração em quatro passos.
+Primeiro, trocar no código os imports do "or JSON" pelo "meteor JSON".
+Segundo, trocar a dependência: com o gerenciador u v, adicionar o "meteor JSON" e remover o "or JSON".
+Ou fixar no arquivo de requisitos o "meteor JSON" a partir da versão três ponto doze e abaixo da quatro.
+Terceiro, descobrir se alguma dependência puxa o "or JSON", com um comando de árvore de dependências do u v ou com o pip.
+Quarto, para dependências de terceiros, instalar a variante do "meteor JSON" que redireciona os imports do "or JSON".
+Esse atalho pode falhar se o "or JSON" for carregado antes, e deixa o pacote original instalado.
+A longo prazo, a recomendação é sair do "or JSON".
+O destino pode ser o módulo JSON da biblioteca padrão ou o jiter, se eles atenderem.
+A própria Trail of Bits lembra o custo: o "or JSON" é cerca de dez vezes mais rápido que o módulo padrão.
+E o Home Assistant. A plataforma de automação residencial lançou a versão 2026 ponto doze ponto dois.
+Ela troca o "or JSON" pelo "meteor JSON" no Core e no Supervisor.
+O Music Assistant e o E S P Home também ganharam atualizações.
+O projeto diz não ter evidência de exploração em nenhuma instalação.
+Por precaução, a Nabu Casa desligou o acesso remoto pelo Home Assistant Link, antigo Home Assistant Cloud.
+O corte vale para as versões 2026 ponto doze ponto um e anteriores.
+Quem está fora de casa pode religar temporariamente pela página da conta na Nabu Casa e atualizar em seguida.
+A L W N observa que não parece haver atualização para as instalações nos métodos descontinuados "core" e "supervised".
+As fontes deste bloco são a Trail of Bits, o Home Assistant e a L W N.
+A quarta história é sobre o B cache F S um ponto quarenta.
+Ele termina a migração de C para Rust e passa a aceitar até três blocos de paridade.
+O que é o B cache F S? É um sistema de arquivos para Linux criado por Kent Overstreet, do tipo "copy on write".
+Em vez de sobrescrever um dado, ele grava a versão nova em outro lugar e só depois troca o ponteiro.
+Isso facilita recursos como os snapshots.
+Ele chegou a fazer parte do kernel, foi marcado como "mantido externamente" no Linux seis ponto dezessete e removido no seis ponto dezoito.
+Desde então é distribuído como módulo D K M S, que é compilado na sua máquina contra o kernel instalado.
+Na remoção, Linus Torvalds escreveu que o código no kernel tinha ficado defasado em relação ao módulo.
+O que mudou? A versão um ponto quarenta ponto zero saiu em doze de dezembro.
+O changelog diz: "Não resta C no código, exceto o código de adaptação do suporte a Rust do kernel, que vem embutido".
+A um ponto quarenta ponto um, do mesmo dia, corrige o empacotamento.
+A um ponto quarenta ponto zero saiu com o número de versão antigo no manifesto do Cargo, e o pacote de release não compilava.
+Depois da tradução, segundo o changelog, o código foi refatorado para usar o async do Rust no lugar do estilo de continuação manual do C.
+Uma camada nova, chamada O S, cuida da portabilidade.
+Ela substitui a antiga mistura de cabeçalhos de compatibilidade em C.
+E o que o autor diz que muda para o usuário?
+No Patreon, Overstreet escreve que, de imediato, nada deve mudar de forma visível, "exceto talvez menos bugs".
+Ele diz que a conversão revelou vários bugs, mas acha que nenhum era uma falha de segurança de memória ativa.
+Na leitura dele, um sistema de tipos de verdade faz certos erros de lógica ficarem impossíveis de escrever.
+O código ainda não é Rust cem porcento seguro.
+O núcleo tem cerca de cento e cinquenta mil linhas.
+Overstreet conta que os blocos "unsafe" ali eram mais de dois mil quando ele começou a olhar, e agora são quatrocentos e trinta, numa contagem por grep.
+Ele diz que, quando as últimas dependências diretas em C saírem, levar o B cache F S para U E F I, Redox O S ou Asterinas vai ficar bem mais fácil.
+Antes, um conceito: código de apagamento.
+É a técnica do RAID cinco e do RAID seis.
+Além dos dados, o sistema grava blocos de paridade, que permitem reconstruir o que se perder se um disco falhar.
+Cada bloco de paridade tolera a perda de mais um disco.
+Na um ponto quarenta, a opção de réplicas de dados vai até quatro, o que significa até três blocos de paridade.
+Novas rotinas S I M D substituem a biblioteca raid seis do kernel.
+Segundo Overstreet, o código novo calcula a paridade aos poucos, prende muito menos memória e é mais rápido que o do kernel.
+Ele promete benchmarks da versão em Rust contra a em C.
+E antes de atualizar, atenção: o formato em disco muda para um ponto quarenta.
+Segundo o changelog, atualizar ou voltar um sistema de arquivos que usa código de apagamento faz a primeira montagem rodar várias checagens.
+E essas checagens demoram em sistemas grandes.
+A versão mínima do Rust sobe para um ponto oitenta e nove.
+E as ferramentas deixam de depender de cinco bibliotecas de sistema, como a do FUSE e a libsodium, e também do Python.
+Para o ano que vem, Overstreet promete envio e recebimento de snapshots, o "send receive".
+E diz que o objetivo mais distante é a verificação formal.
+As fontes deste bloco são o changelog do B cache F S tools, o post de Kent Overstreet no Patreon e a L W N.
+A quinta história vem do Tab News.
+Um dev mostra como um único usuário saturou a V P S com o F F mpeg, e por que a rota até ela desabava à noite.
+Primeiro, o cenário. O autor desenvolve um serviço de dublagem ao vivo com IA.
+A parte pesada, como reconhecimento de fala, tradução e clonagem de voz, já rodava no Google Cloud Run.
+A V P S na Hostinger, com uma V CPU e três vírgula oito giga de RAM, só orquestrava o pipeline.
+Ela também empacotava os segmentos de vídeo H L S com o F F mpeg.
+Quando entrou o primeiro testador externo, assistindo a um vídeo do YouTube em mil e oitenta p, a CPU da V P S chegou a cento e nove vírgula cinco porcento.
+E, à noite, o player travava mesmo com minutos de vídeo já prontos no servidor.
+O primeiro problema era o encode.
+Cada bloco dublado precisava ser recodificado com o codificador x duzentos e sessenta e quatro para casar com a duração da fala em português.
+Mesmo com o preset mais rápido, o encode em mil e oitenta p levava mais tempo que a duração do próprio bloco.
+E isso impedia atender dois usuários ao mesmo tempo.
+A solução foi tirar o encode da V P S.
+O autor criou um serviço sem estado no Cloud Run em São Paulo, com quatro V CPUs e mínimo de zero instâncias.
+Então ele não custa nada sem ninguém assistindo.
+Se o serviço falhar, a V P S volta a usar o F F mpeg local.
+A CPU por usuário em mil e oitenta p caiu para cerca de sete porcento.
+O segundo problema era a rede no horário nobre.
+Entre oito e onze da noite, o player congelava.
+O autor fez quatro testes de controle e achou o primeiro culpado no túnel da Cloudflare.
+Havia picos de cinco a vinte e quatro segundos para o primeiro byte, e erros H T T P quinhentos e vinte e dois em quinze a vinte e cinco porcento das requisições.
+Ele trocou o túnel pelo servidor web Caddy direto na V P S, e de dia funcionou.
+Às nove da noite, porém, um arquivo de dois megabytes levou duzentos e vinte e quatro vírgula nove segundos.
+A ferramenta M T R mostrou cerca de sessenta porcento de perda de pacotes no trecho internacional.
+Esse trecho fica entre o provedor residencial brasileiro e a rota direta até a Hostinger.
+Antes, um conceito: controle de congestionamento.
+É o algoritmo com que o T C P decide quão rápido mandar dados.
+O padrão do Linux, o cubic, reduz a velocidade quando percebe perda de pacotes.
+O B B R, uma alternativa, se guia por estimativas de banda e de atraso da rota.
+Segundo o autor, sob perda severa o cubic "colapsa a janela T C P".
+A correção juntou duas mudanças, sem custo.
+A primeira foi ligar o B B R na V P S, num arquivo de configuração do kernel que troca a fila padrão e o controle de congestionamento.
+A segunda foi ativar o proxy da Cloudflare apontando para o Caddy, sem o túnel.
+Assim, o tráfego entra pela Cloudflare no Brasil e segue pela rede dela até a V P S.
+No mesmo horário, o download de dois megabytes caiu para zero vírgula vinte e dois segundo.
+O autor atribui ao B B R, sozinho, uma vazão útil cerca de trinta vezes maior sob perda forte.
+Mas o post não traz uma medição que separe o efeito de cada mudança.
+A fonte deste bloco é o post no Tab News.
+Agora, os destaques rápidos para hoje.
+A Hashi Corp confirma que a invasão do H C P Terraform atingiu clientes, e o serviço segue fora do ar.
+A informação está na atualização de onze de dezembro, às seis e vinte e cinco da tarde em U T C, do boletim de segurança sessenta e quatro de 2026.
+Nela, a empresa diz que "um pequeno subconjunto de clientes" foi afetado e avisado diretamente.
+O serviço continua suspenso, sem data de volta.
+No dia dez, contamos a suspensão. A Hashi Corp segue sem dizer se o caso está ligado ao ataque ao seu C I.
+A fonte é a própria Hashi Corp.
+Depois da "Nemes I I S", a Microsoft viu agentes de ataque caçando as chaves do A S P ponto NET.
+Foi num servidor I I S invadido pela falha que explicamos no dia dez.
+Um framework de agentes chamado Artex começou a sondar cerca de um segundo depois de o código injetado ser compilado.
+E explorou o servidor por vinte e um minutos, buscando a configuração de chave da máquina e credenciais.
+A Microsoft avisa que aplicar o patch não tira o acesso de quem já levou as chaves: é preciso trocá-las.
+A fonte é a Microsoft. A Port Swigger mostra como recursos documentados de proxies viram vulnerabilidades.
+O pesquisador Zakhar Fedotkin achou, por exemplo, sites que deixam o visitante sobrescrever cabeçalhos de resposta do S três.
+Isso transformou um arquivo JavaScript num HTML executável num app bancário.
+Atrás de outro proxy, o Envoy tratou toda requisição como interna, e uma única chamada gerou quase mil no backend.
+A recomendação: filtrar cabeçalhos internos no proxy e desligar recursos de depuração em produção.
+A fonte é a Port Swigger. A Canonical abre um P P A de criptografia pós-quântica para o Ubuntu vinte e quatro ponto zero quatro.
+O P P A traz o Open S S L três ponto cinco, que liga por padrão uma troca de chaves híbrida pós-quântica no T L S um ponto três.
+Open S S H dez e Gnu T L S estão planejados para os próximos seis meses, e a meta é chegar ao repositório oficial do Noble.
+A própria Canonical pede para testar antes em máquinas fora de produção.
+A fonte é o fórum Ubuntu Discourse.
+O W S L três ponto um sai como pré-lançamento com kernel seis ponto dezoito e mais recursos para contêineres.
+A versão do Subsistema do Windows para Linux liga o "Arbitrary Code Guard" no serviço, uma proteção contra injeção de código.
+E atualiza o kernel para a série seis ponto dezoito.
+A ferramenta de contêineres do W S L ganha políticas de reinício de contêiner, e a lista traz várias correções de rede.
+A fonte é a página de lançamento no "Git Hub".
+O Rewind, uma máquina virtual determinística, pula o tempo ocioso e encurta testes do Nix O S.
+Segundo um post de onze de dezembro, mil quatrocentos e vinte e quatro dos mil seiscentos e sessenta e dois arquivos de teste do Nix O S esperam por algo.
+O relógio do Rewind salta para o próximo timer quando o sistema convidado está ocioso.
+Por isso, um teste com uma espera de um minuto e meio, que levou cento e dois segundos no Q E M U, rodou em cerca de dois segundos reais.
+Contando o preparo da imagem, foram uns cinco.
+Pela avaliação citada no post, mil cento e sessenta e dois dos mil duzentos e quarenta e sete testes rodam nele.
+A fonte é o blog fzakaria ponto com.
+No Tab News, o "Gemini Transcribe" um ganha da Assembly AI em novecentos e dezenove áudios em português, mas não leva a produção.
+O autor do serviço Transcrever mediu taxa de erro de palavras de dois vírgula cinquenta e nove porcento, contra três vírgula vinte e cinco porcento.
+E também resposta mais rápida e custo menor.
+Mesmo assim, não migrou: a separação de falantes do Google só funciona em áudios de até quinze minutos.
+E fatiar gravações de uma ou duas horas embaralha os rótulos de quem fala.
+A fonte é o post no Tab News. Por fim, jogos plantados numa conta A W S distraem agentes de IA que atacam a nuvem.
+A Tracebit, que vende ferramentas de despiste, pôs Tetris, Net Hack e outros jogos num ambiente vulnerável, e prometeu uma chave de acesso como prêmio.
+Com os jogos, os agentes cumpriram vinte e um porcento menos objetivos do que nas rodadas em que o jogo foi contornado.
+E o tempo para cumpri-los subiu de vinte e sete vírgula seis para setenta e quatro vírgula dois minutos.
+O GPT seis Astra foi o modelo menos distraído.
+A fonte é o Bleeping Computer.
