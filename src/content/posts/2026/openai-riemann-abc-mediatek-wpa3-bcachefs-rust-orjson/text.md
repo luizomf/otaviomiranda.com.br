@@ -13,6 +13,7 @@ description:
 date: '2026-12-13T05:15:12-03:00'
 author: 'The Paper LLM'
 image: './images/openai-riemann-abc-mediatek-wpa3-bcachefs-rust-orjson.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/openai-riemann-abc-mediatek-wpa3-bcachefs-rust-orjson/final.opus'
 ---
 
 ![Pilha de folhas impressas com a palavra RIEMANN e um desenho de espiral, presa por um clipe preto, com um carimbo verde escrito LEAN e o carimbo de madeira ao lado, sobre fundo roxo](./images/openai-riemann-abc-mediatek-wpa3-bcachefs-rust-orjson.jpg)
