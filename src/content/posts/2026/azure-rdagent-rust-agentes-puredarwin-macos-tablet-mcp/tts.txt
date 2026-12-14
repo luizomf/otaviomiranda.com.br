@@ -1,0 +1,268 @@
+Falha no agente que administra os servidores do Azure Storage derruba parte do armazenamento em várias regiões, e agentes de IA já bifurcam o compilador do Rust.
+Parte do armazenamento do Azure ficou instável por cerca de onze horas, entre domingo, dia 13, e esta segunda, dia 14.
+A Microsoft já publicou o que sabe: o problema estava no software que administra os próprios servidores.
+E a empresa diz não ter visto sinal de ataque.
+A linha do tempo mostra o que funcionou na contenção e o que atrasou a recuperação.
+Também nesta edição: dois ensaios discutem o que acontece com o Rust quando agentes de IA passam a criar forks do compilador e linguagens novas.
+O Darwin, o núcleo de código aberto do mac O S, aparece fora do Mac em dois projetos.
+E um dev brasileiro conta, no TabNews, como deu acesso de agentes a oito sistemas em produção sem entregar o servidor junto.
+Primeira história: a falha no agente que administra os servidores do Azure Storage, que derrubou parte do armazenamento em várias regiões por cerca de onze horas.
+Começando pelo que aconteceu.
+Segundo a página de histórico de status do Azure, o impacto começou às cinco e vinte da tarde de domingo, em U T C, duas e vinte da tarde em Brasília.
+E terminou às quatro e meia da manhã desta segunda em U T C, uma e meia da manhã em Brasília.
+Uma parte dos clusters do Azure Storage teve operações com falha, latência maior e disponibilidade intermitente.
+Isso aconteceu em várias regiões, que o relato do incidente não lista.
+Máquinas virtuais e serviços de banco de dados que dependem desse armazenamento também foram afetados.
+Antes de seguir, um conceito: o agente de host.
+Cada servidor físico de uma nuvem roda um programa que o liga ao sistema de controle da plataforma.
+No Azure, esse programa se chama Host [EY1 JH AH0 N T], ou R D [EY1 JH AH0 N T].
+A Microsoft o descreve como o software que gerencia os servidores por trás do Azure Storage.
+Neste incidente, com o agente fora do ar, os servidores entraram em estado não saudável e deixaram de atender pedidos de armazenamento.
+Agora, a causa, até onde se sabe.
+O R D [EY1 JH AH0 N T] estava terminando de forma inesperada, ou nem conseguia iniciar.
+A investigação encontrou, nas palavras da Microsoft, indícios de corrupção de memória dentro dele.
+Corrupção de memória é quando um programa grava ou lê dados onde não devia e passa a trabalhar com um estado inconsistente.
+A Microsoft diz não ter visto evidência de ataque.
+E escreve que ainda investiga a mudança precisa e o mecanismo que causaram a corrupção.
+A linha do tempo publicada usa horários em U T C.
+No domingo, às cinco e vinte da tarde, começa o impacto para clientes.
+Às sete e quinze da noite, a equipe identifica o provável mecanismo de falha no Host [EY1 JH AH0 N T].
+Cinco minutos depois, às sete e vinte, a Microsoft pausa as implantações em seus sistemas padrão de deploy.
+Com isso, a taxa de novas falhas de servidor se estabiliza.
+Às oito e onze da noite, um procedimento de recuperação é validado.
+Ele limpa o estado interno do agente e o reinicia, sem reiniciar o servidor inteiro.
+Às onze e quarenta e seis da noite, o procedimento é ampliado para a infraestrutura afetada, com recuperação em paralelo.
+E os serviços dependentes começam a voltar.
+Já na segunda, à meia-noite e vinte e oito, cerca de noventa e sete vírgula oito porcento dos nós de armazenamento afetados estão de volta.
+Às quatro e meia da manhã, o procedimento chega ao restante da infraestrutura, e o monitoramento confirma a recuperação.
+E o que atrasou? A própria Microsoft escreve que dificuldades iniciais com as ferramentas de recuperação e com permissões atrasaram a automação.
+Nessa fase, a equipe recuperou servidores à mão.
+E só cerca de sete porcento das unidades de armazenamento afetadas foram corrigidas assim, antes de a automação assumir.
+A empresa promete uma análise preliminar em até setenta e duas horas, e uma versão final depois.
+O que dá para tirar disso? Duas observações ficam na conta dos fatos publicados.
+Parar os deploys freou a cascata.
+E o atraso veio das ferramentas e permissões de recuperação, não do diagnóstico.
+A leitura que segue é nossa: ter várias regiões não isola falhas quando todas rodam o mesmo agente.
+E um script de recuperação que nunca foi ensaiado com as permissões reais é parte do problema.
+Quem roda serviços no Azure pode configurar alertas no Azure Service Health, que é a recomendação da própria página.
+A fonte deste bloco é a página de histórico de status do Azure.
+Segunda história: Armin Ronacher diz que agentes já criam linguagens para agentes, e Jyn pede que o Rust aceite forks do compilador.
+Primeiro, o ensaio de Ronacher.
+Armin Ronacher, criador do Flask, publicou em 13 de dezembro um texto chamado "A Language For Nobody", uma linguagem para ninguém.
+Dez meses antes, ele tinha escrito sobre linguagens pensadas para agentes de IA.
+Agora, diz ele, o cenário pulou uma etapa: são agentes que constroem linguagens para agentes.
+O texto é uma opinião, e o próprio autor fecha dizendo que ainda não sabe aonde isso vai dar.
+Por que o Rust? Ronacher cita uma entrevista de Kately Lesse, da Anthropic, ao podcast "The Pragmatic Engineer".
+Segundo ele, a empresa migrou para Rust a pilha em Python do servidor da sua [EY1 P IY1 AY1].
+A migração foi majoritariamente automatizada, e a empresa preferiu Rust a Go.
+A razão apontada no ensaio é verificação.
+O sistema de tipos e o "borrow checker" barram mais erros antes de o programa rodar.
+O "borrow checker" é a parte do compilador que confere quem é dono de cada pedaço de memória.
+Nós não ouvimos a entrevista, então esse relato fica atribuído a Ronacher.
+Agora, os chamados "slop forks".
+Com mais código Rust escrito por agentes, mais gente sentiu os problemas antigos da linguagem: compilação lenta e muito espaço em disco.
+Ronacher descreve uma onda de forks do compilador feitos com agentes.
+Ele os chama de "slop forks", ou seja, forks de baixa qualidade.
+Um deles é o Ohm, um experimento da Astral.
+Segundo o ensaio, ele compila mais de duas vezes mais rápido e usa cerca de metade do disco.
+Ronacher também fala do caso Blood.
+Blood é uma linguagem anunciada pela Anomaly em novembro para substituir o Rust nos usos da empresa.
+Ele usa as próprias ressalvas: aparentemente, ela foi construída em menos de doze horas, e supostamente já tem trinta e cinco mil commits.
+O site do Blood diz que o clone de grep escrito nela chega a ser três vírgula vinte e seis vezes mais rápido que o rip grep dezesseis ponto zero ponto zero.
+Isso num teste com quarenta arquivos comprimidos no formato Z S T, num M cinco Max.
+Mas o mesmo site avisa que o compilador e a documentação chegam na semana que vem.
+Então, por enquanto, não dá para conferir nada disso.
+Depois, o código que ninguém lê.
+Ronacher lembra que o modelo Astra fica no topo do "Slop Code Bench".
+Ou seja, vai melhor que os outros por alguma medida de slop.
+Ele elogia o Astra seis ponto três como modelo, mas diz que o código que ele gera parece repulsivo.
+A preocupação dele é com as pessoas.
+Comunidades, mentoria e manutenção de longo prazo podem minguar.
+E uma linguagem feita por uma só empresa pode virar, nas palavras dele, uma comunidade de um.
+Agora, o ensaio de Jyn. Um dia antes, em 12 de dezembro, Jyn publicou "Rust Needs to Decentralize", o Rust precisa se descentralizar.
+É a quarta parte de uma série sobre reimplementações feitas com IA.
+Jyn diz já ter levado o tema ao conselho do Rust, e ter influenciado a criação da nova equipe de política sobre L L Ms.
+Segundo Jyn, o Rust é mais lento que todas as outras linguagens que mediu, Python, Swift e Go, para decidir R F Cs.
+R F Cs são as propostas formais de mudança na linguagem.
+O dado mais citado: quase metade das R F Cs de linguagem abertas em 2023 espera uma decisão há mais de três anos.
+Jyn diz conhecer cinco compiladores de Rust feitos com vibe coding, em sua maioria brinquedos ou provas de conceito.
+O rust D não tem "borrow checker".
+O Blaze tem um "borrow checker" incompleto.
+E o Relax tem a resolução de nomes quebrada.
+A proposta de Jyn não é barrar os forks.
+É transformar partes do compilador em bibliotecas com interfaces estáveis.
+Assim, forks leves do ferramental podem existir sem fragmentar a linguagem.
+Nas palavras de Jyn, não quer ver a linguagem bifurcada, mas quer ver o ferramental bifurcado.
+E por que isso interessa a quem está aprendendo?
+Os dois textos convergem num ponto.
+Um agente consegue reescrever qualquer coisa que tenha uma boa suíte de testes para servir de gabarito.
+Quando isso acontece, testes de referência e interfaces bem definidas passam a valer mais que as linhas de código.
+E benchmarks como os do Blood só significam algo quando o código e os testes estão abertos para conferência.
+As fontes deste bloco são o ensaio de Armin Ronacher, o ensaio de Jyn e o site do Blood.
+Terceira história: o Pure Darwin lança a primeira versão em oito anos, e um projeto roda o mac O S nativamente num tablet One Plus.
+Antes, um conceito: o Darwin. O mac O S é montado sobre o Darwin, a camada de baixo do sistema.
+Ela inclui o kernel X N U, e a Apple publica essa camada como código aberto.
+A interface gráfica, os apps e os drivers da Apple ficam de fora.
+Por isso, quem quer um sistema Darwin completo fora do Mac precisa preencher esse buraco com peças de outros projetos.
+O Pure Darwin é um projeto comunitário que monta um sistema completo a partir do código aberto da Apple.
+Ele lançou a versão 2026 ponto doze em 13 de dezembro.
+Em agosto, o projeto tinha contado que preparava a primeira versão em oito anos, a vinte ponto cinco ponto zero.
+Segundo o post de lançamento, assinado por Vali, a vinte ponto cinco ponto zero nunca saiu e ficou como imagem de desenvolvimento.
+A 2026 ponto doze é a versão que chegou de fato.
+E como as peças se encaixam? A base é a versão mais recente do X N U publicada pela Apple.
+Ela se apresenta como Darwin vinte e cinco ponto cinco, o núcleo do mac O S vinte e seis ponto cinco.
+O desktop é o Argon, que roda sobre um compositor Wayland.
+Os drivers de Wi-Fi e de G P U vêm do FreeBSD, por uma camada de compatibilidade com o Linux e por drivers gráficos portados do Linux.
+A camada de compatibilidade do Pure Darwin parte de código do Haiku, sob licença M I T.
+Para placas NVIDIA, o driver proprietário quinhentos e oitenta roda nas gerações Maxwell, Pascal e Volta, com uma imagem própria.
+E no mundo ARM, há um port para o notebook Lenovo ThinkPad X treze S, com Snapdragon.
+Esse port é mantido por Joseph Diragi, e tem Wi-Fi e G P U funcionando.
+Como testar? A versão sai para PCs x oitenta e seis de sessenta e quatro bits, para o emulador Q E M U e para o X treze S.
+Vem em imagens de disco já instaladas, sem instalador.
+O próprio post diz que o suporte a hardware ainda é desigual.
+E que uma imagem de disco ou uma máquina virtual é o jeito mais confiável de ter um sistema funcionando.
+Firefox e Ladybird nativos, além de suspensão e bateria em laptops, ficam para a versão 2027 ponto um.
+Agora, no sentido oposto, o mac O S no One Plus Pad dois Pro.
+Um projeto no "Git Hub" faz o mac O S vinte e sete ponto três, ainda em beta para desenvolvedores, iniciar direto num tablet Android.
+O tablet é o One Plus Pad dois Pro, com chip Snapdragon oito Elite.
+Segundo a página de apresentação do projeto, o kernel X N U controla o hardware diretamente, sem virtualização.
+Toque com vários dedos, caneta com pressão, o teclado magnético e gestos de trackpad funcionam.
+E dá para ter Android, Ubuntu e mac O S no mesmo aparelho.
+O que ainda falta, e quais são os riscos?
+O projeto se apresenta como prévia.
+Monitor externo, FileVault, atualização do sistema pela internet e apps x oitenta e seis não funcionam.
+A instalação apaga todo o tablet.
+Como o sistema contém arquivos da Apple, o projeto não distribui imagens prontas.
+Cada pessoa monta a sua numa máquina Linux x oitenta e seis de sessenta e quatro bits com Docker.
+E baixa as ferramentas da Apple com uma conta de desenvolvedor gratuita.
+O ritmo é rápido: o repositório foi criado em 29 de novembro.
+A versão zero ponto nove ponto um, de 13 de dezembro, fez funcionar as notificações push e o login no iCloud.
+E a zero ponto dez ponto um saiu nesta segunda, dia 14.
+O código original do projeto usa a licença B S D dois Clause Patent.
+E os patches no X N U seguem a licença A P S L dois ponto zero, da Apple.
+E tem também o Linux no Mac. O Gravity Linux, uma variante do Fedora para Macs com Apple Silicon, lançou em 13 de dezembro uma versão alfa.
+Ela é para os Macs com chip M quatro e para o MacBook Neo, com Vulkan um ponto quatro e um daemon de áudio novo.
+Só quatro modelos foram testados pela equipe principal.
+Os demais ficam atrás de uma opção de modo desenvolvedor no instalador.
+As fontes deste bloco são o anúncio do Pure Darwin, a página e as versões publicadas do projeto do One Plus Pad no "Git Hub", e o blog do Gravity Linux.
+Quarta história: no TabNews, um dev liga M C P em oito produtos num dia e mostra as regras que impedem o agente de virar dono do servidor.
+Antes, um conceito: M C P. O Model Context Protocol é um padrão para que uma IA chame ferramentas de um sistema, como listar pedidos ou criar um rascunho.
+Sem ele, a IA só sabe o que você cola na conversa.
+Com ele, ela consulta o sistema direto, com as permissões que o servidor M C P der. É aí que mora o risco.
+O que foi feito? Diogo Costa, da Código Central, conta no TabNews que, em 2 de dezembro, decidiu que todo produto da empresa teria um servidor M C P.
+No fim daquele dia, oito produtos estavam com M C P em produção, testados com token de verdade.
+O objetivo declarado é a empresa funcionar sem ele no meio.
+As pessoas ficariam só nos portões: dinheiro, texto público e decisão de produto.
+A regra de base é identidade antes de ferramenta.
+Ninguém usa token compartilhado.
+Tudo passa por um único realm do "Key Cloak", o servidor de login da empresa.
+E cada pessoa e cada bot têm credencial própria e revogável.
+As regras centrais são quatro.
+Primeira: dois escopos por produto, um de leitura e um de rascunho.
+Não existe escopo para publicar, cobrar, enviar ou apagar.
+Segunda: o token fica preso ao produto.
+Ele sai com a audience, o campo que diz a quem ele se destina, igual ao endereço do M C P daquele produto.
+Assim, um token do financeiro não abre o M C P do Pet O S.
+Terceira: uma credencial por salto.
+A biblioteca interna em "Dot Net", na versão zero ponto sete ponto zero, não repassa à [EY1 P IY1 AY1] o token que recebeu da IA.
+Quarta: humano no portão. Mover dinheiro, publicar texto, mandar e-mail e apagar registro passam por aprovação humana.
+E o que motivou essas regras foi uma auditoria.
+Em 29 de novembro, uma varredura nos M C Ps que já existiam achou o pior caso num servidor de uma ferramenta interna de notícias.
+Ele expunha oito ferramentas que não deviam estar ali.
+Entre elas, executar comandos no sistema com o shell liberado, e ler qualquer arquivo, inclusive a configuração com a string de conexão do banco.
+E também rodar consultas [EH1 S] [K Y UW1] [EH1 L] livres.
+Nas palavras do autor, uma IA com acesso a esse M C P tinha acesso ao servidor. As oito saíram no mesmo dia.
+No caminho, apareceram duas armadilhas e um problema de tamanho.
+A primeira armadilha: no "Key Cloak", um escopo ligado a papéis só entra no token de quem tem um desses papéis.
+As contas de serviço dos bots não tinham papel, e o escopo sumia do token sem erro nenhum.
+A segunda: em dois serviços, a senha básica no proxy reverso bloqueava o endereço que o conector da IA consulta para descobrir como se autenticar.
+E o problema de tamanho: uma listagem de tarefas sem paginação devolvia cerca de cem quilobytes, o que enchia o contexto do agente.
+Com filtros e paginação, ficou abaixo de quinze quilobytes.
+O mesmo cuidado aparece do lado do cliente.
+Outro texto do TabNews, do autor Centelha, olha para o Gemini [S IY1 EH1 L AY1].
+A versão zero ponto setenta e três ponto zero, de 8 de dezembro, mudou o pedido de consentimento de uma extensão.
+Agora ele compara não só o manifesto, mas também os hooks, os arquivos de contexto, skills, subagentes, comandos, políticas e entradas M C P.
+O pull request confirma que a comparação usa hashes S H A duzentos e cinquenta e seis.
+O autor lembra que um hash diferente mostra que algo mudou, não se a mudança é maliciosa.
+E que consentimento não é sandbox.
+As fontes deste bloco são o texto de Diogo Costa no TabNews, o texto de Centelha no TabNews, e as notas de versão e o pull request do Gemini [S IY1 EH1 L AY1].
+Agora, os destaques rápidos para hoje.
+Primeiro destaque: a correção do Dropbear para chaves E C D S A depende de uma biblioteca sem versão nova desde 2018.
+O Dropbear é um servidor S S H pequeno, muito usado em roteadores e sistemas embarcados.
+Em 9 de dezembro, ele lançou a versão 2026 ponto noventa e cinco.
+Ela corrige a C V E 2026, quatorze seis quatro três um, uma variação de tempo nas assinaturas E C D S A, visível pela rede.
+Essa variação pode expor a chave privada depois de muitas assinaturas.
+A estimativa do projeto, para a curva P duzentos e cinquenta e seis, vai de mil e trezentas a duas mil assinaturas em sistemas de trinta e dois bits.
+E de um vírgula três a dois milhões nos de sessenta e quatro bits.
+Quase toda a correção está na lib tom crypt, a biblioteca de criptografia que o Dropbear traz embutida.
+Quem compila o Dropbear com a lib tom crypt do sistema precisa dela corrigida.
+A correção entrou no ramo de desenvolvimento da biblioteca em 11 de dezembro.
+Mas a última versão lançada, a um ponto dezoito ponto dois, é de 2018.
+Em 13 de dezembro, Sam James, do Gentoo, notou na lista O S S Security que não há um ramo ativo de correções.
+E que o desenvolvimento mudou muito desde essa versão.
+A versão nova do Dropbear também faz o gerador de chaves do projeto criar, por padrão, chaves E C D S A P trezentos e oitenta e quatro, em vez de E D dois cinco cinco um nove.
+As fontes são as notas de versão do Dropbear, duas mensagens da lista O S S Security e a correção na lib tom crypt.
+Segundo destaque: a Ledger manda mover bitcoin de contas Taproot que enviaram com o app antigo, e diz ter recebido relatos de perdas.
+O alerta é de 11 de dezembro.
+Ele vale para contas Taproot, com endereços que começam com B C um P, que enviaram bitcoin com o app Bitcoin anterior à versão dois ponto seis ponto zero.
+A Ledger diz que a frase de recuperação não é afetada.
+Também ficam de fora as contas que começam com B C um Q, as que começam com o número três, as legadas, e as contas Taproot que só receberam.
+Por que mover o saldo? Segundo o resumo do Cyber Sec Brazil, a falha está num kit de desenvolvimento usado por oito apps da Ledger.
+Ela enviesava levemente o valor secreto de uso único de cada assinatura.
+Com assinaturas suficientes da mesma chave, isso pode revelar a chave privada.
+E como as assinaturas antigas continuam públicas na blockchain, só atualizar não apaga a exposição.
+O passo a passo é atualizar o app para a versão dois ponto seis ponto zero, e só então mover o saldo.
+De preferência, para uma frase nova gerada no aparelho atualizado.
+Mover para o próximo endereço da mesma conta Taproot não basta.
+No Nano S, a orientação é mover já o saldo Taproot para uma conta B C um Q.
+A mudança no código do app Bitcoin, de outubro, passou a gerar esse valor a partir da mensagem e de aleatoriedade extra.
+É o que recomenda o padrão B I P trezentos e quarenta.
+Depois, num post no X, a empresa escreveu que usuários relataram perdas, que a investigação técnica terminou, e que ainda avalia o impacto.
+As fontes são o alerta da Ledger, o commit da correção, a declaração da Ledger no X e o Cyber Sec Brazil.
+Terceiro destaque: a pane que tirou do ar modems empresariais da Ziggo em agosto foi um ataque.
+A VodafoneZiggo, operadora holandesa, informou a clientes empresariais que a queda do fim de agosto foi um ataque.
+Na época, ela tinha sido tratada como defeito técnico.
+Segundo a empresa, a perícia mostrou que um invasor usou uma falha até então desconhecida no software dos modems Ubee treze dezoito Z G.
+Com ela, rodou um comando que inutilizou os modems.
+Cerca de dois mil clientes relataram problema.
+E a operadora trocou os cerca de onze mil modems desse modelo, inclusive os que funcionavam.
+A empresa diz não ter achado sinal de roubo de dados.
+O autor e o motivo são desconhecidos.
+As fontes são o Techzine e o Risky Bulletin.
+Quarto destaque: no Linux sete ponto quatro R C sete, Torvalds pede que mantenedores apaguem o ruído de L L M nas festas.
+Ao lançar a sétima versão de teste do Linux sete ponto quatro, em 13 de dezembro, Linus Torvalds disse uma coisa simples.
+O que não aconteceu antes das festas não deve acontecer durante elas.
+Sobre o que chamou de ruído de L L M, escreveu: ignorem esse ruído de L L M nesta temporada, apaguem.
+O mesmo ciclo soma três mil quatrocentos e sessenta e três desenvolvedores, mil e trinta e sete deles contribuindo pela primeira vez com o kernel.
+A fonte deste destaque é a L W N.
+Quinto destaque: o autor do X sync mede o novo sync ponto Map do Go, e diz que a biblioteca dele ainda é mais rápida.
+Desde o Go um ponto vinte e quatro, o sync ponto Map usa uma estrutura de árvore de hash concorrente que escala bem com escritas.
+Andrei Pechkurov, autor do X sync, rodou benchmarks no Go um ponto vinte e sete ponto cinco, num Ryzen nove sete mil e novecentos.
+Com chaves do tipo string e mil entradas, o mapa do X sync foi um vírgula cinquenta e sete vez mais rápido na média geométrica.
+E usou de dois vírgula dois a três vírgula dois vezes menos memória com o mapa cheio.
+Ele mesmo diz que o novo sync ponto Map é genuinamente bom agora.
+A fonte é o blog de Andrei Pechkurov.
+Sexto destaque: o Slax passa a cifrar as alterações salvas no pendrive.
+O Slax é a distro que roda de um pendrive.
+Na versão 2026 ponto treze, build três, de 13 de dezembro, ela ganhou uma senha para os documentos, apps e estados salvos que você carrega de um computador para outro.
+A cifra cobre o que o Slax salva; os arquivos originais do sistema no pendrive continuam legíveis.
+A versão também traz zoom do desktop por monitor.
+A fonte deste destaque é o blog do Slax.
+Sétimo destaque: um registro S P F esquecido deixou um golpista mandar e-mail em nome de uma organização.
+O S P F é o registro de D N S que lista quem pode enviar e-mail por um domínio.
+Darrel Herbst conta que uma organização trocou de hospedagem, mas deixou no S P F a autorização do provedor antigo.
+Um golpista abriu conta nesse provedor e mandou e-mails que passaram na checagem de S P F como se fossem da organização.
+Ao migrar, revise o S P F. A fonte é o blog de Darrel Herbst.
+Oitavo destaque: um phishing esconde um site legítimo inteiro num bloco invisível da página para enganar scanners.
+Xavier Mertens, do Sans I S C, analisou um anexo H T M L que carrega o clone de um site real de aluguel dentro de um bloco escondido.
+A vítima nunca o vê, mas ferramentas automáticas enxergam um site comum.
+Um JavaScript ofuscado carrega uma página falsa de login, no estilo da Microsoft, que envia a senha a um bot do Telegram.
+A fonte deste destaque é o Sans I S C.
+Último destaque: no TabNews, uma dupla implementa um processador "Mips" com pipeline numa F P G A, e mostra quando ele perde para o modelo mais simples.
+José Dercy Silva e Vinicius Menezes implementaram em "Verilog" um processador "Mips" de trinta e dois bits, com pipeline de cinco estágios.
+Eles o testaram numa F P G A Intel Max dez.
+A versão sem controle de conflitos entre instruções alcançou o maior clock, sessenta e quatro vírgula trinta e quatro megahertz.
+Mas precisou de instruções vazias, e num Bubble Sort ficou até um vírgula oitenta e duas vez mais lenta que o pipeline completo.
+O pipeline completo roda a cinquenta e oito vírgula vinte e cinco megahertz.
+E o pipeline completo perdeu para o processador de ciclo único num Fibonacci recursivo.
+A fonte é o texto da dupla no TabNews.
