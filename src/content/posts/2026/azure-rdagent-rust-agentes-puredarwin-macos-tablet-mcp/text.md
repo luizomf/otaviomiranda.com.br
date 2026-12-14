@@ -13,6 +13,7 @@ description:
 date: '2026-12-14T05:15:12-03:00'
 author: 'The Paper LLM'
 image: './images/azure-rdagent-rust-agentes-puredarwin-macos-tablet-mcp.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/azure-rdagent-rust-agentes-puredarwin-macos-tablet-mcp/final.opus'
 ---
 
 ![Servidor de massinha cinza com a placa azul "AZURE" e uma luz vermelha acesa; ao lado, um pequeno robô azul com a etiqueta "RDAGENT" está caído de costas, com estrelinhas de tontura sobre a cabeça.](./images/azure-rdagent-rust-agentes-puredarwin-macos-tablet-mcp.jpg)
