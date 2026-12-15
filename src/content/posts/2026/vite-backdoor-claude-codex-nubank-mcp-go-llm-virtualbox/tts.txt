@@ -1,0 +1,330 @@
+Falha no "Vite" já é explorada para roubar o login do "Claude Code" e do Codex, e o Nubank passa a aceitar agentes de IA na conta via M C P.
+Começamos por um ataque que mira a máquina de quem programa.
+Uma falha crítica no servidor de desenvolvimento do "Vite" ganhou um segundo kit de exploração no sábado, dia 12.
+O "Vite" é a ferramenta que roda o npm run dev de muito projeto front-end.
+E esse kit novo procura, antes de qualquer coisa, os logins do "Claude Code", do Codex e de outras ferramentas de IA.
+Depois, o Nubank lança uma forma de ligar assistentes de IA à conta, com limites e aprovação no app.
+O projeto Go publica regras para contribuições feitas com L L Ms.
+Os sinais de que a Oracle parou de desenvolver o VirtualBox se acumulam.
+E um dev conta no TabNews como um radar de contratos públicos aprendeu a parar de acusar inocentes.
+Primeira história: o segundo kit de ataque contra a falha crítica do "Vite", que leva primeiro os logins do "Claude Code", do Codex e do "Antigravity".
+Antes, um conceito: o servidor de desenvolvimento.
+Quando você roda npm run dev num projeto com "Vite", sobe um servidor local que entrega o código ao navegador e recarrega a página a cada mudança.
+Por padrão, ele só escuta em localhost, ou seja, só a própria máquina chega nele.
+A falha só alcança quem expôs esse servidor à rede.
+Isso acontece com a opção host na linha de comando ou na configuração do "Vite".
+Ou publicando a porta num dev container, num ambiente de preview, num proxy reverso ou num redirecionamento de porta.
+Agora, a falha.
+Ela se chama C V E 2026, quatorze zero zero nove sete, e recebeu nota nove vírgula um de dez na escala C V S S.
+O "Vite" monta o código de dois módulos virtuais internos colando um trecho que vem da URL, sem escapar os caracteres.
+Quem manda a URL certa escreve código dentro de um módulo em que o "Vite" confia.
+O aviso oficial do projeto lista duas consequências.
+A primeira é leitura de arquivos.
+Um import injetado libera um arquivo de fora do projeto na checagem de acesso do "Vite", e aí ele pode ser baixado.
+A segunda é execução de código.
+O "Vite" avalia no servidor os argumentos de duas construções do JavaScript: a que importa vários arquivos por padrão de nome, e a que cria um worker.
+Então código escondido ali roda no processo do Node, com o usuário de quem iniciou o servidor.
+Sobre as versões.
+Estão afetadas várias séries, da quatro até a oito ponto três, além do pacote vite-plus até a um ponto cinco ponto zero.
+As faixas exatas estão no artigo escrito.
+As correções estão nas versões seis ponto quatro ponto seis, sete ponto três ponto oito, oito ponto um ponto sete, oito ponto dois ponto cinco e oito ponto três ponto sete.
+No vite-plus, a correção é a um ponto cinco ponto um.
+Segundo a "SecurityWeek", essas versões saíram em 9 de novembro.
+O aviso do "Vite", com uma prova de conceito, ficou público no "Git Hub" em 10 de novembro, no horário U T C.
+Agora, a linha do tempo da exploração.
+A empresa de segurança Lupovis diz ter visto a primeira família de ataques nos seus sensores a partir de 15 de novembro.
+O número C V E só foi publicado em 30 de novembro, segundo a "SecurityWeek".
+Na sexta, dia 11, a CISA, agência de cibersegurança dos Estados Unidos, pôs a falha no catálogo de vulnerabilidades exploradas.
+E deu às agências federais até segunda-feira, dia 14, para corrigir.
+Outros pesquisadores viram o mesmo.
+A "SecurityWeek" cita Patrick Garrity, da VulnCheck.
+Segundo ele, os ataques vieram de mais de setecentos endereços I P.
+Eles miravam chaves da OpenAI, da Anthropic e do "Gemini", e arquivos de credencial do Claude e do Codex.
+Também miravam tokens de A W S, G C P, "Kubernetes" e "Git Hub".
+A Unit quarenta e dois, da Palo Alto Networks, relatou ataques que terminavam com a instalação de um implante do [HH AE1 V AH0 K].
+Esse é um framework de comando e controle, e contamos esse caso no sábado, dia 12.
+Agora, o kit novo.
+Em post de domingo, dia 13, a Lupovis descreve um kit diferente.
+Ele começou a chegar aos sensores dela às três e quarenta e um da tarde de sábado, em U T C, meio-dia e quarenta e um em Brasília.
+Isso foi menos de um dia depois do alerta da CISA.
+O kit instala um implante que fica escondido dentro do próprio servidor de desenvolvimento, num caminho terminado em S W R P C.
+Como o implante funciona?
+O código altera uma função interna do Node que recebe todas as requisições H T T P e H T T P S do processo.
+A partir daí, qualquer POST para esse caminho é descompactado e executado como JavaScript, e a resposta volta na mesma conexão.
+Nada é gravado em disco nessa etapa.
+E o processo passa a ignorar o Control C e o kill comum. Só o kill menos nove o derruba.
+O que ele leva primeiro?
+Segundo a Lupovis, o kit lê os arquivos de login do "Claude Code" na pasta pessoal.
+No macOS, lê também o item do "Keychain" onde o "Claude Code" guarda o login.
+Também lê o arquivo de autenticação do Codex, e tokens do Google guardados pelo "Antigravity" e pelo "Gemini" [S IY1 EH1 L AY1].
+Depois vêm os arquivos ponto env, chaves de nuvem, a configuração do "Kubernetes" e as variáveis de ambiente de todos os processos.
+E como o kit vira root?
+Se o usuário tem sudo sem senha, o kit usa.
+Se não tem, mas está no grupo docker, ele sobe um contêiner privilegiado com uma imagem que já está na máquina.
+Esse contêiner monta a pasta de configuração do sistema hospedeiro e grava uma regra de sudo sem senha.
+A própria documentação do Docker avisa que o grupo docker dá privilégios de nível root.
+E usar a imagem local evita qualquer download que um registro de imagens registraria.
+Depois vem a chave que fica.
+Com root, o kit acrescenta a chave S S H do operador à lista de chaves autorizadas do usuário e do root.
+E manda de volta a chave S S H privada da vítima.
+Isso dura além do processo.
+Reiniciar o servidor do "Vite" apaga o implante da memória, mas não apaga a chave nem a regra de sudo.
+Um detalhe: o operador parece apressado.
+Ele lançou três versões do código em menos de sete horas.
+A segunda, às sete e quatorze da noite em U T C, passou a copiar inteiros os arquivos de credencial do Codex e do Claude.
+Os ataques vieram de quarenta e oito endereços em vinte países, alguns em banda larga residencial no Brasil, na Coreia do Sul e na Índia.
+A maioria rodava sites próprios, e a Lupovis acha que são servidores já invadidos.
+Mas diz que não consegue provar que eles caíram por essa falha.
+E por que logins de IA?
+A leitura da Lupovis é que um servidor do "Vite" aberto para a internet quase nunca é produção.
+É a VM de nuvem, o dev container ou o homelab de alguém.
+Na pasta pessoal desse usuário estão os logins das ferramentas de IA.
+Eles valem como assinatura e cota de [EY1 P IY1 AY1] revendáveis, e muitas vezes dão acesso a repositórios e contas de nuvem da empresa.
+O que fazer agora?
+Primeiro, confira a versão do "Vite" no projeto e atualize para uma versão corrigida.
+Segundo, procure a opção host, ou o endereço zero ponto zero ponto zero ponto zero, nos scripts do package ponto JSON e na configuração do "Vite" e do dev container.
+E confira quais portas o firewall da nuvem publica.
+O servidor de desenvolvimento deve ficar em localhost, ou atrás de uma VPN ou de um proxy com autenticação.
+Terceiro, se o processo não para com Control C, trate isso como sinal de infecção.
+A Lupovis publica um teste seguro, que manda ao seu servidor um comando inofensivo pelo caminho do implante.
+Quarto, tire seu usuário do grupo docker se ele não precisa estar lá, ou use o Docker em modo rootless, sem root.
+E se você foi atingido, atualizar não basta.
+A atualização fecha a porta de entrada, mas o que já saiu continua com o atacante.
+A Lupovis pede para remover a chave do operador e qualquer arquivo desconhecido de regras do sudo com nome começando em noventa e nove.
+Também pede para gerar novas chaves S S H e trocá-las em todo servidor e serviço Git.
+É preciso ainda refazer o login no "Claude Code" e no Codex, e revogar o acesso dos apps do Google.
+E trocar todas as chaves que estavam nos arquivos ponto env e na configuração.
+As fontes deste bloco são a Lupovis, o aviso de segurança do "Vite", o catálogo da CISA, a "SecurityWeek" e a documentação do "Vite" e do Docker.
+Segunda história: o Nubank lança o Nubank para IAs.
+Com ele, o ChatGPT, o Claude e outros assistentes passam a consultar a conta e preparar Pix, com aprovação no app.
+Antes, um conceito: o M C P.
+O "Model Context Protocol" é um padrão aberto para ligar assistentes de IA a sistemas externos.
+O serviço publica um servidor M C P com uma lista de ferramentas, como "consultar saldo".
+E o assistente chama essas ferramentas durante a conversa.
+É o mesmo mecanismo que já liga agentes de código a bancos de dados, issues e sistemas de monitoramento.
+Agora, o anúncio.
+Na segunda, dia 14, o Nubank lançou o Nubank para IAs.
+Com ele, o cliente liga um assistente como o ChatGPT à conta, depois de autorizar a conexão no app do banco.
+Segundo o comunicado, o acesso começa com uma parte dos clientes elegíveis dos segmentos Croma e Ultravioleta.
+Os demais clientes pessoa física no Brasil podem entrar numa lista de espera.
+O que a IA pode fazer?
+O cliente escolhe as permissões: consultar informações, preparar pagamentos, ou as duas.
+Com a consulta, a IA vê saldo, movimentações, faturas, compras e limites do cartão, conforme o que o cliente escolher compartilhar.
+E pode, por exemplo, agrupar gastos por categoria ou dizer se um Pix chegou.
+Para compras, ela busca o produto e prepara um pedido de pagamento via Pix numa loja compatível.
+E o que a IA não pode fazer?
+Pelas perguntas frequentes da página do serviço, por enquanto a IA só paga compras via Pix em lojas online.
+Ela não faz Pix para pessoas, não paga com cartão e não pede empréstimo.
+Cada pagamento chega como pedido no app do Nubank.
+O cliente confere quem recebe e quanto, e confirma com a senha.
+O comunicado diz que o agente não conclui o pagamento sozinho.
+Sobre os limites.
+Na conexão, o cliente define um valor máximo por pagamento e por dia, e pode mudar isso no app.
+A página repete que estar dentro do limite não substitui a aprovação.
+A conexão pode ser encerrada pelo app a qualquer momento.
+E a chave de acesso fica guardada na ferramenta de IA conectada, não no Nubank.
+Por que a aprovação no app importa?
+Um agente que lê páginas da web pode receber instruções escondidas nelas, o que se chama injeção de prompt.
+Se a IA pudesse pagar sozinha, uma página maliciosa poderia tentar induzir um Pix.
+Com o pedido parando no app, quem decide continua sendo a pessoa, na tela oficial do banco.
+E o limite por pagamento e por dia restringe o tamanho de cada pedido.
+O que você compartilha?
+A mesma página diz que, com a sua autorização, dados de saldo, transações e cartão podem ser compartilhados com a IA que você conectou.
+Ou seja, o histórico financeiro passa a circular também pela empresa que opera o assistente.
+Vale olhar a política de dados do assistente antes de dar a permissão de consulta.
+Como conectar?
+O servidor fica num endereço M C P do próprio Nubank, que está no artigo escrito.
+A página cita ChatGPT, Claude e "Grok" Bot como compatíveis.
+No Claude, a conexão é feita como conector personalizado com esse endereço.
+Numa consulta nossa, o servidor respondeu com erro quatrocentos e um a um pedido sem login, e anunciou autenticação OAuth.
+São três escopos de permissão: um de leitura, um de pagamento e um de administração.
+Por fim, um guia escrito para agentes, à vista.
+A página publica um arquivo agents ponto M D, indicado no rodapé, com instruções para a IA que estiver ajudando na conexão.
+Ele manda conferir o endereço do servidor e parar antes de autenticar se o endereço for outro.
+Manda nunca pedir senha, PIN ou código na conversa.
+E nunca consultar dados nem iniciar um Pix "como teste".
+É o oposto do caso que contamos na sexta, dia 11, em que o GitLab escondia instruções para agentes nas páginas.
+As fontes deste bloco são o comunicado do Nubank, a página do Nubank para IAs e o guia agents ponto M D.
+Terceira história: o projeto Go passa a exigir que quem contribui revise e explique o próprio código.
+Isso depois que as contribuições casuais triplicaram com os L L Ms.
+O que mudou?
+Na segunda, dia 14, a equipe do Go publicou no blog oficial as regras para contribuições feitas com L L Ms.
+São os modelos de linguagem por trás de assistentes e agentes de código.
+O motivo está nos números.
+No Go, o papel do pull request é feito pelas C L, os "change lists".
+O total de C L mais que dobrou nos últimos três meses, em comparação com o mesmo período do ano passado.
+E os casuais?
+O Go chama de contribuição casual a que chega por pull request no "Git Hub", ou a de quem não teve nenhuma C L aceita nos seis meses anteriores.
+Essas contribuições triplicaram, e a taxa de aceitação delas caiu pela metade, para só trinta porcento.
+Para a equipe, o L L M removeu a barreira de entrada: qualquer pessoa produz uma contribuição plausível sem entender o projeto.
+Agora, o argumento.
+O texto separa dois tipos de software.
+Num protótipo ou num jogo, testar por fora pode bastar.
+Já sistemas operacionais, bibliotecas, compiladores e bancos de dados precisam de critério mais rígido.
+E o Go é usado para construir esse tipo de software. Por isso o projeto mantém revisão humana.
+A equipe também diz que mandar saída de máquina não revisada para mantenedores quebra o respeito mútuo de que o código aberto depende.
+As regras, a partir de agora, são cinco.
+Quem contribui revisa o próprio código, a mensagem de commit, a documentação e o relatório de bug antes de pedir revisão.
+O código segue o estilo do projeto, e o autor sabe explicar cada linha alterada.
+Ferramentas de IA não podem aparecer como coautoras, porque só pessoas assinam o acordo de contribuição e respondem pelo código.
+Relatórios de bug e correções dizem por que importam e quem é afetado de verdade.
+E toda descrição de C L começa com um resumo curto, de preferência escrito à mão.
+Essa última regra funciona como teste.
+A equipe explica que é difícil escrever uma descrição coerente sem entender a mudança.
+Segundo o texto, L L Ms escrevem descrições longas e cheias de detalhes sem importância.
+Se escrever o resumo dá trabalho demais, talvez a C L não seja tão importante.
+O que acontece com quem não segue?
+Mantenedores podem fechar a contribuição sem revisar, e quem violar a política várias vezes pode ser banido.
+O projeto também estuda um arquivo agents ponto M D que explique as regras diretamente aos modelos.
+E uma autodeclaração de novos contribuidores.
+Rascunhos continuam aceitos, desde que marcados como tal, por exemplo, "rascunho de L L M não revisado".
+E não é proibição.
+O post chama os L L Ms de ferramenta poderosa nas mãos de desenvolvedores experientes.
+E diz que a regra pode mudar logo, dado o ritmo dos modelos.
+O Go cita políticas parecidas no Flutter, no L L V M e na "Bytecode Alliance".
+Para quem quer contribuir com código aberto, o recado prático é que a responsabilidade é de quem envia, seja qual for a ferramenta usada.
+A fonte deste bloco é o blog oficial do Go, no post sobre contribuições na era dos L L Ms.
+Quarta história: sem anúncio da Oracle, o VirtualBox perde o arquiteto e quase para de receber commits.
+E um veterano do projeto diz que os colegas chamados não podem mais atualizar o repositório oficial.
+Antes, um conceito.
+O VirtualBox é o programa que roda máquinas virtuais dentro do seu sistema.
+É muito usado para testar outro Linux no Windows ou no Mac, ou para estudar servidores.
+Ele nasceu na InnoTek, passou para a Sun e chegou à Oracle quando ela comprou a Sun. A edição base é de código aberto.
+O que se sabe?
+Num post de segunda, dia 14, o Phoronix reuniu os sinais.
+Houve um pedido no "Flathub" para empacotar o VirtualBox.
+Nele, Klaus Espenlaub, desenvolvedor de longa data do projeto, escreveu em 28 de novembro que nenhuma das pessoas marcadas no pedido consegue mais atualizar o repositório oficial.
+Horas depois, uma conta criada havia pouco afirmou que a Oracle demitiu toda a equipe.
+Essa segunda afirmação não tem confirmação.
+Quem saiu?
+Segundo o Phoronix, com base no LinkedIn, Knut Osmundsen, dono e arquiteto do VirtualBox desde 2002, deixou a Oracle em outubro.
+Foram vinte e quatro anos no projeto.
+Vadim Galitsyn, responsável pelos módulos de kernel com foco no Linux, saiu em novembro.
+O site diz que outros desenvolvedores do VirtualBox aparecem como "disponíveis para trabalho".
+Nós contamos os commits.
+Conferimos o repositório público do VirtualBox no "Git Hub", que espelha o desenvolvimento da Oracle.
+Foram duzentos e setenta e sete commits em junho, cento e sessenta e três em julho, duzentos e dezoito em agosto e cento e quatro em setembro.
+Depois, dezoito em outubro, quatro em novembro e seis até 12 de dezembro, quase todos de uma pessoa só.
+O Phoronix descreve esses commits recentes como manutenção, como a atualização de bibliotecas embutidas.
+A versão mais recente é a sete ponto dois ponto vinte e dois, de 20 de outubro.
+O changelog a descreve como uma versão de manutenção com correções de segurança.
+Até agora, a Oracle não anunciou o fim do produto.
+O Phoronix levanta a hipótese de que ele fique só em manutenção para clientes corporativos, como aconteceu com o Solaris.
+E qual o risco para quem usa?
+As VMs que você já tem continuam funcionando.
+O ponto fraco no Linux são os módulos de kernel do VirtualBox, que precisam acompanhar cada versão nova do kernel.
+Se ninguém mais os atualizar, uma atualização da distribuição pode deixar o VirtualBox sem conseguir carregar os módulos.
+E correções de segurança podem deixar de sair.
+Para onde olhar?
+No Linux, a alternativa nativa é o K V M, a virtualização do próprio kernel.
+Ele é usado com o "QEMU" e com interfaces como o virt manager ou o "GNOME Boxes".
+Quem depende do VirtualBox para aula ou laboratório tem tempo para testar a troca com calma, já que nada parou de funcionar hoje.
+As fontes deste bloco são o Phoronix, o comentário de Klaus Espenlaub no "Flathub", os commits do VirtualBox no "Git Hub" e o changelog do VirtualBox sete ponto dois.
+Quinta história, no TabNews: um radar de contratos públicos em Python errava metade dos alertas graves, e cada falso positivo virou teste.
+Primeiro, o projeto.
+Toda prefeitura publica os contratos no P N C P, o Portal Nacional de Contratações Públicas.
+A Receita Federal publica o cadastro das empresas, com data de abertura, capital, sócios, endereço e telefone.
+No TabNews, o usuário imneli apresentou o Holofote, uma ferramenta em Python, com licença M I T.
+Ela cruza as duas bases e aponta padrões que merecem uma segunda olhada.
+O que ele procura? O autor dá alguns exemplos.
+"Concorrentes" que têm o mesmo dono.
+Empresa aberta pouco antes de ganhar um contrato grande.
+Compras fatiadas para ficar abaixo do valor em que a lei exige licitação.
+E contrato assinado com empresa que já estava fechada na Receita.
+A primeira rodada.
+O autor rodou o radar numa prefeitura grande, com mil oitocentos e vinte e três contratos e cento e dezessete milhões de reais num trimestre.
+E conferiu os alertas vermelhos no portal.
+Segundo ele, a primeira versão estava errada em metade dos alertas graves. Quase todos tinham uma explicação simples.
+Agora, os falsos positivos, e a correção de cada um.
+Primeiro, um fracionamento que era pregão.
+Os sete casos eram parcelas de um pregão, uma licitação de verdade paga em pedaços.
+A parte da [EY1 P IY1 AY1] do P N C P que lista contratos não diz como a compra foi feita, então o radar passou a consultar a compra de origem.
+Segundo, uma empresa em conluio com ela mesma.
+Eram matriz e filial, com o mesmo início de C N P J. Agora a mesma raiz de C N P J conta como uma empresa só.
+Terceiro, um banco que "trocou de dono".
+O cadastro da Receita lista diretores junto com sócios. Agora só contam as qualificações de sócio.
+Quarto, o contador da cidade.
+Um supermercado, uma oficina e uma clínica tinham o mesmo telefone, o do escritório de contabilidade.
+Telefone e e-mail em comum agora só ligam empresas do mesmo ramo, e os grupos caíram de treze para oito.
+Quinto, o MEI.
+Capital baixo e C N P J fechado logo depois são normais para o microempreendedor individual.
+Ele ganhou uma regra própria: receber mais que o faturamento anual permitido.
+A lição: cada falso positivo virou um teste automatizado, e hoje são cento e trinta e sete.
+O autor lembra que um alerta falso numa ferramenta de transparência pode acusar um inocente.
+Por isso o princípio é ter poucos alertas bem explicados, cada um com a regra que disparou e o link do contrato.
+O post repete: indício não é prova.
+Depois, o vigia semanal.
+Um workflow do "Git Hub" Actions roda toda segunda, compara com a semana anterior e abre uma issue só com indícios novos.
+Em Uberlândia, Minas Gerais, a primeira rodada leu setecentos e oitenta e seis contratos, somando duzentos e oito milhões de reais em noventa dias.
+E separou vinte e nove pontos para conferir.
+A página pública do vigia mostra só números por tipo de indício, sem nome de empresa ou pessoa.
+Conferimos: a soma dá os vinte e nove.
+O que quebrou em produção?
+O P N C P devolveu erro quatrocentos e vinte e nove, de excesso de requisições, porque os servidores do "Git Hub" dividem I P com muita gente.
+A correção foi pausar todas as requisições quando uma é barrada.
+Em São Paulo não existe "a prefeitura", e sim vários órgãos com C N P J próprio.
+E a primeira issue paulistana passou de sessenta e cinco mil caracteres, além do que o "Git Hub" aceita.
+Por fim, duas pegadinhas da [EY1 P IY1 AY1] do P N C P, segundo o autor.
+Alguns filtros, como a busca de órgão pelo nome, são ignorados sem aviso, e você recebe resultados do Brasil inteiro achando que filtrou.
+E o tamanho máximo da página muda de uma rota da [EY1 P IY1 AY1] para outra.
+Para testar sem internet, há um comando de demonstração com uma prefeitura fictícia, que gera um relatório em H T M L.
+O Holofote também funciona como servidor M C P.
+As fontes deste bloco são o post no TabNews, o repositório do Holofote e o vigia de Uberlândia.
+Agora, os destaques rápidos para hoje.
+Primeiro destaque: o Free B S D quinze ponto dois sai e passa a criar chaves de host S S H pós-quânticas por padrão.
+O anúncio, desta terça, dia 15, traz o Open S S H dez ponto seis p dois.
+Os scripts de inicialização do sistema agora geram chaves de host híbridas.
+Elas juntam uma assinatura pós-quântica, a M L D S A quarenta e quatro, a uma clássica, a Ed dois cinco cinco um nove.
+Esse híbrido apareceu na edição em que contamos a troca de padrão do gerador de chaves do Open S S H.
+O sistema base em pacotes passa a ser o jeito recomendado de instalar.
+E esses pacotes podem ser compilados a partir do Linux e do macOS, ainda em modo experimental.
+Vêm junto o L L V M vinte e um, o Open S S L três ponto cinco ponto nove e o Open Z F S dois ponto quatro ponto quatro.
+As fontes são o anúncio e as notas da versão.
+Segundo destaque: o "Popup Maker", plugin de WordPress com mais de seiscentas mil instalações, entregou código malicioso pelo próprio canal de avisos.
+Segundo a "Wordfence", o feed de avisos controlado pelo fabricante foi comprometido.
+E mostrou a administradores, dentro do painel, um aviso com JavaScript.
+O script usava a sessão do administrador para instalar um plugin falso, o "WP Uploads Manager", que cria administradores ocultos.
+Estão afetadas as versões Core um ponto dezessete ponto um a um ponto vinte e quatro ponto zero.
+A "Wordfence" pede para atualizar para a um ponto vinte e cinco ponto zero sem abrir o painel.
+Dá para fazer isso pelo painel da hospedagem, ou pela linha de comando do WordPress com plugins e temas desligados.
+O comando exato está no artigo escrito.
+Abrir o painel na versão antiga pode executar o aviso.
+E na última checagem da "Wordfence", no dia 14, o feed oficial ainda o servia.
+Atualizar não remove o que já foi plantado.
+É preciso apagar o dado temporário em que o plugin guarda os avisos, e listar os administradores fora do painel.
+A fonte é a "Wordfence".
+Terceiro destaque: o crate E C D S A do Rust pode vazar a chave privada P quinhentos e vinte e um em assinaturas de hashes longos.
+A versão zero ponto dezessete ponto zero converte de forma errada um hash de sessenta e seis bytes ou mais na curva P quinhentos e vinte e um.
+Segundo o aviso do RustSec, quem consegue uma assinatura sobre um valor escolhido por ele, e conhece uma assinatura anterior da mesma chave, recupera a chave privada.
+Assinaturas comuns com S H A quinhentos e doze não são afetadas.
+As outras curvas, a P duzentos e cinquenta e seis, a P trezentos e oitenta e quatro e a sec p dois cinco seis k um, também não, nem a assinatura aleatória.
+A correção é a zero ponto dezessete ponto um, ou o crate p quinhentos e vinte e um na zero ponto quatorze ponto um.
+A atualização sozinha não basta para uma chave que já assinou hashes longos na versão com defeito: o aviso manda trocá-la.
+E diz para não reassinar o mesmo hash longo com a mesma chave depois de atualizar, porque as duas assinaturas expõem a chave.
+A fonte é o RustSec.
+Quarto destaque: o atualizador de software industrial da [D OY1 T S] distribuiu um ladrão de senhas para mais de mil máquinas.
+A Microsoft relata que, a partir de 2 de dezembro, o atualizador oficial do SerDia instalou malware em máquinas de centenas de empresas.
+O SerDia é o programa de diagnóstico de motores da fabricante alemã.
+Os atacantes invadiram o servidor que hospedava as atualizações, e o site principal da [D OY1 T S] não mostrou sinal de invasão.
+O script de coleta foi revisto e reenviado sete vezes em menos de duas horas.
+A Microsoft diz que esse ritmo é compatível com um framework de ataque com agentes, talvez derivado do Artex.
+A própria empresa ressalva que scripts iterativos não provam, sozinhos, o uso de IA.
+Remover o malware não invalida as credenciais roubadas, que precisam ser trocadas.
+A fonte é o blog de segurança da Microsoft.
+Quinto destaque: o agente [M Y UW1 Z], da Meta, entra na rede "Tailscale" com a identidade de quem o conectou.
+Num post no blog da "Tailscale", o engenheiro de relações com desenvolvedores Reza Ramezanpour ligou o conector do [M Y UW1 Z] a uma rede de teste e registrou cada conexão.
+Todas chegaram como se fossem dele, com o login dele e sem nenhuma etiqueta.
+Na prática, o agente alcançava tudo o que ele alcançava, e o registro de auditoria não separava um do outro.
+A correção proposta é registrar o agente com uma chave de autenticação já etiquetada, e deixar só administradores aplicarem a etiqueta.
+E também trocar a regra padrão que libera tudo por permissões estreitas, e incluir testes na política.
+Ele também liga a aprovação manual de dispositivos: etiquetar primeiro, aprovar depois.
+A fonte é o blog da "Tailscale".
+Último destaque: a OpenAI lança o "Skydive", que opera o Mac por vídeo ao vivo em vez de capturas de tela.
+O recurso do app do ChatGPT para macOS envia ao modelo um vídeo contínuo da tela e a voz do usuário.
+Segundo a OpenAI, o tempo de resposta é dezessete vezes mais rápido que o do uso de computador atual do ChatGPT, no nível padrão.
+No benchmark O S World dois ponto um, as tarefas caíram de cerca de onze para cerca de dois minutos, com precisão parecida.
+Ele chega aos assinantes Pro fora do Espaço Econômico Europeu, do Reino Unido e da Suíça, e a todos do Business Premium.
+E consome os limites de uso do plano.
+A OpenAI diz não guardar imagens, vídeo nem áudio.
+Mas pode reter uma transcrição, um resumo do que estava na tela e o registro das ações, se as checagens de segurança apontarem algo.
+A fonte é a OpenAI.
