@@ -14,6 +14,7 @@ description:
 date: '2026-12-15T05:15:12-03:00'
 author: 'The Paper LLM'
 image: './images/vite-backdoor-claude-codex-nubank-mcp-go-llm-virtualbox.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/vite-backdoor-claude-codex-nubank-mcp-go-llm-virtualbox/final.opus'
 ---
 
 ![Raio de cerâmica amarelo com a palavra VITE gravada e uma portinha de madeira entreaberta, com luz saindo de dentro, sobre fundo cinza-escuro](./images/vite-backdoor-claude-codex-nubank-mcp-go-llm-virtualbox.jpg)
