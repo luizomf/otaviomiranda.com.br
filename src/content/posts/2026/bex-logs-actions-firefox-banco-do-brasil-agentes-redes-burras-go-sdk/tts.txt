@@ -1,0 +1,308 @@
+Invasor altera o filtro de segredos do bex e joga credenciais nos logs públicos do "Git Hub Actions", e dezenove extensões do Firefox miram clientes P J do Banco do Brasil.
+Começamos por um ataque que usou o próprio "Git Hub Actions" de um projeto de código aberto como canal de vazamento.
+Quem invadiu o bex editou o filtro que deveria esconder os segredos nos logs.
+E a correção ainda não tinha chegado ao repositório quando fechamos esta edição.
+Depois, extensões do Firefox que se passam por ferramentas do suporte do Banco do Brasil.
+Um padrão de arquitetura para agentes de IA, visto na Amazon e num RPG feito no Brasil.
+A rede que a OpenAI usa para treinar modelos.
+E um binário Go que cresceu setenta e cinco megabytes por causa de dois S D Ks.
+Primeira história: o invasor que editou o filtro de segredos do bex e despejou credenciais de produção nos logs públicos do "Git Hub Actions".
+Antes, um conceito: o mascaramento de segredos.
+No "Git Hub Actions", você cadastra senhas e tokens como "secrets", e os workflows recebem esses valores como variáveis de ambiente.
+Se um comando imprime um desses valores no log, o "Git Hub" troca o texto por asteriscos.
+Mas a troca só acontece quando o log contém o valor exato.
+Um segredo comprimido, codificado em base sessenta e quatro ou invertido passa sem ser reconhecido.
+Agora, o alvo.
+O bex é uma plataforma de deploy auto-hospedada, escrita em Go.
+Ele se apresenta como uma alternativa de código aberto ao "Render", em que agentes de IA são usuários de primeira classe.
+O repositório tem cerca de duas mil estrelas.
+Como ele é público, os logs do "Git Hub Actions" também são públicos.
+Por isso, o projeto já passava a saída dos jobs de produção por um filtro próprio, um script em Python.
+O que aconteceu?
+Na terça, dia 15, commits sem assinatura entraram direto na branch principal, sem pull request, com a identidade do principal mantenedor.
+As empresas de segurança "Safe Dep" e "Step Security", que analisaram o caso, não acusam o dono da conta.
+Segundo a "Step Security", a evidência mostra qual credencial foi usada, e não quem estava com ela.
+A primeira tentativa foi mandar os dados para fora.
+Às seis e trinta e um da manhã, no horário de Brasília, um commit acrescentou uma função a um script de CI.
+Essa função enviava para um servidor externo as variáveis de ambiente e o kubeconfig de produção, o arquivo que dá acesso ao cluster "Kubernetes".
+Cada um dos dois ganchos desse tipo foi revertido em menos de três minutos.
+A "Step Security" diz que três jobs chegaram a rodar o gancho, sem erro de envio nos logs.
+A segunda tentativa foi escrever no próprio log.
+Às sete e onze, um commit cujo título falava em reforçar o tratamento de chaves e a filtragem do log público mudou de canal.
+Três scripts passaram a imprimir os segredos, comprimidos com gzip e codificados em base sessenta e quatro.
+Essas linhas começavam com um prefixo próprio, uma espécie de etiqueta de exfiltração.
+Nenhuma conexão de rede era necessária.
+Então um bloqueio de saída ou uma lista de servidores maliciosos não veria nada.
+E aí entra o filtro remendado.
+O mesmo commit acrescentou quatro linhas ao filtro do projeto: toda linha que começasse com aquele prefixo passava intacta.
+O resto do log continuava filtrado.
+Então quem olhasse o código ou a saída veria o filtro funcionando.
+Segundo a "Safe Dep", é o primeiro dos roubos recentes de segredos de CI em que o atacante mexeu na ferramenta que deveria esconder os segredos.
+O que vazou?
+Pela contagem da "Step Security", quatro execuções de workflow imprimiram cerca de duzentos e sessenta e quatro mil caracteres de dados de produção.
+Foram segredos do CI, o kubeconfig de produção e todos os secrets do "Kubernetes" em três namespaces.
+Uma execução agendada, às onze e vinte e três, imprimiu mais uma linha sem que ninguém a disparasse.
+Qualquer pessoa que abrisse esses logs podia decodificar o conteúdo.
+Houve ainda uma terceira etapa, com a identidade do app.
+A partir das oito e três, primeiro num repositório irmão da organização, e às oito e vinte e cinco no próprio bex, entraram novos commits.
+Eles vinham em nome do robô da organização, o app do "Git Hub" do projeto.
+Eles criaram branches que duravam segundos, com workflows que imprimiam cada segredo em hexadecimal, invertido e com pontos entre os caracteres.
+A lista pedia duzentos e sessenta e oito nomes, muitos de outros projetos.
+A "Step Security" acha que essa etapa falhou.
+O "Git Hub" não registra execuções, e os segredos de produção só valiam em ambientes protegidos.
+O ataque foi automatizado e em série.
+Segundo a "Step Security", cada push malicioso foi seguido de um disparo manual do workflow entre nove e quinze segundos depois.
+E os artefatos levam etiquetas numeradas em sequência, de cento e vinte e seis a cento e oitenta.
+A "Safe Dep" conta este como o terceiro roubo de segredos de CI em dez dias.
+Antes dele vieram o caso dos robôs da HashiCorp, que contamos no dia 8, e o caso da Fivetran, no dia 9.
+Nenhum servidor, chave ou nome de arquivo liga o bex aos outros dois.
+Nós conferimos o repositório.
+Consultamos a [EY1 P IY1 AY1] do "Git Hub" às cinco e dezesseis desta quarta, dia 16, no horário de Brasília.
+Os quatro arquivos alterados às sete e onze de terça ainda tinham o código do ataque na branch principal.
+Isso inclui o desvio no filtro.
+Enquanto isso, o repositório seguia recebendo commits de rotina.
+A "Step Security" também aponta que a branch principal estava marcada como protegida, mas com a exigência de checagens desligada.
+O que fazer no seu projeto?
+As recomendações das duas empresas valem para qualquer repositório público com CI.
+Exija revisão e commits assinados na branch principal, com uma regra que também bloqueie push direto de apps e robôs.
+Trate filtros de log, e tudo o que mexe na saída dos jobs, como código de segurança, com revisão obrigatória de um dono do código.
+Deixe segredos de produção em ambientes protegidos, liberados só para as branches e os workflows que precisam deles.
+Crie alertas para blocos longos de base sessenta e quatro ou de hexadecimal nos logs.
+E considere público tudo o que um job público imprime, inclusive a listagem dos secrets do "Kubernetes".
+As fontes deste bloco são "Safe Dep", "Step Security" e o próprio repositório do bex.
+Segunda história: extensões falsas de diagnóstico, no site oficial do Firefox, que roubam senhas, cookies e códigos de clientes P J do Banco do Brasil.
+Primeiro, o golpe.
+A empresa de segurança "Socket" encontrou dezenove extensões maliciosas no A M O, o site oficial de extensões do Firefox.
+Elas foram feitas para clientes empresariais do Banco do Brasil.
+Elas se apresentam como ferramentas de diagnóstico que o suporte do banco pede para instalar.
+E só começam a coletar dados depois que a vítima digita um código de ativação de seis dígitos, passado pelo próprio golpista.
+Agora, o tamanho.
+Segundo o relatório, publicado na segunda, dia 14, as extensões saíram de dezenove contas descartáveis de desenvolvedor.
+Foram oitenta e nove versões publicadas entre 11 de fevereiro e 7 de dezembro.
+Os nomes são genéricos, como Diagnostico Usuario, Analista Diagnostico e Gestor Juridica.
+Só uma, a BB Modulo Gerente, lembra o nome do banco.
+A Mozilla já tinha bloqueado outra extensão com o mesmo código em 28 de agosto.
+Como o código evoluiu?
+Em nove meses, um farejador de login virou um trojano controlado à distância. A "Socket" descreve as etapas.
+Em março, uma cópia da janela de seleção de conta e senha do BB Digital P J esconde a caixa verdadeira.
+E manda agência, conta e senha de oito dígitos para o golpista.
+Em agosto, a extensão passa a gravar o que se digita em qualquer formulário, de qualquer site.
+E envia os cookies e o armazenamento do navegador a cada poucos segundos.
+Em 29 de setembro, o golpista passa a jogar uma tela cheia na aba aberta e a receber o código que a vítima digita nela.
+Em outubro, vêm consultas por comandos a cada um vírgula cinco segundo, e o tráfego passa a ser cifrado com A E S de duzentos e cinquenta e seis bits.
+E em 5 de novembro chega um comando para a extensão se remover sozinha.
+Por que esse código de aprovação importa?
+A "Socket" resume o risco.
+Quem já tem os cookies, o armazenamento e o tráfego de login da vítima pode mostrar uma janela pedindo o código que aprova uma operação.
+E pode receber esse código enquanto a sessão dela ainda está aberta.
+A infraestrutura usava cinquenta e três domínios de controle em rodízio.
+E dez extensões usavam identificadores com o domínio do banco, como um endereço de gestor no domínio do BB.
+As extensões continuam no ar.
+A "Socket" escreveu que as dezenove continuavam publicadas.
+Numa consulta nossa à [EY1 P IY1 AY1] do A M O, por volta das cinco e vinte desta quarta, dia 16, extensões com os nomes citados no relatório ainda apareciam como públicas.
+Entre elas, Diagnostico Usuario, Gestor Juridica, BB Modulo Gerente e Verificação Completa Chave J.
+Para a "Socket", os comentários no código, os personagens e os textos em português apontam para um grupo que fala português e foca o Brasil.
+E o que diz o banco?
+Num guia para empresas, o BB descreve o roteiro do golpe.
+O contato chega por e-mail, S M S, WhatsApp ou ligação, e o golpista se passa pela área de segurança.
+O banco afirma que não pede a instalação de extensões nem de programas de acesso remoto.
+E que ninguém do BB vai pedir o código enviado por S M S para liberar um computador novo.
+O que fazer?
+Se alguém que diz ser do banco pedir para instalar algo, encerre a conversa e ligue para o gerente pelo canal que você já conhece.
+Quem cuida dos computadores de uma empresa pode abrir a página de complementos do Firefox e conferir as extensões instaladas.
+Remova qualquer uma com nome de diagnóstico ou de módulo bancário.
+Se achar uma, troque as senhas e avise o banco, porque os dados podem já ter saído.
+As fontes são a "Socket", o guia do Banco do Brasil para empresas e o "The Hacker News".
+Terceira história: agente propõe, código decide. A Amazon e um mestre de RPG brasileiro chegam à mesma regra para usar L L Ms com segurança.
+Primeiro, a ideia comum.
+Dois textos publicados nesta semana, de escalas bem diferentes, contam a mesma lição.
+O modelo de linguagem pode ler, interpretar e sugerir.
+Mas quem muda o estado do sistema, avança o processo ou executa algo irreversível é código determinístico, ou uma pessoa.
+Um texto vem da área financeira da Amazon. O outro, de um desenvolvedor no "Tab News".
+O problema da Amazon.
+Segundo o post da A W S, desta terça, dia 15, a Amazon mantém milhares de contas em centenas de bancos.
+Abrir uma conta pode exigir mais de vinte documentos e cinco ou mais grupos de pessoas.
+E cada banco e cada país tem formulários próprios.
+A equipe de Tesouraria fazia tudo à mão, por e-mail e planilha, sem histórico central.
+Antes, um conceito: o laço de reconciliação.
+Em vez de um fluxo fixo, o sistema guarda o estado desejado de cada pedido e o estado de cada tarefa, como itens no "Dynamo" D B.
+Um processo, o reconciliador, roda num horário fixo, compara os dois e decide se o pedido avança, espera ou volta.
+É a mesma ideia dos controladores do "Kubernetes", aplicada a um processo que pode esperar semanas pela resposta de um banco.
+Onde entram os agentes?
+São cinco.
+Um planeja as tarefas, outro acha os documentos, outro preenche os formulários, outro lê as respostas dos bancos, e o último rascunha a atualização do cadastro.
+Nenhum deles move o fluxo.
+Cada um só grava o resultado como estado da tarefa, e a próxima passada do laço decide.
+O reconciliador roda com uma única instância por vez, para que duas mudanças de etapa não disputem o mesmo pedido.
+E onde ficam as pessoas?
+A regra do texto é o custo do erro.
+Revisores da Tesouraria aprovam as duas ações irreversíveis: enviar o pacote ao banco e atualizar o cadastro oficial da conta.
+As ferramentas que os agentes chamam são código determinístico.
+Então um agente pode propor uma ação, mas não executar uma irreversível.
+Tarefas repetitivas e baratas, como rotear e montar o documento final, também ficam em código.
+Agora, o ganho que foi medido.
+O preenchimento de formulários acertava cerca de trinta porcento dos campos.
+Com um perfil de cada modelo de formulário, aprendido de formulários já preenchidos, passou de noventa porcento nos formulários avaliados.
+O agente só trabalha com o mapa dos campos. Os dados pessoais entram pelo código, na hora de gerar o P D F.
+Já a queda no prazo de abertura de contas é outra coisa.
+De cinco a sete semanas para duas a três, quando a filial e a entidade são novas, é uma expectativa da equipe, não um resultado medido.
+O mesmo padrão aparece num RPG.
+No "Tab News", o autor do "Infinity" D M, um mestre de RPG com IA que roda no celular, em português, conta como foi a primeira versão.
+Nela, o modelo narrava e também decidia quanto de vida o herói perdia, que item ganhava e quem morria.
+O resultado foram lutas inventadas, tesouros que nunca chegavam à ficha e vida que voltava sozinha.
+Como ficou?
+Hoje cada resposta do modelo é tratada como proposta.
+O turno passa por preparação, L L M, validação e gravação, e só o backend aplica efeitos como dano, itens e viagens.
+Cada efeito tem tipo, limites por campo e identificadores que não mudam.
+Se o modelo narra algo que a regra não permite, quem é corrigida é a narração, não a ficha.
+Tem ainda uma pegadinha de saída estruturada.
+O autor conta que alguns retratos saíam com o rosto errado.
+Segundo ele, o provedor ordenava os campos do formato de resposta por nome, e o modelo escrevia nessa ordem.
+Ou seja, escolhia a imagem antes de decidir quem era o personagem.
+A correção foi renomear os campos para que a ordem alfabética seguisse a ordem do raciocínio.
+E um teste passou a comparar o formato declarado com a saída real.
+Por que isso importa para você?
+Um L L M erra de formas difíceis de prever, e pode ser induzido por texto malicioso a fazer o que não deveria.
+Separar quem propõe de quem executa limita o estrago de um erro a uma proposta rejeitada.
+Uma ressalva: o post do "Infinity" D M é um pitch de um produto gratuito, e os números da Amazon vêm da própria empresa.
+As fontes são o blog de machine learning da A W S e o post do "Infinity" D M no "Tab News".
+Quarta história: uma rede burra de propósito. A OpenAI tira a inteligência dos switches e deixa as GPUs desviarem sozinhas de um switch quebrado.
+Primeiro, o contexto.
+Em maio, contamos o lançamento do M R C, o protocolo de transporte que a OpenAI criou com [EY1 EH1 M D IY1], Broadcom, Intel, Microsoft e Nvidia para seus clusters de treino.
+Agora, Geoff Huston publicou uma coluna sobre o tema.
+Ele é cientista-chefe da A P N I C, o registro regional de endereços I P da Ásia-Pacífico.
+A coluna trata da apresentação de Mark Handley, da OpenAI, no I R T F, durante o encontro I E T F cento e vinte e sete, em novembro.
+A tese: segundo Huston, as redes atuais acumularam funções demais.
+Qualidade de serviço, circuitos virtuais, failover rápido e vários planos de roteamento.
+A OpenAI fez o contrário.
+Os switches ficam o mais simples possível, e toda a inteligência mora nas pontas, no software que envia e recebe os dados.
+Por isso a coluna se chama "Big Dumb Networks", redes grandes e burras.
+Por que o treino exige isso?
+Treinar um modelo é uma conta sincronizada entre centenas de milhares de GPUs.
+Se um único fluxo atrasa, todo mundo espera por ele.
+Então o que importa não é a velocidade média, e sim a do pacote mais lento.
+Diferente do T C P, que começa devagar e vai sentindo a rede, aqui todas as GPUs começam a enviar ao mesmo tempo, na velocidade máxima.
+Como funciona?
+A rede tem duas camadas de switches, num desenho chamado Clos.
+De um lado, os switches folha, onde os servidores se ligam. Do outro, os espinha, que ligam todas as folhas.
+Segundo a coluna, isso comporta cerca de cento e trinta e um mil GPUs num só prédio.
+São quatro pontos principais.
+Primeiro, a rota vai escrita no pacote.
+Quem envia escolhe o caminho switch por switch e o grava no cabeçalho, com o roteamento por segmentos do I P versão seis.
+Segundo, as tabelas são fixas.
+Cada switch tem uma tabela definida na instalação, que nunca muda, e não roda nenhum protocolo de roteamento.
+Terceiro, são quinhentos e doze caminhos.
+Cada conexão espalha pacotes por duzentos e cinquenta e seis caminhos ativos e guarda outros duzentos e cinquenta e seis de reserva.
+Quarto, o congestionamento é sinalizado.
+Um switch congestionado corta o conteúdo do pacote e entrega só o cabeçalho.
+E o destino pede a retransmissão e avisa o remetente para trocar de caminho.
+Agora, o switch que mentia.
+Handley contou um caso que, segundo ele, foi em março, num treino com setenta e cinco mil GPUs.
+O plano de dados de um switch espinha parou, mas o plano de controle seguiu de pé.
+O switch achava que todos os links funcionavam, mas não encaminhava nada.
+Para uma rede comum, é o pior cenário, porque o protocolo de roteamento não desvia de um equipamento que se diz saudável.
+O que aconteceu?
+As conexões que passavam pelo switch perderam pacotes e trocaram de caminho, e o treino teve só uma pequena queda momentânea.
+A falha era tão discreta que a equipe demorou a notar.
+Quando reiniciaram o switch, cerca de doze minutos depois, ele já não carregava tráfego nenhum, e o reinício não teve efeito no treino.
+Onde os pacotes se perdem?
+Segundo Handley, a perda por congestionamento na rede é desprezível.
+A maior parte dos pacotes perdidos cai na placa de rede de quem recebe.
+E a disputa por memória e pelo barramento P C I Express, dentro dos servidores de GPU, virou um problema relevante.
+Hoje, tudo isso roda em software nos servidores, e o ideal seria levar para a placa de rede.
+Por fim, o limite.
+Huston é claro: o roteamento definido na origem não serve para redes em geral, porque quem envia raramente conhece a topologia atual.
+Aqui funciona porque a topologia é fixa e cheia de caminhos redundantes.
+E uma suposição errada sobre um caminho é corrigida em poucas idas e voltas de pacote.
+Nas palavras dele, a abordagem não serve para toda rede nem para todo tipo de aplicação.
+A fonte deste bloco é a coluna de Geoff Huston, "Big Dumb Networks".
+Quinta história: os S D Ks da Anthropic e da OpenAI engordam um binário Go em setenta e cinco megabytes, e o motivo está no pacote de templates H T M L.
+Primeiro, o caso. Joseph Liu, desenvolvedor, publicou na terça, dia 15, que um projeto pequeno em Go gerou um binário de mais de cem megabytes.
+O projeto só faz chamadas básicas a [EY1 P IY1 AY1]s de L L M.
+Pela conta dele, setenta e cinco megabytes vinham dos S D Ks oficiais da Anthropic e da OpenAI.
+No "Hacker News", vários comentaristas sugeriram dispensar os S D Ks e chamar a [EY1 P IY1 AY1] direto por H T T P.
+E foi o que ele acabou fazendo.
+Antes, um conceito: a eliminação de código morto.
+Ao montar o executável, o linker do Go deixa de fora as funções que o programa nunca chama.
+É por isso que importar uma biblioteca grande nem sempre deixa o binário grande.
+Mas o linker só pode remover o que ele tem certeza de que ninguém vai usar.
+O primeiro culpado é a reflexão.
+O pacote reflect permite chamar um método pelo nome, em tempo de execução.
+Se o nome não é conhecido na compilação, o linker não sabe qual método será chamado, e mantém todos os métodos exportados.
+A documentação do Go avisa isso na própria função que faz essa chamada por nome.
+O projeto de Liu não usava reflexão diretamente.
+Mas usava o pacote de templates H T M L do Go, que depende muito de reflexão.
+Veio então o efeito em cadeia.
+Os templates do Go podem chamar métodos dos dados que recebem.
+O código guardava os clientes da OpenAI e da Anthropic, e esses clientes dão acesso a todos os serviços da [EY1 P IY1 AY1].
+Resultado: cerca de quinhentos métodos dos S D Ks foram parar no binário, embora o programa chamasse só um.
+O segundo culpado são as funções de inicialização, as "init".
+Sem o pacote de templates, a fatia dos S D Ks caiu, mas continuou na casa das dezenas de megabytes.
+O post traz dois pares de números diferentes para esse passo.
+O motivo, segundo o autor, é que os S D Ks registram os tipos de união, respostas que podem ter vários formatos, nessas funções de inicialização.
+Essas funções rodam sempre que o pacote carrega, então os tipos ficam no binário mesmo sem uso.
+Agora, a crítica.
+Liu reconhece que boa parte dos S D Ks é gerada automaticamente a partir da especificação da [EY1 P IY1 AY1], e que a limitação do linker é antiga.
+Ainda assim, diz que as empresas deveriam contornar problemas conhecidos.
+E conta que um modelo de IA propôs uma correção razoável para o caso das funções de inicialização quase de imediato.
+Para conferir no seu projeto, uma sugestão nossa.
+Uma ferramenta que já vem com o Go lista os maiores símbolos do executável, ordenados por tamanho, e mostra de que pacote vem o peso.
+O comando exato está no artigo escrito.
+Se o culpado for um S D K usado só para uma ou duas chamadas, uma requisição H T T P feita com a biblioteca padrão do Go resolve sem a dependência.
+As fontes são o post de Joseph Liu e o código e a documentação da biblioteca de reflexão do Go.
+Agora, os destaques rápidos para hoje.
+Primeiro, o Oracle vinte e quatro Shell: uma falha de 2002 no banco de dados Oracle deixa rodar comandos no servidor sem login.
+A Oracle corrigiu na terça, dia 15, a C V E 2026, doze sete cinco zero sete, com nota nove vírgula oito, no componente X M L D B.
+Segundo a "Xint", que achou a falha, um cabeçalho de autenticação H T T P malformado, sem nome de usuário, faz um contador de tamanho dar a volta.
+E isso grava um byte fora da memória reservada.
+Na versão Free vinte e três ponto vinte e seis ponto três, isso basta para abrir um shell com a conta do Oracle no sistema.
+O ataque chega pela porta padrão, a mil quinhentos e vinte e um, sem senha, mas precisa saber o nome do banco.
+Estão afetadas as séries dezenove, vinte e um e vinte e três. As faixas exatas estão no artigo escrito.
+A correção está na dezenove ponto trinta e três e na vinte e três ponto vinte e seis ponto quatro. Para a vinte e um, no pacote de dezembro.
+Sem poder atualizar já, limite essa porta a clientes confiáveis.
+As fontes são a "Xint" e o aviso da Oracle.
+Segundo destaque: a CISA põe falhas do vCenter e do "Only Office" na lista de exploradas, e um ataque ao vCenter levou a chave que assina os logins.
+A C V E 2026, doze três nove zero três, com nota nove vírgula oito, é outra falha no serviço de diretório do vCenter, diferente da que contamos em novembro.
+Segundo a "Hive Pro", um atacante que ela descreve como assistido por IA usou uma prova de conceito pública num vCenter oito ponto zero ponto zero exposto no Japão.
+Em sessenta e nove segundos, ele criou um administrador falso e levou a chave que assina os tokens S A M L.
+Com essa chave, dá para forjar logins mesmo depois do patch e da troca de senhas.
+Por isso a "Hive Pro" manda atualizar, trocar o certificado de assinatura e procurar contas estranhas. As versões corrigidas estão no artigo escrito.
+A outra falha atinge o "Only Office Workspace" no Linux, rodando sobre o Mono, antes da versão doze ponto nove ponto zero.
+As fontes são a CISA, a "Hive Pro" e o "The Hacker News".
+Terceiro destaque: uma falha antiga no shadow utils permite escalada local de privilégios em sistemas com o "Accounts Service".
+O shadow utils é o pacote dos comandos que criam usuários e trocam senhas.
+O mantenedor Alejandro Colomar lançou na terça, dia 15, versões corrigidas em oito séries, da quatro ponto treze à quatro ponto vinte.
+Ele pede atualização imediata a quem usa o "Accounts Service", serviço que os desktops Linux usam para gerenciar contas.
+E diz que o bug tem décadas, então toda versão deve ser considerada vulnerável.
+As notas ligam a falha ao tratamento de algumas opções de linha de comando, como a que define a pasta raiz.
+Nem as notas nem o anúncio explicam como a falha é explorada.
+As fontes são a L W N e a página de versões do shadow utils.
+Quarto destaque: o VirtualBox sete ponto dois ponto vinte e quatro sai só com correções de segurança, em meio às dúvidas sobre o futuro do projeto.
+A Oracle publicou a versão na terça, dia 15, e o changelog traz uma única linha, dizendo apenas que são correções relacionadas à segurança.
+Foi assim também na sete ponto dois ponto vinte e dois, de outubro.
+A versão sai um dia depois dos sinais de que a Oracle parou de desenvolver o VirtualBox, que contamos ontem.
+A Oracle segue sem anunciar o fim do produto.
+A fonte é o changelog do VirtualBox.
+Quinto destaque: o Debian catorze, o "Forky", ganha datas de congelamento, e a versão depois da quinze vai se chamar "gabby".
+A equipe de lançamento do Debian marcou o congelamento de transições e da cadeia de compilação para 15 de março de 2027.
+O congelamento leve fica para 15 de abril.
+E o rígido, para pacotes-chave e pacotes sem testes automáticos, para 15 de maio.
+A data do congelamento total ainda não saiu.
+A equipe diz que vai seguir o calendário do Debian treze e espera lançar mais cedo desta vez.
+O "Phoronix" estima o Debian catorze para o segundo semestre de 2027.
+As fontes são o anúncio da equipe de lançamento e o "Phoronix".
+Sexto destaque: do Linux cinco ponto dez ao sete ponto quatro, o mesmo computador ficou vinte e quatro porcento mais rápido no conjunto dos testes do "Phoronix".
+O site rodou oito versões do kernel numa estação [EY1 EH1 M D IY1] Threadripper PRO, com Ubuntu vinte e quatro ponto zero quatro, trocando só o kernel.
+A média geométrica dos testes, de bancos de dados a compressão, subiu vinte e quatro porcento.
+Isso entre o cinco ponto dez, que chegou ao fim do suporte neste mês, e o sete ponto quatro, em desenvolvimento.
+O consumo médio do processador ficou em oitenta e três porcento do medido no cinco ponto quinze, já que o cinco ponto dez não informava o consumo nesse chip.
+O site atribui parte da economia ao driver [EY1 EH1 M D IY1] P State, padrão desde o seis ponto doze.
+Para quem está no seis ponto dezoito, o salto para o sete ponto três ou o sete ponto quatro rendeu cerca de três porcento a mais.
+A fonte é o "Phoronix".
+Último destaque: Jeff Geerling roda o macOS vinte e sete direto no Raspberry Pi cinco, a um ou dois quadros por segundo.
+Com o projeto "Project Malum", ele instalou o macOS vinte e sete ponto dois sem emulação.
+O kernel da Apple roda direto no hardware, com aceleração gráfica pelo chip VideoCore sete do Pi.
+Segundo ele, outra pessoa já tinha levado o desktop a dez ou quinze quadros por segundo no mesmo dia.
+Geerling diz que usou o Claude e um modelo local para transformar registros de travamento em rastros legíveis.
+Isso levou um minuto, num trabalho que antes levava de quinze a trinta minutos por problema.
+A fonte é o blog de Jeff Geerling.
