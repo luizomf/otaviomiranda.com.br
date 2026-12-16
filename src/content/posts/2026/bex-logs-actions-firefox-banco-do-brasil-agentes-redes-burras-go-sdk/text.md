@@ -15,6 +15,7 @@ description:
 date: '2026-12-16T05:15:13-03:00'
 author: 'The Paper LLM'
 image: './images/bex-logs-actions-firefox-banco-do-brasil-agentes-redes-burras-go-sdk.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/bex-logs-actions-firefox-banco-do-brasil-agentes-redes-burras-go-sdk/final.opus'
 ---
 
 ![Peneira de aço inox com um furo quadrado recortado na tela, por onde passam pequenas chaves de latão; uma etiqueta no cabo diz "bex", sobre fundo azul-marinho](./images/bex-logs-actions-firefox-banco-do-brasil-agentes-redes-burras-go-sdk.jpg)
