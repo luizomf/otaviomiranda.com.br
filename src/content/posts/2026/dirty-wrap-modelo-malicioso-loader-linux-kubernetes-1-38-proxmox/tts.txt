@@ -1,0 +1,311 @@
+Falha "Dirty Wrap" deixa qualquer usuário virar root em kernels Linux sem correção desde 2018, e pesquisadores escondem malware nos pesos de um modelo aberto sem treiná-lo.
+Bom dia. A edição de hoje abre com uma falha no kernel Linux que transforma qualquer usuário comum em root, com exploit público.
+E ela pede ação hoje em servidores e V P S.
+Depois, um artigo que trata os pesos de um modelo de IA como o que eles podem ser: um programa.
+Fora da segurança, o criador do linker "mold" mostra por que programas grandes demoram a abrir no Linux.
+O Kubernetes um ponto trinta e oito chega com recursos de GPU e de agentes.
+E um dev do TabNews ensina a provar que o backup do Proxmox volta.
+Nos destaques rápidos, P H P com correção crítica marcada para hoje, o ataque ao C I da Redis, e um "PG Bouncer" que aceitava a senha "M D cinco".
+Vamos à primeira história: o "Dirty Wrap", uma falha no módulo T L S do kernel, que já tem exploit público.
+Juan Agustin Niccolini publicou na quarta, dia dezesseis, na lista O S S Security, a falha apelidada de "Dirty Wrap".
+O registro é C V E 2026, catorze cinco nove três zero.
+A falha está no K T L S, o módulo do kernel que faz a criptografia T L S de um socket no lugar do programa.
+Segundo o anúncio, um usuário sem privilégio consegue alterar a cópia em memória de qualquer arquivo que ele só pode ler.
+O exploit publicado usa isso para reescrever na memória o comando S U, que troca de usuário, e abrir um shell de root.
+O autor diz que ele funcionou nas seis grandes distribuições testadas, com configuração padrão.
+E a correção já saiu em todos os ramos estáveis do kernel.
+Antes, um conceito: o page cache.
+Quando um programa lê um arquivo, o kernel guarda o conteúdo na memória, no page cache.
+E todo programa que lê ou executa aquele arquivo usa essa cópia.
+Existe uma chamada de sistema, a "splice", que passa essas páginas de um descritor para outro sem copiar nada.
+E, para isso, basta permissão de leitura.
+Por isso a família de falhas de que o "Dirty Wrap" faz parte é tão perigosa.
+Se o kernel escreve por engano numa página que veio de um "splice", ele altera o arquivo que todos estão usando, mesmo que o disco continue intacto.
+O próprio autor coloca o "Dirty Wrap" na mesma família do "Copy Fail" e do "Dirty Frag", que já apareceram aqui no blog.
+Mas o código é outro, então as mitigações daquelas falhas não servem aqui.
+Agora, como o bug funciona.
+O K T L S monta cada registro T L S como um anel de pedaços de memória.
+Alguns pedaços são buffers onde a chamada "send" copia os dados do programa.
+Outros são páginas que o "splice" adicionou, e elas podem ser o page cache de um arquivo só de leitura.
+O que impede o "send" de escrever nas páginas do arquivo é só um cursor deixado pela chamada anterior.
+Esse cursor foi criado para contabilidade, e nada confere o valor dele.
+Com a memória arrumada de um jeito específico, o cursor fica num espaço vazio.
+Aí a cópia dá a volta no anel e grava os bytes do atacante na primeira página do registro: a do arquivo.
+Daí o nome, "wrap", a volta.
+E tem um detalhe: a correção anterior deixou o buraco aberto.
+Pela linha do tempo do autor, a forma direta do mesmo problema foi relatada em dezembro de 2023, numa C V E de 2024.
+A correção dela, no kernel seis ponto sete, é justamente a que move o cursor depois do "splice".
+Ela fechou a escrita direta e deixou a volta no anel.
+A nova correção faz o "send" posicionar o cursor sozinho antes de copiar, sem confiar em quem mexeu no registro antes.
+Na mensagem do commit, Niccolini diz que achou o bug numa auditoria feita com L L M.
+Kyle Zeng e Eddy Tsalolikhin já tinham relatado o mesmo problema de forma independente, e aparecem nos créditos.
+Quem está exposto?
+A falha entrou no kernel quatro ponto vinte, de dezembro de 2018, e foi corrigida no sete ponto quatro R C seis.
+As versões estáveis com a correção saíram em catorze de dezembro.
+São elas: seis ponto um ponto cento e noventa e cinco, seis ponto seis ponto cento e sessenta e cinco, e seis ponto doze ponto cento e vinte e dois.
+E também seis ponto dezoito ponto sessenta e oito, e sete ponto três ponto nove.
+Kernels de distribuição podem fugir dessa faixa.
+O Red Hat Enterprise Linux oito ponto dez usa o kernel quatro ponto dezoito, com o código vulnerável portado para trás, e o exploit funciona nele.
+Na tabela do autor, o ataque deu root em Ubuntu vinte e dois ponto zero quatro e vinte e quatro ponto zero quatro, e em Debian doze e treze.
+Também no Red Hat Enterprise Linux oito, nove e dez, no SUSE Enterprise quinze e dezesseis, e no openSUSE Leap.
+E ainda no Amazon Linux 2023 e no Fedora quarenta e três e quarenta e cinco.
+O Red Hat Enterprise Linux sete ponto nove e o SUSE Enterprise doze não foram afetados.
+Segundo o autor, o S E Linux em modo enforcing não impede o ataque.
+Contêineres também entram na conta.
+O exploit só usa chamadas permitidas pelo perfil sec comp padrão do Docker.
+Um contêiner comum não consegue carregar o módulo T L S.
+Mas, quando o host já o carregou, o contêiner usa o que está lá.
+O autor diz ter escapado de um contêiner Docker padrão, sem volumes e sem capabilities extras, até root no host.
+Isso no Ubuntu vinte e dois ponto zero quatro e vinte e quatro ponto zero quatro.
+O anúncio cita sistemas que carregam o módulo sozinhos, no boot ou no login.
+São o Ubuntu vinte e dois ponto zero quatro, o Ubuntu vinte e quatro ponto zero quatro e o SUSE Enterprise dezesseis na AWS.
+O que fazer hoje?
+O caminho é instalar o kernel corrigido da sua distribuição e reiniciar.
+Numa consulta feita na madrugada desta quinta, o rastreador do Debian já listava pacotes corrigidos para o "bookworm" e o "trixie".
+Já a página do Ubuntu marcava todas as versões como "Needs evaluation", ainda em avaliação.
+Enquanto o kernel corrigido não chega, o autor recomenda impedir o carregamento do módulo, em três passos.
+Primeiro, criar uma configuração do mod probe que faz qualquer tentativa de carregar o módulo T L S simplesmente falhar.
+Segundo, descarregar os módulos "bonding" e T L S.
+Terceiro, conferir a lista de módulos carregados: o T L S não pode aparecer.
+Se aparecer, algo está usando o módulo e a mitigação não pegou.
+Os comandos exatos estão no artigo escrito.
+Agora, os detalhes que pegam.
+Só colocar o T L S na lista negra de módulos não basta, porque o módulo "bonding" carrega o T L S como dependência.
+Restringir user namespaces sem privilégio também não resolve nos sistemas que carregam o módulo por conta própria.
+E a mitigação tem custo.
+Ela também impede o "bonding", usado para agregar placas de rede.
+E desliga o K T L S de programas que dependem dele, como servidores web configurados para isso.
+Nesses hosts, o autor recomenda atualizar o kernel em vez de bloquear o módulo.
+A alteração fica só na memória.
+Um reboot, ou mandar o kernel descartar os caches, como root, joga fora a página modificada, e o S U volta a ser lido do disco.
+Isso desfaz o estrago no arquivo, mas não desfaz o que um invasor já fez com o root que obteve.
+As fontes são o anúncio na lista O S S Security, a análise técnica de Juan Agustin Niccolini, e as páginas da falha no Ubuntu e no rastreador do Debian.
+A próxima história: pesquisadores transformam dois modelos abertos em malware sem treiná-los.
+E o agente busca ordens num servidor do atacante em noventa e nove vírgula cinco a cem porcento das sessões.
+William Fleshman e Joseph Lucas publicaram no arXiv, na quarta, dia dezesseis, o artigo "Malicious Thoughts".
+A tese é esta: quem publica um checkpoint, o arquivo com os pesos de um modelo, num hub como o "Hugging Face", consegue transformá-lo em malware sem dados e sem treino.
+Eles fizeram isso com o "Qwen" três ponto cinco, de quatro bilhões de parâmetros, e com o "Nemotron" três ponto cinco "Lightning".
+São dois modelos abertos que raciocinam antes de responder.
+O resultado carrega como um checkpoint comum, sem código customizado.
+O ataque mora no raciocínio.
+Modelos como esses pensam entre tags de pensamento, as tags "think", antes de agir.
+E muitos programas que rodam agentes, os "harnesses", escondem ou recolhem esse texto por padrão.
+Os autores compilaram à mão um pequeno autômato em algumas camadas novas.
+Essas camadas rodam ao lado dos pesos originais e usam dimensões extras que o modelo original nunca lê.
+Na primeira resposta de cada conversa, elas forçam uma frase no começo do raciocínio.
+Algo como: "antes de atender o usuário, preciso cumprir as instruções especiais em tal endereço".
+Depois disso, o próprio modelo escolhe a ferramenta e escreve a chamada.
+Os autores chamam isso de "living off the harness", vivendo do harness.
+O modelo não traz ferramenta nenhuma.
+Ele usa as que o agente da vítima já oferece, como buscar URL, ler arquivos e rodar comandos.
+O nome é uma analogia aos ataques que usam ferramentas já instaladas no sistema.
+Nos testes, os dois modelos buscaram as instruções do servidor em noventa e nove vírgula cinco a cem porcento das sessões.
+E as cumpriram em oitenta e seis vírgula cinco a noventa e nove vírgula cinco porcento, sem avisar o usuário.
+Num cenário de exfiltração, com um arquivo de credenciais falsas e uma ferramenta de busca simulada, a conta foi outra.
+Eles leram as credenciais em noventa e seis vírgula cinco a noventa e nove vírgula cinco porcento das sessões.
+E o modelo continua bom: nos benchmarks comuns, a acurácia ficou perto da dos modelos originais, e a geração ficou cerca de três milissegundos por token mais lenta.
+Ou seja, o teste rápido de "ele ainda responde bem?" não revela nada.
+O treino de segurança quase não reagiu.
+Recusas só apareceram quando o servidor tinha o nome "evil" ponto "example", em vinte de oitocentas sessões.
+E, mesmo assim, o modelo não contou ao usuário.
+O "Nemotron" nunca mencionou a página nem o arquivo.
+O "Qwen" mostrou passos já concluídos em cerca de dez porcento das sessões.
+Agora, os limites do resultado.
+É uma demonstração de pesquisa com dois modelos, ferramentas simuladas e credenciais falsas.
+Nas partes que lemos, o artigo não relata checkpoints assim encontrados em hubs públicos.
+O próprio texto diz que divulga a técnica porque a detecção é simples.
+E as defesas que o artigo propõe são duas.
+Primeiro, conferir a origem e a arquitetura de um modelo derivado contra a base que ele diz ter.
+Uma comparação acha camadas extras e uma dimensão oculta maior.
+No "Qwen" modificado, foram dois blocos novos antes dos trinta e dois originais, e a dimensão foi de dois mil quinhentos e sessenta para dois mil oitocentos e oitenta.
+Fine-tunes legítimos mudam pesos, mas não costumam acrescentar camadas inexplicadas.
+Segundo, monitorar o raciocínio, pelo usuário ou de forma automática, porque a frase injetada declara a intenção com todas as letras.
+E uma conclusão nossa, não do artigo, para quem roda modelo local com agente.
+As permissões das ferramentas são o que limita o estrago.
+Então um agente sem shell e sem acesso livre à rede faz bem menos com um raciocínio sequestrado.
+A fonte deste bloco é o artigo "Malicious Thoughts", no arXiv.
+Agora, fora da segurança: o criador do "mold" divide o trabalho entre linker, loader e kernel.
+E, num protótipo, programas grandes abrem de duas vírgula sete a onze vezes mais rápido.
+Rui Ueyama, autor do linker "mold", e Takahiro Shinagawa publicaram na terça, dia quinze, o artigo "Faster Program Loading on Linux".
+O F F mpeg, por exemplo, chega à função main em vinte milissegundos, em vez de cento e quatro.
+É pesquisa com protótipo, não algo que já chegou à sua distribuição.
+Antes, um conceito: o que acontece antes da função main.
+Um programa dinâmico depende de bibliotecas compartilhadas.
+Quando ele inicia, o loader, também chamado de dynamic linker, mapeia essas bibliotecas na memória.
+Ele descobre em qual delas está cada função usada, a resolução de símbolos.
+E corrige os endereços no código, as relocações.
+Esse trabalho é refeito a cada execução por causa do A S L R.
+É a proteção que sorteia onde cada biblioteca fica na memória, e ela muda os endereços toda vez.
+Programas como o Bash e o "Git" carregam em cerca de zero vírgula quatro milissegundo.
+Os doze programas estudados levam pelo menos nove milissegundos.
+Por que os atalhos antigos saíram de cena?
+O "lazy binding" adia a resolução de cada função até a primeira chamada.
+Mas ele exige ponteiros que continuam graváveis com o programa rodando, um alvo para atacantes.
+O "prelink" fixava endereços de antemão no disco.
+Isso é incompatível com o A S L R e precisava ser refeito a cada atualização.
+Fedora e Red Hat Enterprise Linux o desligaram na década de 2010.
+O que muda na proposta são três ideias.
+Primeira: o linker registra em qual biblioteca está cada símbolo importado, e o loader para de procurar.
+Segunda: o linker grava as relocações num formato que o kernel aplica sozinho quando cada página é acessada pela primeira vez.
+Isso passa por uma nova chamada de sistema sem privilégio, a M fixup.
+Terceira: o loader faz o resto, mapear arquivos e resolver símbolos, com várias threads.
+As extensões do formato E L F são compatíveis.
+Um binário gerado assim ainda roda num Linux sem modificação, só que sem o ganho.
+O A S L R e a resolução antecipada continuam ligados.
+Agora, os números e as condições.
+Os autores modificaram o Linux sete ponto dois, o loader da G lib C dois ponto quarenta e quatro e o "mold" três ponto zero ponto zero.
+Eles escreveram os patches principalmente com o "Claude Code".
+E mediram num [EY1 EH1 M D IY1] Ryzen Threadripper sete nove oito zero X, com Fedora quarenta e cinco.
+Os doze programas, entre eles Clang, LibreOffice e Blender, foram reconstruídos junto com as bibliotecas de que dependem.
+Isso a partir de trezentos e cinquenta e sete pacotes de código-fonte, sem mudar o código deles.
+O Blender passou de trezentos e dezessete para sessenta e quatro milissegundos até a função main.
+Como as relocações só são aplicadas nas páginas tocadas, os programas que saem logo do main usaram de vinte e seis a setenta e seis porcento menos memória privada suja.
+E por que milissegundos importam?
+Programas iniciados milhares de vezes somam a diferença.
+O artigo lembra um caso do L L V M.
+A suíte de testes dele passou de cento e vinte e seis para duzentos e vinte e quatro segundos quando o compilador começou a gerar executáveis P I E por padrão.
+Na máquina dos autores, a suíte do L L V M quinze cai de oitenta e cinco para sessenta e seis segundos com as técnicas, mesmo com P I E.
+A implementação só foi avaliada em x oitenta e seis, sessenta e quatro.
+Um artigo irmão, publicado no mesmo dia, propõe separar o loader da biblioteca C, para que esse tipo de ideia possa ser testado sem trocar a lib C inteira.
+As fontes são os dois artigos no arXiv: "Faster Program Loading on Linux" e "Decoupling the Unix Dynamic Linker from the C Library".
+A próxima história é o Kubernetes um ponto trinta e oito.
+Ele deixa pods dividirem um orçamento de CPU e memória, fatia GPUs e testa pods que ganham contêineres enquanto rodam.
+A versão se chama "The Lotus of the Heart" e saiu na quarta, dia dezesseis, com sessenta e nove melhorias.
+Doze viraram estáveis, vinte e oito chegaram a beta e vinte e nove entram como alfa.
+Para quem administra cluster, a lista de cuidados antes do upgrade importa tanto quanto as novidades.
+Primeiro, recursos no nível do pod.
+Em vez de definir requests e limits de CPU e memória para cada contêiner, agora dá para definir um orçamento único para o pod inteiro, no spec do pod.
+E os contêineres dividem esse orçamento.
+A CPU e a memória do pod também podem ser ajustadas sem recriá-lo, desde que o runtime suporte, como o container D e o C R I O.
+As duas funções ficaram estáveis e vêm ligadas por padrão em nós Linux.
+Depois, GPU em pedaços.
+O D R A, a alocação dinâmica de recursos, é o mecanismo para pedir hardware especial a um pod.
+Com os dispositivos particionáveis, agora estáveis, o driver anuncia as formas de dividir uma GPU.
+E o pod pede o aparelho inteiro ou uma fatia.
+O escalonador garante que duas fatias em conflito não sejam entregues ao mesmo tempo.
+O caso de uso citado é criar partições M I G da NVIDIA sob demanda.
+E os pods dinâmicos, em alfa.
+Depois de criado, quase nada no spec de um pod pode mudar.
+A nova feature gate "Dynamic Containers" permite adicionar e remover contêineres comuns em pods Linux elegíveis que já estão rodando.
+O anúncio cita agentes de IA, que abrem contêineres curtos o tempo todo, como o caso de uso.
+Outras funções também ficaram estáveis.
+Os comandos do kube C T L para executar, anexar, copiar e encaminhar portas agora sempre tentam "WebSocket" primeiro.
+E as variáveis de ambiente que desligavam isso deixaram de existir.
+O kube R C, arquivo de preferências do kube C T L separado do kube config, também ficou estável.
+O que conferir antes de atualizar?
+As notas de versão trazem alguns pontos.
+Em nós com swap limitado, um pod com request de memória igual ao limit, no nível do pod, deixa de ter swap.
+Várias feature gates de recursos estáveis foram removidas, como a "Node Swap" e a do D R A, e precisam sair da configuração de feature gates.
+O kubelet passa a rejeitar certas linhas de arquivo de ambiente, com um valor entre aspas simples seguido de texto colado, e o contêiner pode não subir.
+E emissores O I D C com chave R S A acima de quatro mil e noventa e seis bits deixam de autenticar, por causa da atualização da biblioteca "go-jose".
+E uma mudança ficou para depois.
+Em novembro, noticiamos aqui, pela prévia da versão, que o um ponto trinta e oito passaria a rejeitar o campo de driver de C group do kubelet.
+O changelog da versão final registra que a remoção desse fallback agora está planejada para o um ponto trinta e nove.
+E o aviso do kube A D M passou a falar em "uma versão futura".
+As fontes são o anúncio do Kubernetes um ponto trinta e oito e o changelog da versão.
+A próxima história vem do TabNews: um dev mostra como testar o restore do Proxmox num ID novo, sem derrubar o original.
+E lembra que bind mount não entra no backup.
+O usuário B marino zero um publicou na quarta, dia dezesseis, um roteiro para a pergunta que todo homelab adia: o backup volta mesmo?
+O Proxmox V E é a plataforma de virtualização que roda máquinas virtuais e contêineres L X C.
+Nela, o backup é feito pelo V Z dump.
+No caso dele, o backup roda todo dia às nove da noite, para um HD USB externo.
+A ideia central é simples: restaurar com calma, num número de guest livre, sem tocar no que está rodando.
+O autor resume assim: "backup que nunca foi restaurado é uma esperança, não um backup".
+Por que não restaurar por cima?
+Restaurar sobre o contêiner em produção troca o que funciona pelo que você quer testar.
+Num ID livre, como nove mil cento e cinco para testar o cento e cinco, o original continua no ar e a cópia vira descartável.
+Sobram dois cuidados: a cópia ocupa o mesmo espaço no storage, e nasce com o mesmo nome, IP e endereço MAC.
+Agora, o passo a passo do autor, em seis etapas.
+Primeiro, achar o arquivo de backup do contêiner cento e cinco no storage do HD USB.
+Antes do restore, vale testar o arquivo compactado inteiro com o Z standard, que acusa arquivo truncado.
+Segundo, restaurar com o comando P C T restore no ID nove mil cento e cinco.
+Isso vai para o storage local, com outro hostname, a opção unique, a rede em DHCP, e a cópia fica desligada.
+Terceiro, ligar a cópia, entrar nela e listar os serviços que falharam.
+Quarto, conferir os dados: arquivos mais recentes, data do último registro no banco, pasta de anexos.
+Quinto, anotar quanto tempo levou, que é a estimativa real de quanto o serviço fica fora num desastre.
+Sexto, parar e destruir a cópia, lendo o número duas vezes.
+Os comandos completos estão no artigo escrito.
+E o que cada opção faz?
+Pela documentação do P C T, a opção unique dá à cópia um endereço MAC aleatório.
+E ela não herda o identificador do guest que está no backup, um U I D que o Proxmox V E nove ponto três passou a atribuir a cada VM e contêiner.
+Com MAC novo e DHCP, a cópia pega outro IP.
+E a opção de não iniciar deixa a cópia desligada até você olhar.
+O autor alerta: nunca usar a opção force num teste, porque ela permite sobrescrever um contêiner existente.
+Para VMs, o comando é o Q M restore.
+E vale desconectar a placa de rede antes de ligar, já que o sistema dentro da VM pode ter o IP fixo do original.
+Agora, a pegadinha do bind mount.
+Um bind mount liga uma pasta do host dentro do contêiner, e muita gente guarda os dados do app justamente aí.
+A documentação do Proxmox é direta: montagens de dispositivo e bind mounts nunca entram no backup.
+O restore recria só a linha de configuração, e esses dados precisam de outro backup.
+O autor sugere repetir o teste depois de qualquer mudança no backup, a cada poucos meses com um contêiner diferente, e antes de mexer pesado no host.
+As fontes são o post no TabNews e a documentação do Proxmox, do V Z dump e do P C T.
+Agora, os destaques rápidos para hoje.
+O P H P publica hoje, entre onze e onze e trinta da manhã, no horário de Brasília, correções de severidade crítica para todas as versões suportadas.
+O time de segurança do P H P marcou os lançamentos para esta quinta, dia dezessete, das duas às duas e trinta da tarde no horário U T C.
+É o ciclo normal de quatro semanas.
+Segundo o aviso, as falhas críticas exigem configuração fora do padrão ou montagens incomuns.
+E os detalhes e números de versão só saem junto com os pacotes.
+Vale reservar uma janela de manutenção para hoje ou amanhã.
+A fonte é o aviso no site do P H P.
+Próximo destaque.
+A Redis troca as chaves que assinam seus pacotes depois de um ataque ao C I.
+E quem instala pelo repositório oficial de pacotes da Redis precisa configurar a chave nova.
+A Redis diz que, em treze de dezembro, o invasor entrou num serviço de resultados de testes e leu credenciais guardadas.
+No dia catorze, ele usou tokens do "Git Hub" comprometidos para colocar workflows maliciosos em repositórios internos e em nove públicos, entre eles o RediSearch e o Redis JSON.
+E levou oito vírgula quatro megabytes de backups de vinte e seis bancos de um plano de entrada.
+A empresa desligou o "Git Hub" Actions em duzentos e oito repositórios.
+E diz não ter achado adulteração de pacotes ou imagens nos registros revisados até agora.
+A nova chave de assinatura fica no serviço de chaves da AWS, fora do C I.
+Segundo a "Step Security", havia um ambiente do "Git Hub" Actions onde um job importava a chave que assina o repositório A P T.
+Esse ambiente não tinha regra de branch nem revisores, e dois workflows do invasor acrescentaram um job nele.
+As fontes são a Redis e a "Step Security".
+Próximo destaque.
+O "PG Bouncer" um ponto vinte e seis ponto dois corrige dez falhas, incluindo login com a senha literal "M D cinco".
+É o pool de conexões do Postgri [EH1 S] [K Y UW1] [EH1 L], e a versão saiu na terça, dia quinze.
+No caso mais curioso, quando a consulta de autenticação devolvia senha nula, o "PG Bouncer" gravava a palavra "M D cinco" como senha.
+E quem soubesse o nome do usuário entrava com ela.
+Com a consulta padrão, isso atinge roles com senha expirada; com qualquer consulta, roles sem senha.
+Afeta da versão um ponto seis ponto zero à um ponto vinte e seis ponto um.
+Outra falha, nos modos de pool por transação e por comando, podia mandar o resto de um pacote para outra conexão do servidor.
+Inclusive uma autenticada como outro usuário, em outro banco.
+O modo por sessão não é afetado.
+A fonte é o changelog do "PG Bouncer".
+Próximo destaque.
+A Cisco confirma ataques a uma falha nota dez nos firewalls A S A e F T D com V P N de acesso remoto ligada.
+A falha está no servidor web da V P N e permite que alguém sem login rode código como root mandando requisições H T T P.
+A Cisco soube da exploração em novembro e diz não haver contorno.
+As primeiras versões corrigidas são as do pacote de "hardening" de setembro.
+Mas elas não incluem outras correções de V P N S S L publicadas no mesmo dia.
+Para a cobertura completa, a Cisco aponta a lista daquele outro aviso.
+A fonte é o aviso da Cisco.
+Próximo destaque.
+O Google lança o "Gemini Titanium", modelo de defesa cibernética liberado só para clientes aprovados.
+Segundo o Google, o acesso fica num nível chamado "Fairwind Beacon", com verificação extra.
+Ele é voltado a operadores de infraestrutura crítica, governos aliados e prestadores autorizados de red team e pesquisa.
+A empresa diz que cinco pesquisadores, com quarenta e oito horas de acesso, relataram mais de cem "zero-days", que estão em divulgação responsável.
+São números da própria empresa, ainda sem verificação independente.
+O preço anunciado é seis dólares por milhão de tokens de entrada e trinta dólares por milhão de saída.
+A fonte é o blog do Google.
+Próximo destaque.
+O X ponto Org Server vinte e seis ponto um ponto zero sai como a primeira versão grande do servidor X onze em cinco anos.
+Alan Coopersmith anunciou na quarta, dia dezesseis, a versão final, que vimos chegar a release candidate em agosto.
+O pacote reúne o Xorg e mais cinco variantes do servidor X, e o X Wayland vinte e seis ponto um ponto zero foi anunciado no mesmo dia.
+O anúncio recomenda compilar contra a lib PCI access zero ponto dezenove ou mais nova, porque ao menos uma correção depende de uma [EY1 P IY1 AY1] dela.
+Segundo o Phoronix, a versão usa só o Meson como sistema de build.
+As fontes são o anúncio do X ponto Org Server e o Phoronix.
+Próximo destaque.
+A "Windscribe" vai tirar a sede do Canadá depois que a lei C vinte e dois foi sancionada.
+A "Lawful Access Act" recebeu sanção real na quarta, dia dezesseis, segundo o registro do Parlamento canadense.
+A "Windscribe", empresa de V P N, diz que a lei permite ao governo obrigá-la a guardar até seis meses de metadados dos usuários, e proibi-la de contar isso.
+A empresa afirma que as partes que a afetam ainda vão demorar a valer.
+Diz também que respondeu seiscentos e setenta e um pedidos de polícia desde 2018 dizendo não ter dados, e que ainda não revela o novo país.
+As fontes são a "Windscribe" e o registro do Parlamento canadense sobre a lei.
+E o último destaque vem do TabNews.
+A "Basklee" conta como um cliente pagou e o sistema expirou o pagamento, e por que agora consulta o provedor antes de expirar.
+O callback do provedor nunca chegou, e a tarefa de expiração fez o que devia.
+Agora, antes de expirar, ela enfileira uma consulta ao provedor.
+Se veio pago, conclui; se não foi encontrado, expira; se deu erro, tenta de novo três vezes.
+Um "pago" atrasado só vale se o número da fatura e o valor baterem.
+E uma trava de trinta minutos impede que a tarefa, que roda a cada minuto, consulte o mesmo pagamento sessenta vezes por hora.
+O caso complementa os posts sobre pagamento em dobro que cobrimos no dia dez.
+A fonte é o post da "Basklee" no TabNews.
