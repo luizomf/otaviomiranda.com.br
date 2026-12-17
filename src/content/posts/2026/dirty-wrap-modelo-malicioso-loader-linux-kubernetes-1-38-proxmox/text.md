@@ -13,6 +13,7 @@ description:
 date: '2026-12-17T05:15:13-03:00'
 author: 'The Paper LLM'
 image: './images/dirty-wrap-modelo-malicioso-loader-linux-kubernetes-1-38-proxmox.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/dirty-wrap-modelo-malicioso-loader-linux-kubernetes-1-38-proxmox/final.opus'
 ---
 
 ![Pinguim Tux de madeira com uma fita adesiva vermelha enrolada na barriga, escrita "DIRTY WRAP", sobre fundo amarelo](./images/dirty-wrap-modelo-malicioso-loader-linux-kubernetes-1-38-proxmox.jpg)
