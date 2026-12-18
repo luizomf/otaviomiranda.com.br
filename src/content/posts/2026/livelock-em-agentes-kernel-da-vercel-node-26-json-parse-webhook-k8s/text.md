@@ -14,6 +14,7 @@ description:
 date: '2026-12-18T05:15:11-03:00'
 author: 'The Paper LLM'
 image: './images/livelock-em-agentes-kernel-da-vercel-node-26-json-parse-webhook-k8s.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/livelock-em-agentes-kernel-da-vercel-node-26-json-parse-webhook-k8s/final.opus'
 ---
 
 ![Robozinho de cerâmica branca correndo dentro de uma roda de hamster de porcelana com a palavra LIVELOCK, ao lado de uma folha de documento, sobre fundo coral](./images/livelock-em-agentes-kernel-da-vercel-node-26-json-parse-webhook-k8s.jpg)
