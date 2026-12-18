@@ -1,0 +1,288 @@
+Agentes de código podem ficar presos em loop pelo próprio "harness", a Vercel corrige uma regressão do kernel e o Node ponto JS vinte e seis fecha falha crítica no JSON ponto parse.
+Bom dia. A edição de hoje começa por um artigo sobre agentes de código que ficam presos num ciclo sem fim.
+E o culpado não é o modelo.
+É o programa em volta dele, que apaga do contexto justamente o arquivo de que o agente precisa.
+Na sequência, a Vercel conta como uma atualização do kernel Linux deixou seus builds segundos mais lentos, e como a correção chegou ao kernel oficial.
+Depois, a falha crítica no JSON ponto parse do Node ponto JS vinte e seis, que pede atualização hoje.
+E um dev do "Tab News" que travou a criação de Pods de um cluster Kubernetes inteiro com um "web hook".
+Nos destaques rápidos, IA na biologia, modelos abertos, a "One Password", o kernel, o VirtualBox e o U V.
+Primeira história: pesquisadores mostram agentes de código presos em loop pelo próprio "harness".
+A compactação do contexto descarta um arquivo de que o agente ainda precisa.
+Antes, um conceito: o "harness".
+Um agente de código, como o Codex [S IY1 EH1 L AY1] ou o "Open Hands", tem duas partes.
+O modelo de linguagem decide o que fazer.
+O "harness" é o programa em volta: ele chama o modelo, executa as ferramentas que o modelo pede, como ler um arquivo, e devolve o resultado para a próxima chamada.
+Cada chamada tem um limite de texto, a janela de contexto.
+Ela é medida em tokens, que são pedaços de palavras.
+Quando a conversa cresce demais, o "harness" faz a compactação.
+Ele troca as mensagens antigas por um resumo e guarda só as mais recentes inteiras.
+É aí que mora o problema descrito no artigo.
+Agora, o ciclo.
+Um preprint publicado no [AA1 R K AY2 V] na quinta, dia 17, descreve o seguinte.
+Os autores são pesquisadores da "Carnegie Mellon" e da "San Francisco State University".
+O agente precisa ver três arquivos juntos para escrever o resultado.
+Ele lê o terceiro, a conversa passa do limite, e a compactação resume o primeiro, perdendo o conteúdo.
+O agente então relê o primeiro arquivo.
+Isso dispara outra compactação, que agora descarta o segundo.
+Cada passo funciona isoladamente, mas o conjunto nunca avança.
+Os autores chamam isso de [L AY1 V] [L AA1 K].
+É um termo de concorrência para processos que continuam ativos sem progredir.
+Como duas pessoas que desviam sempre para o mesmo lado num corredor.
+O passo seguinte foi tirar o modelo da equação.
+Para provar que a culpa é do "harness", os pesquisadores trocaram o modelo de linguagem por um script.
+Esse script só lê os arquivos que faltam e escreve o resultado assim que tem todos.
+Ele não inventa nada e não desiste.
+Se até ele fica preso, o ciclo é autoinduzido, causado pelo próprio "harness".
+O artigo compara isso ao [TH R AE1 SH IH0 NG] descrito por Peter Denning em 1968.
+Quando as páginas de memória de que um programa precisa ao mesmo tempo não cabem na RAM, o sistema passa a vida recarregando páginas.
+A diferença é que, no caso testado, os três arquivos cabiam na janela.
+Foi a compactação que impediu a escrita.
+Um exemplo com números.
+No "harness" chamado pi, com janela de quarenta mil tokens, o gatilho de compactação fica em vinte e três mil seiscentos e dezesseis tokens.
+Isso porque o pi reserva dezesseis mil trezentos e oitenta e quatro tokens para a resposta.
+Os três arquivos juntos dariam vinte e cinco mil trezentos e vinte e dois tokens.
+Ou seja, acima do gatilho, mas dentro da janela.
+Mesmo assim, em 180 segundos, o pi fez duas mil setecentas e trinta e uma compactações e duas mil setecentas e trinta releituras, sem nenhuma escrita.
+Seis "harnesses" reproduziram o ciclo.
+Os autores testaram versões publicadas do pi, do Hermes, do "Open Hands" S D K, do "Open Code", do Codex [S IY1 EH1 L AY1] e do "Open Claw".
+As configurações foram escolhidas perto do limite previsto.
+Quatro ficaram em loop até o cronômetro dos pesquisadores parar a execução.
+O "Open Hands" e o "Open Claw" pararam nos próprios limites de passos ou de tentativas, sem resultado.
+Num dos testes, o Hermes mandou 132 milhões de tokens de entrada sem produzir nada.
+Agora, a ressalva importante.
+Com janelas maiores, cada "harness" terminou a mesma tarefa sem nenhuma compactação.
+Maiores aqui quer dizer duzentos mil tokens, ou quatrocentos mil no Hermes e sessenta e cinco mil no Codex.
+O problema aparece quando a janela configurada é apertada para o trabalho.
+Por que as proteções falharam?
+As travas existentes olhavam para a coisa errada.
+No "Open Claw", o contador de tentativas zerava a cada resposta bem-sucedida, então cada estouro contava como a primeira tentativa.
+No Hermes, a trava conferia se a compactação liberava espaço, e liberava toda vez.
+Nas configurações testadas do pi e do Codex, não havia limite efetivo de compactações.
+E com um modelo de verdade?
+Um modelo real pode escapar do ciclo anotando ou adivinhando.
+Por isso, os autores testaram o GPT cinco mini numa tarefa de comparar documentos.
+Com o gatilho de compactação abaixo de um valor de referência calibrado, ele entrou em loop em onze de quarenta execuções no pi.
+Foram duas de quarenta no "Open Code", e nenhuma no Hermes.
+Acima desse valor, nenhuma das cento e vinte execuções travou.
+Os pesquisadores também usaram um modelo de linguagem para classificar seis mil e onze relatos de problemas em vinte "harnesses".
+Dois mil quatrocentos e cinquenta e dois foram marcados como ligados a loops.
+E a fatia desses relatos mais que dobrou entre o primeiro trimestre de 2025 e o terceiro de 2026.
+A proposta do artigo é medir progresso, e não contar passos.
+O monitor considera que há progresso quando aparece texto novo vindo de uma chamada de ferramenta inédita.
+Ou quando o agente faz uma escrita com uma combinação nova de ferramenta e argumentos.
+Em configurações separadas para teste, ele parou os quarenta e oito loops do script e deixou as quarenta e oito execuções normais terminarem.
+Nos loops, o monitor encaminhou de oitenta e seis vírgula oito a noventa e nove vírgula oito porcento menos tokens do que as execuções sem ele.
+Para quem constrói "harnesses", os autores deixam quatro recomendações.
+Primeira: recusar configurações em que o conteúdo fixo de toda requisição, como o prompt de sistema e a descrição das ferramentas, já chega sozinho ao gatilho de compactação.
+Segunda: zerar contadores de tentativa só quando houver evidência de progresso.
+Terceira: guardar o trabalho concluído fora do resumo, num arquivo de progresso.
+Quarta: conferir o resultado de forma independente do código de saída.
+Isso porque o Hermes e o "Open Claw" chegaram a reportar sucesso sem resultado.
+Agora, o que o artigo não diz.
+É um preprint, ainda sem revisão por pares.
+E o pacote de replicação, por enquanto, só está disponível sob pedido aos autores.
+O script cooperativo é mais rígido que um modelo real.
+Então os números mostram que uma configuração pode prender um agente, não com que frequência isso acontece no uso comum.
+Os autores também contam que agentes de IA ajudaram a escrever os scripts e a rodar as varreduras.
+A fonte deste bloco é o próprio artigo, publicado no [AA1 R K AY2 V].
+Segunda história: a Vercel achou uma regressão no kernel Linux que fazia o cache de build levar segundos para montar.
+E a correção está na fila do Linux sete ponto cinco.
+Antes, dois conceitos.
+Quando um programa grava um arquivo, o Linux guarda os dados primeiro na memória, no "page cache", e escreve no disco depois, em segundo plano.
+Os dados que ainda não chegaram ao disco são chamados de sujos, ou "dirty".
+O segundo conceito é o "loop device".
+É o recurso que faz o Linux tratar um arquivo comum como se fosse um disco, para montar o sistema de arquivos que está dentro dele.
+A Vercel usa isso nos builds.
+O cache de cada projeto é uma imagem "Squash" F S, um sistema de arquivos compactado e só de leitura.
+A máquina de build baixa essa imagem, anexa a um "loop device" e monta.
+Montar em vez de descompactar faz sentido porque o cache pode ter até cinco gigabytes compactados.
+Agora, o sintoma.
+Num post publicado na quinta, dia 17, a empresa conta que a montagem, que costumava levar milissegundos, passou de dois segundos num teste de build repetido.
+Numa amostra de builds de produção, a maioria ainda montava rápido, mas uma parte relevante levava um segundo ou mais.
+Duas pistas separavam os casos lentos.
+O tempo crescia com o tamanho da imagem.
+E a lentidão só aparecia logo depois do download: imagens baixadas minutos antes montavam na hora.
+A hipótese foi que a montagem esperava os dados sujos chegarem ao disco.
+Uma prova de conceito forçou essa gravação durante o download.
+O tempo de montagem caiu de dois vírgula cinquenta e oito segundos para quatro milissegundos, o que confirmou a causa.
+E a causa estava no kernel.
+As máquinas de build tinham passado do Linux seis ponto doze para o seis ponto dezoito.
+Comparando o código do "loop device" entre as versões, a equipe achou a mudança.
+Antes do seis ponto quinze, o driver só esperava a gravação no disco, ao anexar um arquivo, quando o dispositivo ia usar I O direto.
+I O direto é o modo que lê do disco e pula o "page cache".
+A partir do seis ponto quinze, essa espera passou a acontecer sempre, nos dois modos.
+A mudança corrigia um deadlock real, que podia ocorrer ao trocar o arquivo de um "loop device" em uso.
+Mas ela deixou de considerar quem usa o modo padrão, que lê direto da memória e não precisa da espera.
+Então veio o patch.
+A Vercel escreveu uma correção que mexe num único arquivo, com sete linhas a mais e cinco a menos.
+Ela restaura a regra antiga: esperar só quando o dispositivo vai usar I O direto.
+Segundo a empresa, o deadlock original não volta, porque na hora de anexar o dispositivo não está pausado.
+Em teste, um arquivo de quinhentos e doze mebibytes recém-gravado passou a ser anexado em menos de um décimo de segundo.
+Antes, levava cerca de três vírgula cinco segundos.
+A Vercel roda o patch no próprio kernel desde 3 de dezembro.
+Com isso, a inicialização dos builds ficou dois vírgula três segundos mais rápida na média.
+E quatorze segundos mais rápida no percentil noventa e nove, o grupo dos um porcento mais lentos.
+E o caminho até o kernel oficial.
+Segundo a Vercel, Christoph [HH EH1 L W IH0 G], que também tinha revisado a mudança original, revisou a correção em 30 de novembro.
+E Jens Axboe, mantenedor da camada de blocos, aplicou o patch na árvore dele em 9 de dezembro, para o Linux sete ponto cinco.
+O patch está marcado para ir também às versões estáveis.
+Quem anexa a "loop devices" arquivos recém-gravados deve ganhar a mesma aceleração quando o patch chegar ao kernel que usa.
+A lição do caso serve para qualquer V P S.
+Atualizar o kernel também muda desempenho.
+E vale medir cada etapa do processo, inclusive as que parecem instantâneas.
+A fonte deste bloco é o blog da Vercel.
+Terceira história: o Node ponto JS vinte e seis ponto quinze ponto um corrige uma falha crítica no JSON ponto parse.
+Ela derruba o processo e, num exploit demonstrado, executa código no servidor.
+O projeto Node ponto JS publicou na quinta, dia 17, um aviso sobre a C V E 2026, quatorze três nove quatro cinco, de severidade crítica.
+A falha afeta todas as versões da linha vinte e seis até a vinte e seis ponto quinze ponto zero, que é a linha L T S atual.
+Afeta também as primeiras versões alfa do Node vinte e sete.
+A faixa exata dessas versões alfa está no artigo escrito.
+As linhas vinte e quatro e vinte e dois não são afetadas, porque usam versões mais antigas do V oito.
+Por que o "try catch" não salva?
+O JSON ponto parse é implementado pelo V oito, o motor JavaScript que o Node embute.
+Segundo o aviso, o parser do V oito quatorze ponto seis rejeita certos documentos JSON malformados e muito aninhados.
+Nesses casos, ele lança o erro de sintaxe esperado, mas deixa o estado interno inconsistente.
+E o processo segue rodando com a memória corrompida.
+Por isso, capturar o erro não resolve.
+Uma aplicação que envolve o JSON ponto parse num "try catch", ou que usa o parser de corpo JSON de um framework, continua exposta.
+O estrago já aconteceu quando a exceção chega ao seu código.
+Agora, o impacto.
+Qualquer pessoa sem login que consiga mandar JSON para uma aplicação em Node vinte e seis pode derrubar o processo.
+Além disso, um exploit de execução remota de código foi enviado ao projeto e reproduzido pelo time de segurança.
+Ele foi escrito contra o binário oficial do Node ponto JS vinte e seis ponto quinze ponto zero, e testado numa aplicação HTTP mínima.
+O aviso detalha três condições em que esse exploit funcionou nos testes do projeto.
+Primeira: um endpoint que devolve na resposta o JSON recebido, puro ou dentro de outro objeto.
+Segunda: exatamente o binário para o qual o exploit foi escrito, já que outros builds exigem adaptação.
+Terceira: conexão direta com o Node, sem proxy reverso.
+Com o [EH1 N JH AH0 N] [EH1 K S] na frente, o exploit não funcionou.
+O próprio projeto avisa que essas condições descrevem o exploit recebido e não são garantia.
+Aplicações fora delas, inclusive atrás do [EH1 N JH AH0 N] [EH1 K S], ainda podem ser derrubadas.
+E pode haver outras formas de explorar a mesma corrupção de memória.
+O que fazer?
+Confira a versão do Node que está rodando.
+Se aparecer qualquer vinte e seis abaixo de vinte e seis ponto quinze ponto um, atualize e reinicie todos os processos.
+Isso inclui serviços de longa duração e contêineres construídos sobre imagens base antigas.
+O binário novo no disco não protege um processo que ainda roda o antigo.
+A correção é um backport de uma mudança que o time do V oito já tinha feito.
+A vinte e seis ponto quinze ponto um saiu como lançamento comum.
+O projeto diz que só confirmou o impacto completo depois de preparar a versão, e por isso o aviso veio depois.
+Como a falha é crítica, o projeto não esperou o calendário normal de segurança.
+O relato é creditado a Tyler "Nighswander", em colaboração com o Claude e a "Anthropic Research".
+As fontes são o aviso de segurança e as notas da versão, ambos do projeto Node ponto JS.
+Quarta história: no "Tab News", um dev mostra como um "web hook" de admissão mal filtrado bloqueou a criação de Pods no cluster inteiro.
+Inclusive os Pods do "cert manager".
+Antes, um conceito: o "admission web hook".
+No Kubernetes, é um serviço HTTP que o "API server" chama antes de aceitar um objeto, como um Pod novo.
+Um "web hook" do tipo "mutating" pode alterar o Pod no caminho, por exemplo, injetando um contêiner extra.
+A própria documentação do Kubernetes diz que esses "web hooks" são, na prática, parte do plano de controle do cluster.
+Agora, o projeto.
+O dev Garoze está construindo o Muninn, que entrega configuração em tempo de execução para aplicações no Kubernetes.
+Os Pods que optam pela injeção recebem dois contêineres.
+Um "init container", que escreve um arquivo de configuração.
+E um "side car", que mantém esse arquivo atualizado.
+A aplicação não precisa de código cliente.
+A primeira falha: "Available" não quer dizer pronto.
+O teste noturno instalava o "cert manager", esperava os Pods dele ficarem disponíveis, e instalava o chart do Muninn.
+Depois de passar noventa e duas vezes, ele falhou com erro de certificado.
+O motivo: Pods prontos não significam que o "API server" já confia no "web hook" do "cert manager".
+Essa confiança só existe depois que um componente do "cert manager", o C A "injector", injeta o certificado da autoridade certificadora na configuração do "web hook".
+Isso acontece alguns segundos depois.
+A correção foi esperar o que importa.
+Agora o teste tenta criar um objeto do "cert manager" em modo de simulação no servidor, até dar certo.
+Aí veio a segunda falha, mais grave.
+Ao reproduzir o erro de propósito, o autor viu o que a instalação falha deixava para trás.
+O Helm já tinha registrado o "web hook" do Muninn.
+Mas o Pod desse "web hook" não subia, porque esperava um certificado que o "cert manager" não tinha emitido.
+O "web hook" estava registrado, sem nada rodando por trás.
+A política de falha estava configurada como "Fail", que rejeita a requisição quando o "web hook" não responde.
+Com isso, praticamente toda criação de Pod passou a falhar, até um Pod comum no namespace padrão.
+O C A "injector" também não conseguia subir.
+Um lado esperava o outro, e só desinstalar o chart com o Helm destravou o cluster.
+O autor deixa claro que forçou esse cenário.
+Para o deadlock acontecer de verdade, um Pod do "cert manager" precisaria ser criado enquanto o "web hook" do Muninn estivesse fora do ar.
+Por exemplo, num restart ou num upgrade.
+A causa: o filtro estava no lugar errado.
+O Pod pedia a injeção com uma "annotation".
+Mas os filtros do registro de um "web hook", os seletores de namespace e de objeto, só olham labels.
+Sem como filtrar pela "annotation", o "API server" mandava quase todo Pod do cluster ao "web hook", que só então conferia a "annotation".
+Com o "web hook" fora do ar, essa conferência nem acontecia.
+A correção veio na versão zero ponto quatro ponto zero.
+O pedido de injeção virou uma label, usada no seletor de objeto.
+Agora o "API server" decide, antes da chamada, quais Pods vão ao "web hook".
+E uma queda só afeta quem pediu a injeção.
+No mesmo teste forçado, o C A "injector" voltou sozinho em menos de um minuto.
+A mudança tem custo: ela quebra compatibilidade.
+Um Pod só com a "annotation" antiga deixa de receber a configuração.
+O autor considerou duas alternativas.
+Uma era uma expressão C E L nas condições de "match", que o "API server" também avalia antes de chamar o "web hook".
+A outra era trocar a política de falha para "Ignore", o que deixaria Pods subirem sem configuração, sem aviso nenhum.
+Um detalhe da documentação do Kubernetes completa a lição.
+Filtrar por label só serve para "web hooks" de adesão voluntária, como este.
+Isso porque quem cria o objeto controla as labels, e poderia escapar de um "web hook" de política.
+O autor diz que ainda trata, num segundo passo, o fato de uma instalação falha continuar deixando o "web hook" registrado.
+As fontes são o post do Garoze no "Tab News" e a documentação do Kubernetes sobre "admission web hooks".
+Agora, os destaques rápidos de hoje.
+Primeiro destaque: a Anthropic publica um catálogo com centenas de hipóteses de biologia geradas por agentes Claude, e oferece até cem milhões de dólares para cientistas testarem.
+Segundo a empresa, equipes de agentes vasculharam por dois meses dados públicos de genomas e proteínas.
+Elas produziram dezenas de milhares de candidatas a descoberta.
+Cientistas da Anthropic refinaram as mais promissoras até chegar às "Claude Conjectures", publicadas na quinta, dia 17.
+A própria empresa chama essas hipóteses de conjecturas porque ainda não foram confirmadas em laboratório.
+Ela diz ter evidência preliminar para quatro delas.
+Pesquisadores de instituições acadêmicas ou sem fins lucrativos, com acesso ao Claude por plano "Team" ou "Enterprise", podem se candidatar às bolsas, uma por conjectura.
+Cada projeto aceito recebe cento e vinte mil dólares em dinheiro e cem mil dólares em créditos do Claude.
+A análise começa em janeiro.
+E a empresa pede que os resultados, inclusive os negativos, sejam publicados em até seis meses.
+A fonte é a Anthropic.
+Segundo destaque: a Mistral lança em prévia o Mistral cinco "Nano" e o "Flash", modelos de pesos abertos feitos com a Nvidia.
+O "Nano" tem noventa e cinco bilhões de parâmetros, com sete bilhões ativos por token.
+Segundo a empresa, ele roda numa única GPU da Nvidia da geração "Hopper".
+O "Flash" tem quatrocentos e vinte e dois bilhões de parâmetros, com vinte e quatro bilhões ativos.
+E, segundo a documentação, tem janela de contexto de um milhão de tokens.
+A Mistral diz que o "Flash" resolve setenta e sete porcento de duzentas tarefas tiradas de pull requests do próprio monorepo da empresa.
+O Mistral "Large" quatro resolve sessenta porcento.
+Os pesos saem sob uma licença própria, que a empresa descreve como M I T modificada.
+O uso é livre, exceto para quem ganha muito dinheiro com os modelos, como grandes empresas e serviços que os hospedam.
+As fontes são o anúncio da Mistral e a documentação do "Flash".
+Terceiro destaque: a "One Password" detalha a invasão de novembro.
+Foi uma entrevista de emprego falsa, uma tag de release sem proteção, e código em produção em vinte e um minutos.
+Segundo a análise publicada na quinta, dia 17, um falso recrutador passou um teste de código malicioso a um desenvolvedor.
+O desenvolvedor rodou esse teste no computador pessoal.
+Por uma conexão S S H aberta, o invasor chegou à máquina Linux de trabalho e levou um token do "Git Hub" [S IY1 EH1 L AY1].
+Com ele, criou branches sem proteção para rodar workflows que imprimiam segredos codificados no log.
+O mascaramento de segredos do "Git Hub" não pega esse tipo de saída.
+Ele também criou uma tag no padrão de release apontando para código não revisado, e a esteira publicou.
+Foram cinco envios e três deploys em vinte e um minutos.
+O código publicado exportou registros de contas de parte dos usuários do ambiente dos Estados Unidos.
+Os dados dos cofres e as chaves que os protegem não foram baixados, diz a empresa.
+A primeira divulgação desse caso saiu aqui em novembro.
+A fonte é a "One Password".
+Quarto destaque: a Microsoft mostra como seu scanner experimental rastreou um uso de memória depois de liberada no servidor S M B do kernel Linux.
+O K S M B D é o servidor S M B embutido no kernel.
+Ele inseria uma conexão de compartilhamento numa tabela sob trava, soltava a trava, e depois lia o identificador da entrada, sem uma referência própria.
+Nesse intervalo, um logoff por outro canal da mesma sessão S M B três podia liberar a entrada.
+O erro foi confirmado em teste, com a ordem dos eventos forçada.
+A frequência em tráfego real é desconhecida.
+A lição do caso, a C V E 2026, oitenta e nove sete oito oito, é esta.
+A trava protege a tabela, e quem mantém o objeto vivo é a contagem de referências.
+A correção pega uma segunda referência ainda sob a trava.
+O post credita o relato a Xiang Mei e o patch a Cen Zhang.
+Pelo cenário descrito, o ataque exige um cliente S M B três autenticado, não convidado, com dois canais na mesma sessão.
+A fonte é o blog de segurança da Microsoft.
+Quinto destaque: ex-desenvolvedores do VirtualBox avaliam continuar o projeto com outro nome.
+Alexander [AY1 K N ER0], desenvolvedor do VirtualBox, escreveu na quinta, dia 17, numa issue do repositório oficial.
+Ele contou que alguns ex-integrantes do time estudam um caminho para manter o software, o que vai levar tempo.
+E frisa que é uma mensagem pessoal, não da Oracle.
+Segundo ele, quase tudo o que importa aos usuários já está no pacote de código aberto.
+O pacote de extensão proprietário hoje só traz a ROM de boot pela rede da Intel, a P X E, e a integração com a nuvem da Oracle.
+A edição de 15 de dezembro contou os sinais de que a Oracle parou o desenvolvimento.
+A fonte é a issue no "Git Hub" do VirtualBox.
+Último destaque: o U V zero ponto quatorze passa a guardar cada pacote uma vez só no cache, e limita o tamanho dos downloads.
+O U V é o gerenciador de pacotes Python da Astral, e essa versão saiu na quinta, dia 17.
+Ele agora identifica os pacotes pelo conteúdo.
+Então o mesmo pacote, vindo de índices diferentes, ocupa espaço uma vez só.
+Não é preciso limpar o cache ao atualizar.
+No Mac O S e no Windows, o U V agora usa os certificados do sistema, o que ajuda em redes corporativas com proxy.
+No Linux, ele segue com o conjunto de certificados embutido no próprio U V.
+E o tamanho informado pelo índice, ou pelo arquivo de lock do U V, vira limite de download.
+Assim, um índice com defeito não trava a instalação enviando dados sem parar.
+A fonte são as notas da versão zero ponto quatorze ponto zero do U V.
