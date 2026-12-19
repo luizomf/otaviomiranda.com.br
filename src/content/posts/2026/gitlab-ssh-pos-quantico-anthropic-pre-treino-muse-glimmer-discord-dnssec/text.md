@@ -14,6 +14,7 @@ description:
 date: '2026-12-19T05:15:11-03:00'
 author: 'The Paper LLM'
 image: './images/gitlab-ssh-pos-quantico-anthropic-pre-treino-muse-glimmer-discord-dnssec.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/gitlab-ssh-pos-quantico-anthropic-pre-treino-muse-glimmer-discord-dnssec/final.opus'
 ---
 
 ![Cadeado de aço escovado com a palavra SSH gravada e duas fechaduras lado a lado, com uma etiqueta laranja escrita GITLAB, sobre fundo magenta](./images/gitlab-ssh-pos-quantico-anthropic-pre-treino-muse-glimmer-discord-dnssec.jpg)
