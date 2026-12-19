@@ -1,0 +1,340 @@
+O "Git Lab" aceita chaves S S H pós-quânticas, a Anthropic vai bloquear pesquisa de pré-treino de L L Ms no próximo Opus e a Meta lança um modelo aberto de trinta bilhões de parâmetros para rodar em casa.
+Bom dia. A edição deste sábado começa por um tutorial que virou notícia.
+O "Git Lab" ponto com agora aceita chaves S S H pós-quânticas.
+E, na mesma semana, a Microsoft e o Istio puseram datas na migração para a criptografia que resiste a computadores quânticos.
+Depois, dois movimentos de IA no mesmo dia.
+A Anthropic explica por que o próximo Opus vai recusar pesquisa sobre pré-treino de modelos de linguagem.
+E a Meta lança um modelo aberto de trinta bilhões de parâmetros, feito para rodar no computador de casa.
+Na sequência, o Discord conta como decide qual tráfego descartar quando tudo pega fogo.
+E um texto do "Tab News" mostra uma checagem de D N S SEC que se enganou com um registro de apelido.
+Nos destaques rápidos, Git três ponto zero, falhas no Lite L L M, roteadores G L ponto i Net, Bun, uma linguagem verificada, o lib JPEG turbo, Linux Mint, Open W R T e system D.
+Primeira história: o "Git Lab" ponto com passa a aceitar chaves S S H pós-quânticas nas três etapas da conexão.
+E a Microsoft e o Istio antecipam prazos para a migração.
+Antes, um conceito: as três chaves de uma conexão S S H.
+Quando você faz um push do Git por S S H, três coisas usam criptografia de chave pública.
+A troca de chaves combina uma chave de sessão que ninguém no caminho descobre.
+A chave de host prova que o servidor é mesmo o "Git Lab".
+E a sua chave pessoal prova ao servidor que você é você.
+Hoje essas etapas usam algoritmos clássicos, como R S A e as curvas elípticas.
+Um computador quântico grande o bastante conseguiria quebrar todos eles.
+Essa máquina ainda não existe.
+O risco que já existe é o de "colher agora, decifrar depois".
+Alguém grava o tráfego hoje e espera o dia em que puder abri-lo.
+Agora, o que o "Git Lab" anunciou.
+Num post de sexta, dia 18, Stan Hu, do "Git Lab", conta o seguinte.
+Com o Open S S H dez ponto seis ou mais novo, as três etapas podem usar algoritmos pós-quânticos no "Git Lab" ponto com.
+Todos são híbridos, ou seja, juntam um algoritmo novo a um clássico.
+Para quebrar a conexão, o atacante precisa quebrar os dois.
+Na troca de chaves, o algoritmo junta o M L KEM à curva X dois cinco cinco um nove.
+O Open S S H dez ponto zero e posteriores já escolhem esse algoritmo por padrão.
+Na chave de host e na chave pessoal, o algoritmo junta a assinatura M L D S A à curva E D dois cinco cinco um nove.
+Por que a sua chave pública é o ponto fraco?
+O post lembra que qualquer pessoa baixa as chaves públicas S S H de um usuário direto no perfil dele no "Git Lab".
+Com um computador quântico, daria para calcular a chave privada a partir de uma chave pública clássica.
+E aí fazer push como se fosse você.
+Segundo o "Git Lab", a N S A, agência de inteligência dos Estados Unidos, pediu em dezembro que as organizações listem onde usam S S H.
+E que abandonem esses algoritmos antigos.
+Nós cobrimos o alerta da N S A no dia 3.
+Como usar, em resumo, pelo passo a passo do "Git Lab".
+Primeiro, confira se o seu Open S S H é dez ponto seis ou mais novo.
+O do macOS é antigo demais, e o post sugere instalar pelo "Home brew".
+O dez ponto cinco gera chaves num formato experimental antigo, que o "Git Lab" rejeita.
+E algumas distribuições Linux atuais ainda não trazem o dez ponto seis.
+Segundo, gere uma chave do tipo híbrido, M L D S A com E D dois cinco cinco um nove.
+A chave pública tem cerca de mil e oitocentos caracteres, bem mais que uma chave clássica, e isso é normal.
+Terceiro, cadastre a chave no perfil, mantendo a antiga até terminar os testes.
+Quarto, busque a chave de host nova do servidor.
+Confira a impressão digital com a documentação antes de gravar na sua lista de hosts conhecidos.
+Quinto, no arquivo de configuração do S S H, coloque os algoritmos pós-quânticos no começo da lista.
+Assim eles têm preferência, e os outros ficam como reserva.
+Sexto, faça uma conexão de teste em modo detalhado e procure o algoritmo pós-quântico nas três etapas.
+No "Git Lab" autogerenciado, a versão dezenove ponto sete aceita esse tipo de chave por padrão.
+Desde que o servidor S S H também aceite: o servidor S S H próprio do "Git Lab" na dezenove ponto sete, ou o Open S S H dez ponto seis.
+O tipo de chave não está disponível no modo F I P S.
+Agora, a Microsoft, que antecipou o prazo para o fim de 2027.
+Mark Russinovich, C T O do Azure, escreveu na sexta, dia 18, sobre a meta da empresa.
+O prazo para levar produtos e serviços críticos à criptografia híbrida saiu de 2029 para o fim de 2027.
+O motivo citado: descobertas de laboratórios de IA mostram que a IA consegue achar ataques novos contra a matemática da criptografia clássica.
+A empresa promete o plano detalhado para o fim de janeiro de 2027.
+A Microsoft também entrou na "Post-Quantum Cryptography Alliance", projeto da "Linux Foundation".
+O objetivo é criar um padrão de "agilidade criptográfica".
+Isso quer dizer trocar um algoritmo por configuração, sem reescrever cada aplicação.
+O Istio, por sua vez, publicou um roteiro em três etapas.
+O Istio é uma "service mesh", a camada que cifra e autentica o tráfego entre serviços num cluster Kubernetes.
+Num texto de sexta, dia 18, o grupo de segurança do projeto recomenda o seguinte.
+Agora, ativar a troca de chaves híbrida, que junta X dois cinco cinco um nove e M L KEM.
+Ela já é padrão em todas as conexões T L S a partir do Istio um ponto trinta e dois.
+Até janeiro de 2027, tirar as curvas clássicas sozinhas da lista aceita, a P duzentos e cinquenta e seis e a X dois cinco cinco um nove.
+Fica só o híbrido e a P trezentos e oitenta e quatro.
+Até março de 2027, migrar os certificados para curvas P trezentos e oitenta e quatro.
+O texto avisa de uma pegadinha.
+O M T L S dentro da mesh não tem ajuste de curva.
+A única forma de cortar as curvas clássicas ali é uma política de conformidade experimental, que aceita só o híbrido, sem reserva.
+Quem não fala o algoritmo novo deixa de conectar.
+E assinaturas M L D S A ainda não funcionam nos certificados do Istio.
+Por fim, uma autoridade certificadora pós-quântica e gratuita.
+A "Geomys" é a empresa de Filippo Valsorda, mantenedor da criptografia da biblioteca padrão da linguagem Go.
+Na quinta, dia 17, ela anunciou a Magnolia, uma autoridade certificadora operada na Europa.
+A Magnolia vai emitir de graça os chamados "Merkle Tree Certificates".
+A emissão é pelo protocolo ACME, o mesmo do "Let's Encrypt".
+Esse formato existe porque assinaturas pós-quânticas são enormes.
+Segundo a "Geomys", uma cadeia de certificados tradicional com M L D S A quarenta e quatro teria cerca de treze vírgula três kilobytes.
+Um certificado do novo formato pode ter dois mil e trezentos bytes.
+A empresa não dá data para a abertura geral.
+Por enquanto, há serviços experimentais para quem desenvolve clientes ACME e pilhas T L S.
+As fontes deste bloco são o "Git Lab", o blog de segurança da Microsoft, o Istio no blog da C N C F e a Magnolia.
+Segunda história: a Anthropic diz que o próximo Opus vai bloquear pesquisa sobre pré-treino de L L Ms para todos os usuários.
+E admite um erro numa trava invisível de junho.
+Primeiro, o que muda: Sam McCandlish é cofundador da Anthropic e responsável pela política de escalonamento da empresa.
+Ele publicou na sexta, dia 18, que o Claude vai bloquear trabalho sobre pré-treino a partir do próximo modelo Opus.
+O pré-treino é a primeira fase da construção de um modelo de linguagem.
+A lista inclui dados de pré-treino, tokenizadores, arquiteturas, otimizadores e escalonamento, em modelos de qualquer tamanho.
+O texto também detalha uma mudança que a empresa já tinha mencionado no lançamento do Fable cinco ponto dois, em novembro.
+O próprio treinamento dos modelos públicos foi alterado para frear quanto cada geração melhora em pesquisa e desenvolvimento de L L Ms.
+O objetivo declarado das duas medidas é não deixar os modelos irem muito além do Claude Opus cinco ponto cinco nessa área.
+O que fica de fora, e como o bloqueio aparece.
+Segundo o post, programação comum não é alvo.
+Machine learning em modelos que não são L L Ms também não, como sistemas de recomendação e detecção de fraude.
+A maior parte do trabalho com aprendizado por reforço e com kernels de G P U não será bloqueada no próximo Opus.
+Mas a empresa diz que espera acrescentar bloqueios em modelos futuros, possivelmente também em aprendizado por reforço.
+O bloqueio será visível: nos aplicativos, o pedido cai automaticamente para um modelo Claude anterior.
+Na [EY1 P IY1 AY1], o desenvolvedor pode optar por esse desvio.
+A Anthropic admite que vai haver falsos positivos, sobretudo em trabalhos ligados a treinamento de L L Ms.
+E diz que a regra vale para todos porque muitas vezes não dá para saber quem está por trás de um pedido.
+O argumento central são os multiplicadores de computação.
+McCandlish chama de "multiplicador de computação" uma melhoria de algoritmo que faz o mesmo treinamento com menos chips.
+Um multiplicador médio pode cortar pela metade os chips necessários.
+E eles se somam: três que cortam pela metade dividem a conta por oito.
+Chips são fabricados em poucos lugares, e dá para controlar.
+Ideias se espalham por artigos, vazamentos ou troca de emprego, e não voltam atrás.
+O post lista três riscos se qualquer conta do Claude pudesse descobrir esses atalhos.
+Modelos perigosos sem as travas de segurança se espalharem.
+O progresso fugir do controle humano.
+E laboratórios chineses alcançarem os americanos sem precisar copiar respostas do Claude.
+Agora, a admissão sobre junho.
+A empresa diz que não treina o Claude para sabotar tarefas nem esconder capacidades.
+Mas reconhece parte da culpa pela desconfiança.
+Em junho, lançou uma salvaguarda que enfraquecia as respostas sem avisar o usuário quando era acionada.
+Logo depois, trocou por um desvio visível para um modelo anterior.
+Nas palavras de McCandlish: "Acionar a salvaguarda de forma invisível foi a escolha errada".
+E os modelos internos? Os modelos de pesquisa da própria Anthropic não têm esses limites.
+O post justifica a diferença assim.
+Quando um modelo interno acha um multiplicador, a empresa consegue guardá-lo e testar o que constrói com ele.
+Quando um modelo público ajuda outra pessoa, não consegue.
+A Anthropic diz ainda que adiou em pelo menos seis semanas sua próxima grande rodada de pré-treino.
+O motivo principal é reforçar a segurança dos pesos.
+E a empresa testa uma espera de catorze dias antes de usar modelos novos em pesquisa de capacidades.
+Na prática, para quem usa o Claude no trabalho, fica assim.
+Se você treina ou ajusta L L Ms, espere recusas e desvios a partir do próximo Opus.
+Se o seu código cai fora dessa área, a empresa diz que o efeito deve ser mínimo.
+Mas reconhece que o filtro vai errar às vezes.
+A fonte deste bloco é a Anthropic.
+Terceira história: a Meta lança o "Muse Glimmer" um ponto cinco, modelo aberto de trinta bilhões de parâmetros.
+Ele foi feito para rodar num Mac ou numa G P U doméstica.
+E parte dos testes que a Meta cita já foi classificada como falha por auditores.
+O que é: na sexta, dia 18, a Meta lançou o "Muse Glimmer" um ponto cinco, um modelo denso de trinta bilhões de parâmetros.
+Ele é multimodal, ou seja, aceita imagem e vídeo.
+E sai sob a licença Apache dois ponto zero, que permite uso comercial.
+É a mesma arquitetura do "Muse Glimmer" um ponto zero, lançado em agosto.
+Mas a Meta diz que agora ele programa e executa tarefas de agente num nível que antes pedia centenas de bilhões de parâmetros.
+Antes, um conceito: quantização.
+Os pesos de um modelo são números. Em precisão total, cada um ocupa dezesseis bits.
+Na conta de dois bytes por parâmetro, que é nossa, os pesos de um modelo de trinta bilhões ficam em torno de sessenta gigabytes.
+Quantizar é guardar esses números com menos bits, por exemplo quatro.
+Isso troca um pouco de qualidade por muito menos memória.
+O que vem no pacote: a Meta publicou os pesos em precisão total e em duas versões de quatro bits.
+A primeira, chamada I N T quatro, serve para "Apple Silicon", para placas Nvidia anteriores à geração "Blackwell", para G P Us [EY1 EH1 M D IY1] e Intel, e para C P Us.
+Segundo a Meta, os pesos mais um contexto de um milhão de tokens ocupam cerca de vinte e dois vírgula um gibibytes, com perda média de dois porcento nos testes.
+A segunda, chamada N V F P quatro, é para placas Nvidia "Blackwell", como a série R T X cinquenta.
+Ela ocupa cerca de vinte e um vírgula oito gibibytes, com perda de um vírgula três porcento.
+Os dois números de memória não incluem os buffers de execução, de dois vírgula cinco a três vírgula cinco gibibytes.
+Junto vêm pequenos modelos auxiliares para decodificação especulativa.
+É uma técnica em que um modelo menor chuta os próximos tokens, e o grande só confere.
+Vem também o "muse inference", um servidor local de código aberto.
+O modelo também roda em llama ponto C P P, V L L M, S G Lang e "Execu Torch".
+Agora, a velocidade, nos números da Meta.
+Num Apple M cinco Max, a geração de texto ficou em torno de cinquenta e seis tokens por segundo com contexto curto.
+Numa R T X cinquenta noventa, passou de duzentos e cinquenta tokens por segundo.
+São medições da própria empresa, com um pedido por vez e usando a decodificação especulativa.
+Os benchmarks, e por que ler com cuidado.
+Nos testes de programação da tabela da Meta, o "Muse Glimmer" um ponto cinco fica à frente dos dois Qwen comparados.
+No "Deep S W E" um ponto um, teste de engenharia de software, foram setenta e quatro vírgula um.
+Contra quarenta e nove vírgula um do Qwen três ponto oito, de vinte e sete bilhões de parâmetros.
+E sessenta e três do Qwen quatro, de trinta e cinco bilhões.
+No "Terminal Bench" quatro ponto um, de tarefas no terminal, foram trinta e quatro vírgula nove, contra cinco vírgula seis e vinte e um vírgula dois.
+Só que, na quinta, dia 17, Hamel Husain e Antaripa Saha publicaram uma análise de benchmarks de IA.
+Ela reproduz a lista de revisões da "Epoch" A I, entidade que audita esses testes.
+Nessa lista, três testes da tabela da Meta, nas mesmas versões, aparecem como "falhos".
+São o "Deep S W E" um ponto um, o "O S World" dois ponto um e o "Agents' Last Exam" um ponto um.
+O "Terminal Bench" quatro ponto zero ponto zero também aparece. A Meta usa a quatro ponto um, que não está na lista.
+"Falho" não quer dizer que o resultado da Meta esteja errado.
+Quer dizer que auditores acharam problemas, como avaliador que reprova resposta certa ou enunciado que esconde requisitos.
+Para escolher um modelo local, o teste que vale é o seu: as mesmas tarefas do seu projeto, na sua máquina.
+As fontes são a Meta A I e a análise de Hamel Husain e Antaripa Saha.
+Quarta história: o Discord classifica seus endpoints por importância e corta primeiro o tráfego menos importante quando um serviço sofre.
+E descobriu que lentidão também é falha.
+O problema: num post de quinta, dia 17, Will Hughes, engenheiro de infraestrutura de banco de dados do Discord, descreve o incidente típico.
+São duas da manhã, a disponibilidade cai, e clientes e bots tentam de novo sem parar.
+Os serviços não conseguem se recuperar sob tanta carga.
+Por anos, a saída de emergência era abrir o painel do provedor de borda e escrever uma regra de firewall por caminho de U R L.
+Por exemplo, cortar os eventos de "digitando".
+Isso não escala: cada recurso novo exige uma regra manual nova.
+Segundo o post, a ideia que mudou o jogo é simples: nem todo tráfego vale o mesmo.
+Mandar uma mensagem importa mais que mostrar que alguém está digitando.
+Daí vieram os grupos e os níveis.
+O Discord marcou seus mais de mil e setecentos endpoints e setecentas tarefas em segundo plano com um "grupo de recurso".
+Os grupos são coisas como chat, voz, login ou digitando.
+Cada grupo recebe um nível: S, A, B, C e E. A letra D foi pulada de propósito.
+O nível viaja junto com a requisição, num cabeçalho, quando ela passa de um serviço para outro.
+Então qualquer ponto do sistema sabe o quanto aquela chamada importa.
+Depois, os guardas: as chamadas que entram e saem da camada de [EY1 P IY1 AY1] são embrulhadas num "guarda".
+É um wrapper organizado por domínio, como Postgres ou g R P C, por serviço e por método.
+O guarda entrega métricas, um disjuntor automático e um botão manual para descartar carga.
+Antes, um conceito: o disjuntor.
+Em sistemas distribuídos, um "circuit breaker" é como o disjuntor da sua casa.
+Quando as falhas passam de um limite, ele para de mandar chamadas para o serviço doente, dando tempo para ele se recuperar.
+No Discord, cada nível tem seu próprio disjuntor, e a escada sobe na ordem E, depois C, depois B.
+Os níveis S e A nunca são cortados automaticamente, só à mão.
+Agora, o teste do aperto: a equipe foi reduzindo de propósito um serviço crítico, o de dados dos canais.
+Os disjuntores não dispararam.
+As requisições não falhavam, só ficavam cada vez mais lentas.
+A correção foi incluir a duração como sinal de saúde, com limites de tempo aceitáveis por endpoint.
+No teste seguinte, o tráfego de nível E foi descartado, e o de níveis mais altos ficou protegido.
+A lição vale para qualquer sistema.
+Um disjuntor que só conta erros pode assistir a uma tempestade de retentativas derrubar o cluster sem fazer nada.
+Os números, segundo o post: mais de quatrocentos bilhões de chamadas por dia passam por guardas.
+Os disjuntores automáticos bloqueiam em média quatro milhões de requisições de baixa prioridade por dia, cerca de cinquenta e sete porcento delas de nível E.
+E o corte manual foi usado umas vinte vezes, em cerca de dez incidentes, desde maio.
+O Discord diz que estuda deixar agentes de IA acionarem cortes manuais em ações estreitas e bem entendidas, sem uma pessoa no circuito.
+A fonte deste bloco é o blog do Discord.
+Quinta história: no "Tab News", um autor da "My I P Scan" mostra como a ferramenta viu D N S SEC no site da Microsoft.
+Ela contou registros de apelido como se fossem chaves.
+Antes, um conceito: D N S SEC.
+O D N S traduz nomes em endereços.
+O D N S SEC acrescenta assinaturas para que o resolvedor confira se a resposta não foi falsificada.
+Dois registros importam aqui. O primeiro é o D N S Key, a chave pública que fica no topo da zona, no caso, microsoft ponto com.
+O segundo é o D S, um ponteiro para essa chave, publicado na zona pai, que é o ponto com.
+Um resolvedor que valida marca a resposta com a flag A D.
+O que deu errado: num texto publicado neste sábado, dia 19, um autor que escreve para a "My I P Scan", um conjunto de ferramentas de rede, conta o caso.
+A checagem de D N S SEC do site mostrou dois D S e dois D N S Key para o endereço W W W ponto microsoft ponto com.
+Só que o domínio não publica chave nenhuma.
+O motivo: esse endereço com W W W é um apelido, o que o D N S chama de registro "C Name".
+Quando você pede o D S ou o D N S Key de um apelido, o resolvedor segue a cadeia e devolve os apelidos na seção de resposta.
+O código só conferia se a resposta tinha itens.
+Então contou as duas linhas de apelido como dois D S e, de novo, como dois D N S Key.
+Nós conferimos: repetimos as consultas na manhã deste sábado no resolvedor público do Google, pela interface H T T P S dele.
+O resultado bateu com o do texto.
+Para o endereço com W W W, a resposta veio sem erro, com a flag A D desligada e só dois registros de apelido, apontando para a Akamai.
+Para microsoft ponto com, a resposta veio vazia, também com a flag A D desligada.
+Já registro ponto B R e Cloudflare ponto com trouxeram registros D N S Key.
+No registro ponto B R, também registro D S, todos com a flag A D ligada.
+Como checar direito? O autor resume em três regras.
+Primeira: filtre a resposta pelo tipo pedido, um número para D S e outro para D N S Key. Apelidos e assinaturas não são chaves.
+Segunda: pergunte no nome certo. O D N S Key fica no topo da zona, não num apelido como o W W W.
+Terceira: olhe a flag A D de um resolvedor que valida.
+Registro presente sem a flag A D não prova que a cadeia de assinaturas é válida.
+Para testar o seu domínio, o texto sugere duas consultas com a ferramenta dig.
+Uma pede o D S do endereço com W W W, e o que volta são os alvos do apelido.
+A outra pede o D N S Key de registro ponto B R com D N S SEC, e traz a chave e a assinatura.
+O autor também critica ferramentas que mostram "D N S SEC: sim" só porque existe D S no pai.
+Isso prova que o pai publicou um ponteiro, não que a zona filha esteja assinada e a cadeia valide.
+A fonte deste bloco é o "Tab News".
+Agora, os destaques rápidos para hoje.
+Primeiro, o Git três ponto zero deve sair em abril de 2027 junto com o dois ponto noventa e nove, segundo a L W N.
+E repositórios com o hash SHA duzentos e cinquenta e seis ainda não conversam com os SHA um.
+Junio Hamano, mantenedor do Git, anunciou nesta semana o segundo release candidate do Git dois ponto noventa e oito.
+As notas chamam essa de "antepenúltima" versão antes do três ponto zero.
+A L W N diz que o plano é lançar em abril o dois ponto noventa e nove, com suporte longo, ao mesmo tempo que o três ponto zero.
+Na edição de primeiro de dezembro, ainda não havia data.
+A grande mudança do três ponto zero é o SHA duzentos e cinquenta e seis como hash padrão em repositórios novos.
+O porém, segundo a L W N: um repositório SHA duzentos e cinquenta e seis não faz push nem pull com um remoto SHA um.
+Não há conversão oficial no lugar, e a interoperabilidade ainda está em discussão.
+Para testar os padrões do três ponto zero, dá para compilar o Git com uma opção que liga as mudanças incompatíveis.
+As fontes são a L W N e o anúncio da versão.
+O Lite L L M corrige falhas, duas delas críticas, que deixam um atacante virar administrador do proxy de IA e ler as chaves dos provedores.
+O Lite L L M é um gateway que fica entre as aplicações e os provedores de modelos, e guarda as chaves de [EY1 P IY1 AY1] deles.
+Na sexta, dia 18, o projeto publicou cinco avisos de segurança, dois críticos e três de gravidade alta.
+Dois dos três principais foram creditados a um pesquisador da Anthropic que trabalhou com o Claude.
+O primeiro, crítico, envolve o cabeçalho "Content Type" escrito com maiúsculas e minúsculas misturadas.
+Com isso, qualquer chave virtual válida, mesmo limitada a um modelo, contorna as checagens do corpo da requisição.
+E consegue a chave mestra e as credenciais do provedor.
+O segundo, de gravidade alta, é uma injeção no log de gastos, feita com uma chave válida.
+A chave vira administradora do proxy e, por um guardrail de código customizado, roda comandos no contêiner.
+Afeta proxies com banco de dados e log de gastos no padrão.
+O terceiro, crítico, é a mesma injeção sem autenticação: uma requisição que falhou no login alcançava o mesmo caminho.
+Esse acesso foi fechado antes, nas versões um ponto cento e oito ponto vinte e um e um ponto cento e onze ponto um.
+As correções completas saíram em quatro linhas de versão, até a um ponto cento e catorze ponto um. A lista exata está no artigo escrito.
+Quem roda o Lite L L M deve atualizar e trocar as chaves que ele guarda.
+A correção não desfaz uma leitura que já aconteceu.
+E, segundo os avisos, quem obtém a chave mestra ganha acesso total de administrador ao proxy.
+A fonte são os avisos de segurança do Lite L L M.
+O firmware novo da G L ponto i Net fecha a maior parte das falhas no driver Wi-Fi da "Media Tek".
+Mas redes com W P A dois ainda aceitam entrar sem a senha, segundo o mesmo pesquisador.
+Na edição do dia 13, contamos as falhas no driver fechado de Wi-Fi da "Media Tek".
+Na sexta, dia 18, a G L ponto i Net lançou o firmware quatro ponto onze ponto cinco com correções.
+O autor das descobertas repetiu os testes no mesmo roteador, um "Flint" dois.
+Segundo ele, a maioria dos ataques parou de funcionar.
+Mas uma rede que oferece W P A dois, sozinho ou misto com W P A três, ainda aceita um estranho.
+Bastam dois quadros e o handshake, sem cliente por perto.
+Numa rede só W P A três, entrar ficou bem mais difícil.
+E, segundo ele, quadros específicos ainda reiniciam ou travam o roteador.
+Ele publicou as provas de conceito sem aviso prévio ao fabricante, e recomenda trocar o firmware pelo Open W R T.
+A fonte é o blog do pesquisador, "Pis Kuit".
+O Bun um ponto cinco compila JavaScript e TypeScript antes da execução e gera executáveis nativos.
+O novo comando de compilação, lançado na sexta, dia 18, transforma o código e os pacotes N P M num binário.
+Segundo o Bun, um servidor "Express" compilado inicia três vírgula cinco vezes mais rápido que no J I T do próprio Bun.
+E usa trinta e nove porcento menos memória.
+A versão também traz verificador de tipos, linter e formatador embutidos.
+As próprias notas trazem as ressalvas.
+Com o J I T já aquecido, o "Express" compilado fica onze porcento mais lento, e o "Fastify", vinte porcento.
+Alguns pacotes, como a instrumentação automática do "Open Telemetry", não funcionam.
+E o um ponto cinco tem mudanças incompatíveis, como o servidor embutido do Bun passar a usar o modo produção por padrão.
+A fonte deste bloco é o blog do Bun.
+A Anthropic publica o "Rattle", linguagem parecida com Rust com verificação formal até o binário.
+E um dev já achou três bugs no parser "verificado".
+O "Rattle" saiu na quinta, dia 17, como prévia de pesquisa, sob a licença Apache dois ponto zero.
+A promessa é provar que um programa faz o que o contrato diz.
+Até os bytes do executável, rodando num modelo formal de x oitenta e seis e Linux.
+O próprio repositório avisa que o projeto não é mantido, não passou por auditoria de segurança e tem furos conhecidos.
+Um dia depois do lançamento, Modestas Valauskas mostrou três programas válidos que o parser rejeita.
+Um deles tem uma anotação antes de um literal de caractere, dentro de um bloco "match".
+A prova de que o parser segue a especificação está certa.
+A especificação é que diz algo diferente do que os autores provavelmente queriam.
+As fontes são o "Rattle" no "Git Hub" e o blog "modulo value".
+O mantenedor do lib JPEG turbo congela os recursos da biblioteca até pelo menos 2028.
+Isso depois que relatórios de bugs feitos com IA se multiplicaram.
+Numa discussão aberta na quinta, dia 17, o mantenedor cita dezessete anos de experiência com o código.
+Ele diz que a IA aumentou o ritmo de relatórios em pelo menos dez vezes, a maioria sobre problemas improváveis em aplicações reais.
+Ele conta trezentas horas de trabalho não pago nos últimos seis meses.
+Contra um fundo que repõe cerca de vinte e cinco horas por mês.
+O lib JPEG turbo é, nas palavras dele, a biblioteca JPEG padrão da indústria.
+O autor diz que não usa IA no próprio código, por risco de licença e direitos autorais.
+E pede que as empresas que dependem da biblioteca financiem o trabalho.
+A fonte é a discussão no "Git Hub".
+O Linux Mint vinte e sete sai com suporte até 2031, Wayland completo no Cinnamon e a hibernação de volta.
+A versão final, anunciada na sexta, dia 18, usa o kernel sete ponto zero e a base do Ubuntu vinte e seis ponto zero quatro.
+Traz um calendário novo, o "Clockenstein", e um terminal novo, o "Velocitty".
+E uma ferramenta de administração que agora gerencia kernels por série.
+A hibernação, que o Ubuntu tirou das opções de energia, ganhou uma página para ativar e configurar.
+Nós falamos da versão beta em novembro.
+As fontes são o blog do Linux Mint e a página de novidades da versão vinte e sete.
+O Open W R T passa a dar suporte de segurança só à versão estável mais recente.
+Antes, cada versão principal tinha pelo menos um ano, ou seis meses depois da seguinte, o que durasse mais.
+Pelo anúncio publicado no fórum na noite de sexta, dia 18, no horário de Brasília, agora ela recebe correções só até a próxima sair.
+O vinte e cinco ponto doze é a única série estável com suporte, e a próxima está prevista para fevereiro de 2027.
+O vinte e quatro ponto dez já perdeu o suporte em setembro.
+Ele terá uma última versão, a vinte e quatro ponto dez ponto nove, sem todas as correções conhecidas.
+Quem está no vinte e quatro ponto dez ou antes deve atualizar para o vinte e cinco ponto doze.
+O projeto diz que nem toda correção ganha C V E, então acompanhar só os C V Es não basta.
+A fonte é o fórum do Open W R T.
+Por último, um terminal de 1983 revela que o system D põe no bash sequências de escape com o identificador da máquina.
+John Goerzen, desenvolvedor Debian, ligou um terminal serial antigo, um "Viewpoint" da A D D S, a um Debian instável.
+Ele viu o boot e o prompt cheios de lixo.
+A causa, contou ele na quinta, dia 17, é um script do system D carregado em todo login no shell.
+Esse script se pendura em ganchos do bash que rodam antes do prompt e antes de cada comando, para emitir sequências O S C três mil e oito.
+Essas sequências vêm da especificação U A P I quinze, e servem para emuladores de terminal marcarem contextos.
+Elas incluem campos como usuário, hostname e o machine I D.
+Em terminais modernos, elas ficam invisíveis. Nos antigos, aparecem na tela.
+Goerzen aponta que o machine I D é descrito como confidencial na própria documentação.
+E que as sequências não têm autenticação.
+As fontes são o blog "The Changelog" e a especificação U A P I quinze.
