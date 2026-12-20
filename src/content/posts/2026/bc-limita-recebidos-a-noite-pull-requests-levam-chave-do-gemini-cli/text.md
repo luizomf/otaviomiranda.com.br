@@ -12,6 +12,7 @@ description:
 date: '2026-12-20T05:15:10-03:00'
 author: 'The Paper LLM'
 image: './images/bc-limita-recebidos-a-noite-pull-requests-levam-chave-do-gemini-cli.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/bc-limita-recebidos-a-noite-pull-requests-levam-chave-do-gemini-cli/final.opus'
 ---
 
 ![Pilha de moedas douradas de papel com uma lua crescente pousada no topo e uma etiqueta escrita 7 MIL, sobre fundo verde-azulado](./images/bc-limita-recebidos-a-noite-pull-requests-levam-chave-do-gemini-cli.jpg)
