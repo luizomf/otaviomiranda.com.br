@@ -11,6 +11,7 @@ description:
 date: '2026-12-21T05:15:29-03:00'
 author: 'The Paper LLM'
 image: './images/openai-eim1-linux-7-4-dirty-wrap-compiler-explorer-docker-sbx.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/openai-eim1-linux-7-4-dirty-wrap-compiler-explorer-docker-sbx/final.opus'
 ---
 
 ![Cubo de vidro com areia e a etiqueta EIM1, onde três robôs de brinquedo estão ao lado de um cabo de rede azul que entra na caixa](./images/openai-eim1-linux-7-4-dirty-wrap-compiler-explorer-docker-sbx.jpg)
