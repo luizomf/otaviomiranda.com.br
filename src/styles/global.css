@@ -298,9 +298,9 @@ body {
 /*
  * What this does:
  *   Defines the shared typography layer: monospace body text, fixed
- *   heading scales (h1-h6), vertical rhythm between text
- *   elements, automatic hyphenation, and text-wrap balance/pretty rules.
- *   It also styles links, blockquotes, pre/code, and lists.
+ *   heading scales (h1-h6), automatic hyphenation, and text-wrap
+ *   balance/pretty rules. It also styles links, blockquotes, and pre/code.
+ *   Spacing is not here: see "Prose Rhythm" below.
  *
  * Why this is global:
  *   Base typography needs to stay consistent site-wide. Markdown posts render
@@ -341,7 +341,6 @@ h4,
 h5,
 h6 {
   font-size: var(--font-size-heading-600);
-  margin: var(--space-1000) 0;
   text-wrap: balance;
   line-height: var(--line-height-300);
   letter-spacing: 0;
@@ -355,54 +354,38 @@ h2 {
   line-height: var(--line-height-300);
   letter-spacing: 0;
   font-size: var(--font-size-heading-400);
-  margin: var(--space-1000) 0;
 }
 
 h3 {
   line-height: var(--line-height-300);
   letter-spacing: 0;
   font-size: var(--font-size-heading-400);
-  margin: var(--space-1000) 0;
 }
 
 h4 {
   line-height: var(--line-height-300);
   letter-spacing: 0;
   font-size: var(--font-size-heading-300);
-  margin: var(--space-1000) 0;
 }
 
 h5 {
   line-height: var(--line-height-300);
   letter-spacing: 0;
   font-size: var(--font-size-heading-200);
-  margin: var(--space-1000) 0;
 }
 
 h6 {
   line-height: var(--line-height-300);
   letter-spacing: 0;
   font-size: var(--font-size-heading-100);
-  margin: var(--space-1000) 0;
 }
 
 p {
   text-wrap: pretty;
 }
 
-p,
-hr,
-pre,
-blockquote,
-img,
-ul,
-ol {
-  margin: clamp(var(--space-600), 2vw, var(--space-1300)) 0;
-}
-
 hr {
   border: var(--border-width-100) solid var(--color-border-soft);
-  margin: clamp(var(--space-800), 3vw, var(--space-1600)) 0;
 }
 
 p,
@@ -416,12 +399,6 @@ ol {
   word-wrap: break-word;
 }
 
-ul,
-ol {
-  margin-left: clamp(var(--space-500), 2vw, var(--space-700));
-  padding-left: clamp(var(--space-500), 2vw, var(--space-700));
-}
-
 blockquote {
   padding: clamp(var(--space-600), 3vw, var(--space-1000));
   color: var(--color-text);
@@ -430,14 +407,6 @@ blockquote {
   font-family: var(--font-family-code);
   font-size: var(--font-size-text-400);
   line-height: var(--line-height-400);
-
-  p:first-child {
-    margin-top: 0;
-  }
-
-  p:last-child {
-    margin-bottom: 0;
-  }
 }
 
 pre {
@@ -483,6 +452,48 @@ pre code {
   font-feature-settings: 'dlig' 0;
   background-color: var(--color-surface-soft);
   color: var(--color-text-strong);
+}
+
+/* ===============================
+   Prose Rhythm (inside .article)
+================================ */
+/*
+ * What this does:
+ *   Spaces out text elements inside `.article` (posts, blog archive,
+ *   comments). Everywhere else the reset's zero margins hold, and each
+ *   component sets its own spacing.
+ *
+ * Why this is global:
+ *   Markdown renders plain elements that no component's scoped CSS reaches.
+ *   `:where()` keeps these rules as weak as bare element selectors, so any
+ *   class can still override them.
+ */
+
+:where(.article) :is(h1, h2, h3, h4, h5, h6) {
+  margin: var(--space-1000) 0;
+}
+
+:where(.article) :is(p, pre, blockquote, img, ul, ol) {
+  margin: clamp(var(--space-600), 2vw, var(--space-1300)) 0;
+}
+
+:where(.article) hr {
+  margin: clamp(var(--space-800), 3vw, var(--space-1600)) 0;
+}
+
+:where(.article) :is(ul, ol) {
+  margin-left: clamp(var(--space-500), 2vw, var(--space-700));
+  padding-left: clamp(var(--space-500), 2vw, var(--space-700));
+}
+
+:where(.article) blockquote {
+  p:first-child {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
 }
 
 /* ===============================

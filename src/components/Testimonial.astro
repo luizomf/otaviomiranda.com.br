@@ -80,6 +80,7 @@ const { slug, author, role, text, proofLabel = 'Ver' } = Astro.props as Props;
   }
 
   .testimonial-text {
+    margin: clamp(var(--space-600), 2vw, var(--space-1300)) 0;
     font-size: var(--font-size-text-500);
     line-height: var(--line-height-400);
     color: var(--color-text-subtle-on-dark);
