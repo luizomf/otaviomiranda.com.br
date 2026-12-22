@@ -42,6 +42,16 @@ jobs:
       - name: test:rss
         run: npm run test:rss
 
+      - name: test:utils
+        run: npm run test:utils
+
+      # The deploy is the only other place that builds the site.
+      - name: build
+        run: npm run build
+
+      - name: test:pages
+        run: npm run test:pages
+
       # The editor suite drives Chrome (preinstalled on ubuntu-latest) against
       # a running site, as described in the README.
       - name: Start dev server

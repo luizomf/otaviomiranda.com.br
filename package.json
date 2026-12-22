@@ -17,12 +17,15 @@
     "test:rss": "node scripts/test_rss_images.mjs",
     "check:css-tokens": "node scripts/check_css_tokens.mjs",
     "test:css-tokens": "node --test scripts/test_css_tokens.mjs",
+    "test:utils": "node --test scripts/test_utils.mjs",
+    "test:pages": "node --test scripts/test_pages.mjs",
+    "visual-diff": "node scripts/visual_diff.mjs",
     "check:url-metadata": "node scripts/check_url_metadata.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/luizomf/otaviomiranda.com.br/issues"
   },

@@ -37,10 +37,19 @@ npm run preview    # preview the build locally
 npm run lint       # Astro check + Prettier
 npm run test:search # search-output guard fixtures
 npm run test:css-tokens # CSS token checker fixtures
+npm run test:utils # post date and URL helpers
+npm run test:pages # smoke checks on the built pages (build first)
 ```
 
 The `Test` workflow (`.github/workflows/test.yml`) runs every `test:*` script on
 pull requests and pushes to `main`. Add a step there when you add a new one.
+
+`npm run visual-diff -- <before-dist> <after-dist>` proves that a CSS refactor
+kept the look: it renders two builds in Chrome (phone and desktop, light and
+dark, at rest and hovered) and fails on any different pixel. Build `main`, copy
+its `dist/` aside, build your branch, compare. It runs locally only, with no
+stored screenshots, because the pages change daily and fonts render differently
+on each OS.
 
 The production build removes only the previous `dist/pagefind` output before
 building, then checks the generated browser bundle, entry manifest, language
@@ -178,8 +187,7 @@ Refactor) before starting.
 ## Deploy
 
 Triggered manually via GitHub Actions. Go to **Actions → Deploy to GitHub Pages
-→ Run workflow**, or from a terminal:
-`gh workflow run deploy.yml --ref main`.
+→ Run workflow**, or from a terminal: `gh workflow run deploy.yml --ref main`.
 
 ---
 
