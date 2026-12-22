@@ -867,23 +867,6 @@ html[data-theme='dark'] .article a {
 }
 
 /* ===============================
-   Blog Wrapper
-================================ */
-/*
- * What this does:
- *   `.section-blog` is the vertical wrapper around blog listings and posts.
- *
- * Why this is global:
- *   The home page, the archive and the posts pass it to `Section`.
- */
-
-.section-blog {
-  margin: 0 auto;
-  padding-top: var(--space-300);
-  padding-bottom: var(--space-section-bottom);
-}
-
-/* ===============================
    Forms
 ================================ */
 /*
