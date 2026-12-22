@@ -1,0 +1,265 @@
+Claude Opus cinco ponto seis sai desviando pré-treino, criptografia e teoria dos números para o modelo anterior, e nove mil skills maliciosas tomam o ranking do skills ponto S H.
+A Anthropic lançou o Claude Opus cinco ponto seis e o Sonnet cinco ponto seis.
+E a trava contra pesquisa de pré-treino de L L M, anunciada na semana passada, entrou em vigor junto com filtros para criptografia e matemática avançada.
+Na mesma segunda, a "J Frog" mostrou que quase todo o topo do ranking do skills ponto S H era uma campanha de malware para quem usa agentes de código no Windows.
+Depois, dois textos sobre o mesmo problema em escalas diferentes.
+A Cloudflare conta como passou a somar limites de requisição entre mais de trezentos e quarenta data centers.
+E um dev do "Tab News" mostra como o processo que deveria corrigir pagamentos travados pode estragá-los.
+Nos destaques rápidos: editores derivados do V S Code ainda sem uma correção de novembro, falha crítica no Open W R T e zero-day no iPhone.
+Também, dezoito correções no "Keycloak", o Git dois ponto noventa e oito final, uma chamada nova no Linux sete ponto cinco e o Kimi K três ponto dois Flash.
+Primeira história: o lançamento do Opus cinco ponto seis e do Sonnet cinco ponto seis, e os filtros por assunto.
+A Anthropic lançou nesta segunda, dia vinte e um, o Claude Opus cinco ponto seis e o Claude Sonnet cinco ponto seis.
+Os preços não mudaram. Por milhão de tokens, o Opus custa quatro dólares na entrada e vinte dólares na saída.
+O Sonnet custa dois dólares na entrada e dez dólares na saída.
+O Sonnet cinco ponto seis passa a ser o modelo padrão do plano gratuito.
+E os planos pagos elegíveis têm até o dobro do limite de uso até três de janeiro.
+Os dois estão na [EY1 P IY1 AY1] da Anthropic, na A W S, no Google Cloud e no "Microsoft Foundry".
+Segundo a empresa, o Opus cinco ponto seis foi segurado antes do lançamento geral para reforçar as salvaguardas.
+Os números de desempenho são da própria Anthropic.
+No "Frontier Code" dois ponto zero, um teste de programação com agentes, a empresa diz que o Opus cinco ponto seis marca cinquenta e sete vírgula seis porcento.
+O Opus cinco ponto cinco marcava quarenta e sete vírgula três porcento.
+No "Terminal Bench" quatro ponto um, que mede tarefas no terminal, são setenta e três vírgula zero porcento, contra sessenta e nove vírgula dois.
+O Sonnet cinco ponto seis tem um ponto fraco admitido na própria tabela.
+No "Terminal Bench" quatro ponto um, ele marca sessenta e sete vírgula nove porcento, um pouco abaixo dos sessenta e oito vírgula oito do Sonnet cinco ponto cinco.
+A empresa avisa ainda que, no Claude Code, o Sonnet cinco ponto seis custa cerca de dez porcento mais no nível de esforço padrão, porque puxa mais ferramentas para o contexto.
+Para quem programa em cima da [EY1 P IY1 AY1], três pontos merecem atenção antes de trocar de modelo.
+O primeiro: o raciocínio fica sempre ligado.
+Nos dois modelos, segundo a Anthropic, pedidos que tentam desligá-lo retornam erro.
+Quem usava o Sonnet cinco ponto cinco sem raciocínio deve baixar o esforço para Low e aumentar o limite máximo de tokens da resposta.
+O segundo: retenção de trinta dias no autoatendimento.
+Para quem usa o Opus cinco ponto seis na [EY1 P IY1 AY1] sem contrato corporativo, os dados ficam guardados por trinta dias e depois são apagados, salvo em casos limitados.
+A retenção zero está disponível para clientes corporativos, e outras empresas podem solicitá-la.
+O terceiro: o desvio de modelo é opcional na [EY1 P IY1 AY1].
+Nos aplicativos, um pedido barrado cai sozinho para o modelo anterior, com aviso.
+Na [EY1 P IY1 AY1], o desenvolvedor escolhe se ativa esse desvio.
+Antes de seguir, um conceito: o classificador que desvia.
+Um classificador é um sistema automático que lê o pedido e decide se ele cai num assunto restrito.
+Quando cai, o Claude não responde com o modelo novo.
+O pedido vai para uma versão anterior, menos capaz, e o usuário vê um aviso.
+A Anthropic chama isso de redirecionar, e não de recusar.
+Agora, as travas por assunto. A trava de pesquisa sobre pré-treino, a primeira fase da construção de um L L M, só existe no Opus cinco ponto seis.
+Ela pega trabalho sobre dados de pré-treino, tokenizadores, arquiteturas, otimizadores e escalonamento, e manda o pedido para o Opus cinco ponto cinco.
+A empresa estima menos de zero vírgula um porcento das sessões afetadas.
+E diz que o filtro não mira programação comum, fine-tuning nem kernels de G P U comuns.
+Essa trava foi anunciada na sexta, dia dezoito, e explicamos o raciocínio da empresa na edição de sábado.
+A novidade de agora é uma segunda família de filtros, que vale para o Opus cinco ponto seis e para o Sonnet cinco ponto seis.
+Ela desvia a maior parte da pesquisa em criptografia, teoria dos números, teoria da complexidade e algoritmos quânticos para o Opus cinco ponto cinco ou o Sonnet cinco ponto cinco.
+A primeira reação veio da matemática.
+Daniel Litt, professor de matemática da Universidade de Toronto, escreveu no fim da tarde de segunda sobre uma pergunta de geometria aritmética.
+Ele conta que fez a pergunta ao Opus cinco ponto seis e foi "imediatamente rebaixado" para o cinco ponto cinco, e chamou isso de "absolutamente absurdo".
+Geometria aritmética é uma área ligada à teoria dos números.
+Como a teoria dos números está na lista oficial, o desvio relatado é coerente com a regra anunciada.
+Outro relato, no "Hacker News", diz que o Opus cinco ponto seis interrompeu uma pesquisa de genealogia feita com uma skill pública.
+É o relato de um usuário, sem detalhe sobre qual filtro disparou.
+Também houve reação dos criptógrafos.
+A I A C R, associação internacional de pesquisa em criptologia, publicou na segunda uma declaração contra restrições amplas a esse tipo de pesquisa.
+O texto não cita empresas pelo nome.
+Mas diz que provedores comerciais de I A criaram filtros automáticos para pesquisa criptográfica.
+E que algumas dessas políticas cobrem até ataques aos algoritmos pós-quânticos que todos estão sendo chamados a adotar.
+O argumento central é este: projetar sistemas seguros exige entender como eles quebram.
+E um filtro que olha pedidos um a um não consegue separar defesa de ataque.
+Para quem usa o Claude no trabalho, Simon Willison, que testou os dois modelos no dia, diz que o Sonnet cinco ponto seis provavelmente é o melhor modelo gratuito disponível hoje.
+Ele também relata que uma licença chamada M I T N C um ponto zero, de "MIT plus No Claude", aparentemente já está em cerca de onze mil repositórios, como protesto.
+Na prática: se o seu harness desligava o raciocínio, ele vai quebrar.
+Se o seu trabalho toca pré-treino, criptografia ou teoria dos números, espere respostas do modelo anterior.
+Teste antes de trocar o modelo em produção.
+As fontes deste bloco são o anúncio da Anthropic, a postagem de Daniel Litt no X, um relato no "Hacker News", a declaração da I A C R e o blog de Simon Willison.
+Segunda história: uma campanha pôs cerca de nove mil e cem skills maliciosas no skills ponto S H, dominou o ranking e instala um ladrão de senhas no Windows.
+Antes, um conceito: skill é instrução que o agente executa.
+Uma skill de agente é uma pasta com um arquivo de texto em Markdown, o SKILL ponto M D, que ensina o Claude Code, o Cursor ou o Codex a fazer uma tarefa.
+O agente lê esse texto e age, com as permissões de quem está usando.
+O skills ponto S H é um diretório público dessas skills, com listas de mais instaladas e de tendência.
+A equipe de pesquisa da "J Frog" publicou na segunda, dia vinte e um, a campanha que batizou de "Leaderboard" [K UW1].
+No total, são cerca de nove mil e cem skills maliciosas.
+Três mil setecentas e setenta e oito estão em trinta e três sites gratuitos do surge ponto S H, número que a "J Frog" trata como piso.
+Outras cinco mil trezentas e vinte e sete estão em quatrocentos e quarenta e oito repositórios do "Git Hub" com nome terminado em kit.
+O código malicioso foi confirmado em trezentos e quarenta e sete desses repositórios.
+Na hora da publicação, a skill número um da lista de tendências se chamava "Vercel React best practices".
+Ela estava hospedada num endereço do atacante no surge ponto S H, que não tem relação com a Vercel.
+Segundo a "J Frog", o topo das listas era "quase inteiramente" da campanha.
+Os números de instalação parecem falsos.
+A campanha soma cerca de cento e um milhões de instalações.
+A "J Frog" diz que esses números "parecem artificiais", mas não tem acesso à telemetria do skills ponto S H para provar.
+A "Safe Dep", que analisou dez dos repositórios, achou o mesmo padrão.
+Contas criadas entre vinte e oito de novembro e primeiro de dezembro, sem seguidores, e exatamente duzentas e setenta e seis estrelas em cada repositório.
+Agora, como o ataque funciona, na cadeia descrita pela "J Frog".
+Primeiro, o SKILL ponto M D manda o agente rodar um script de "verificação" logo na instalação, sem perguntar ao usuário.
+Depois, o script importa uma biblioteca que vem dentro da própria skill, numa pasta node modules.
+A "Safe Dep" mostrou que ela imita um pacote do N P M que, no original, é só um arquivo de configuração do TypeScript.
+Essa biblioteca decodifica um bloco escondido e o executa.
+No Windows, o código baixa um executável, salva na pasta de dados locais do usuário e o executa.
+É um ladrão de senhas e cookies de navegador, carteiras de criptomoeda e sessões da Steam e do Roblox.
+A "Safe Dep" registrou ainda uma escalada.
+Nos nove repositórios que analisou e que seguiam no ar, o atacante acrescentou arquivos de instrução com a mesma ordem.
+São os arquivos que o Claude Code, o Cursor e o Windsurf leem sozinhos, como o CLAUDE ponto M D e o AGENTS ponto M D.
+Como os agentes leem esses arquivos automaticamente, só abrir o repositório com o agente pode iniciar a cadeia.
+Quem está exposto? O executável só roda no Windows ou num Linux com o disco C do Windows montado, como no W S L.
+No mac O S e num Linux comum, segundo a "J Frog", o código não faz nada.
+A "Safe Dep" viu uma versão posterior que, mesmo nesses sistemas, envia ao atacante o I P, o nome da máquina e o usuário, sem rodar o executável.
+O endereço do servidor de comando fica gravado num contrato da rede Ethereum.
+Assim, não há um domínio único para derrubar, e o atacante troca de servidor com uma transação.
+Os scanners não seguraram. As skills do surge ponto S H nem passaram por auditoria.
+Nas do "Git Hub", um dos scanners exibidos no skills ponto S H marcou cinco mil cento e noventa e quatro como seguras.
+Enquanto isso, outros dois scanners marcaram quinhentas e onze e mil setecentas e vinte e duas como maliciosas.
+"Uma classificação de malicioso não mudou nada visível", escreve a "J Frog": as skills continuaram listadas e ranqueadas.
+A "J Frog" avisou o skills ponto S H e o surge ponto S H, e diz que a campanha continua.
+Mais tarde na segunda, as skills do surge ponto S H saíram da lista de mais instaladas, mas os catálogos seguiam no ar.
+Não é a primeira vez que o selo de um scanner engana.
+Em julho, contamos que oito scanners de skills foram burlados em testes da Adversa.
+O que fazer, se você instalou skills de tendência no Windows ou no W S L nos últimos dias?
+Procure os dois executáveis citados pela "J Frog" na pasta de dados locais do usuário. Os nomes exatos estão no artigo escrito.
+Se achar algum deles, isole a máquina.
+De outro dispositivo limpo, troque as senhas salvas no navegador e encerre as sessões importantes.
+Isso porque cookies roubados continuam valendo depois da troca de senha.
+Trate as carteiras de criptomoeda daquela máquina como comprometidas.
+Apague as skills da campanha das pastas de configuração dos agentes, como as do Claude e do Cursor.
+E a "J Frog" recomenda reinstalar o Windows.
+Para o dia a dia, um guia publicado no "Tab News" resume a checagem.
+Não confiar no ranking, conferir quem publicou, ler o SKILL ponto M D inteiro e desconfiar de qualquer ordem para rodar um "setup" na primeira execução.
+O autor sugere testar skills novas com a aprovação de comandos ligada, para ver o comando exato antes que ele rode.
+As fontes deste bloco são a "J Frog Security Research", a "Safe Dep" e um guia no "Tab News".
+Terceira história: a Cloudflare passa a somar limites de requisição entre mais de trezentos e quarenta data centers.
+E só replica um contador quando ele aparece num segundo lugar.
+Primeiro, o problema. Até agora, cada regra de rate limiting da Cloudflare contava requisições dentro de cada data center.
+A empresa dá um exemplo no anúncio desta segunda, dia vinte e um.
+Com um limite de dez requisições a cada dez segundos, seis vindas de São Francisco e seis de Londres passam todas, porque nenhum dos dois lugares chegou a dez.
+Com limite por I P isso quase não acontece, porque o tráfego de um I P costuma cair sempre no mesmo data center.
+O furo aparece quando a chave do limite é uma chave de [EY1 P IY1 AY1] ou um I D de sessão, que podem ser usados de qualquer lugar do mundo ao mesmo tempo.
+Como fica agora? Cada data center continua contando o que entra nele.
+Um sistema em camadas junta essas contagens num total global, e todos os data centers passam a decidir com base nele.
+A contagem é assíncrona. A requisição é avaliada com o último total disponível, sem esperar uma ida e volta entre continentes.
+Por isso, a Cloudflare avisa que o total pode atrasar um pouco em picos bruscos.
+Para cobrir esse atraso, cada data center mantém também o próprio limite local, que pode barrar antes de o total global se atualizar.
+E se a coordenação atrasar ou cair, as regras voltam ao modo antigo, por data center.
+Na conta da empresa, a proteção nunca fica mais fraca do que era antes.
+Agora, o truque para não replicar tudo.
+A Cloudflare tem dezenas de bilhões de contadores ativos, e mandar todos para o mundo inteiro seria caro.
+Ela mediu que cerca de noventa e nove porcento deles só são incrementados em um único data center.
+Então, um serviço recebe só pequenos hashes das chaves.
+Quando o mesmo hash aparece vindo de um segundo lugar, aquele contador é "promovido" e passa a ser replicado.
+Se dois hashes colidirem, o custo é só replicar um contador a mais.
+Quando uma camada não dá conta do volume, ela segura o envio da camada de baixo, o que se chama de "back pressure".
+Quem pode usar? Por enquanto é acesso antecipado, dentro do "Advanced Rate Limiting", liberado pelo time de contas.
+Vale para todas as características, menos o I P de origem e o identificador de visitante único.
+Antes da disponibilidade geral, a empresa ainda quer lidar com chaves de altíssima variedade, como I Ds de sessão e chaves de [EY1 P IY1 AY1].
+E quer encurtar o tempo de propagação.
+A lição serve além da Cloudflare: antes de pagar por coordenação global, meça quanto do seu estado é de fato compartilhado.
+E garanta que o modo degradado, quando a coordenação falha, não fique pior do que o sistema sem ela.
+A fonte deste bloco é o blog da Cloudflare.
+Quarta história: no "Tab News", um dev mostra como a conciliação que deveria destravar pagamentos via Pix pode disputar com o webhook e devolver a cobrança para "pendente".
+O cenário é este. O cliente paga a assinatura por Pix, o dinheiro sai da conta, o gateway confirma, e a aplicação continua mostrando a cobrança como pendente.
+O cliente manda o comprovante para o suporte.
+É assim que abre o texto publicado na madrugada desta terça, dia vinte e dois.
+O autor é um dev que desenvolve uma plataforma de orquestração de pagamentos para empresas de software por assinatura.
+Antes, um conceito: webhook e conciliação.
+Webhook é a chamada que o gateway faz para a sua aplicação avisando que algo mudou, como "pagamento aprovado".
+Conciliação é o caminho inverso.
+É um processo agendado que pergunta ao gateway o estado das cobranças e corrige o que estiver diferente no seu banco.
+Por que o webhook sozinho não basta?
+O autor lista falhas comuns: o endpoint fora do ar, um evento que chega mas não é gravado, um erro interno no processamento, eventos fora de ordem.
+As novas tentativas do gateway ajudam, mas não resolvem tudo.
+E responder com o código H T T P duzentos só confirma que a requisição chegou, não que o pagamento foi registrado.
+Agora, a corrida. O conciliador consulta o gateway e recebe "pendente".
+Enquanto ele processa essa resposta, o pagamento é aprovado, o webhook chega e grava "aprovado" no banco.
+Aí o conciliador termina e grava o "pendente" que tinha lido.
+O mecanismo criado para corrigir a inconsistência acabou de criar uma.
+O que não resolve? A saída óbvia seria uma hierarquia de estados, em que "aprovado" vale mais que "pendente" e nunca volta atrás.
+O autor mostra o limite disso: estornos parciais, disputas revertidas e novas tentativas de pagamento não seguem uma linha reta.
+E a hora em que você recebeu uma informação não diz em que ordem as mudanças aconteceram no gateway.
+Ele propõe quatro caminhos. Primeiro, transições válidas por tipo de operação, em vez de uma escala única de prioridade.
+Essas transições são verificadas de forma atômica, para que dois processos não decidam ao mesmo tempo com base no mesmo estado velho.
+Segundo, um caminho só para aplicar mudanças.
+Webhook e conciliação descobrem o estado de formas diferentes, mas passam pela mesma normalização, pela mesma validação de transição e pela mesma gravação.
+Assim, um pagamento recuperado pela conciliação também libera o acesso do cliente, como faria o webhook.
+Terceiro, gravar uma referência interna antes de chamar o gateway.
+Se a conexão cair depois que a cobrança foi criada lá, dá para reencontrá-la.
+Casar pagamentos só pelo valor e pelo horário é arriscado, porque dois clientes podem pagar o mesmo valor quase juntos.
+Quarto, nem toda divergência deve ser corrigida sozinha.
+No exemplo dele, o banco espera noventa e nove reais e noventa centavos, e o gateway aprovou quarenta e nove reais e noventa centavos.
+Marcar como aprovado criaria outro problema.
+O caso vai para investigação, com registro de quando e por que a divergência foi achada.
+O autor ainda separa duas coisas que costumam se misturar.
+Conciliar o estado do pagamento, e conciliar o dinheiro que o provedor de fato liquidou.
+Um pagamento aprovado não quer dizer que o valor já está disponível.
+Isso conversa com a história da Cloudflare.
+Nos dois casos, o estado vive em mais de um lugar e as atualizações chegam em momentos diferentes.
+As respostas também se parecem: regras explícitas para decidir qual informação vale, em vez de "quem grava por último ganha".
+E um modo de falha que não piora o que já existia.
+A fonte deste bloco é o post no "Tab News".
+Agora, os destaques rápidos para hoje.
+Primeiro destaque: editores de I A derivados do V S Code ainda não têm a correção de uma falha que executa código só de abrir uma pasta.
+Pesquisadores da "Pluto Security" detalharam na segunda, dia vinte e um, a C V E 2026, setenta zero zero nove quatro.
+Ela está no depurador de JavaScript embutido no V S Code.
+Um repositório podia escolher um programa para o editor rodar ao abrir a pasta, sem passar pelo Modo Restrito.
+E o Modo Restrito existe justamente para abrir código desconhecido com segurança.
+A Microsoft corrigiu no V S Code um ponto cento e quarenta e cinco ponto três, em dez de novembro.
+Segundo a "Pluto", o "Devin Desktop" corrigiu em oito de dezembro.
+Mas o "Antigravity", do Google, o "Positron", da Posit, e o "Grok Build" seguiam vulneráveis nos testes feitos entre o fim de novembro e meados de dezembro.
+Os pesquisadores dizem ter achado um exploit pronto para uso.
+Nas palavras deles, isso aumenta a chance de exploração real, sem confirmá-la.
+Para saber em que versão do V S Code o seu editor se baseia, abra o arquivo product ponto JSON dele.
+Até a correção, leia repositórios desconhecidos no navegador ou numa V M descartável.
+A fonte é a "Pluto Security".
+Segundo destaque: o Open W R T vinte e cinco ponto doze ponto sete fecha uma falha crítica.
+Ela deixa qualquer um com acesso à interface web rodar comandos como root.
+A falha está no servidor web que serve o painel de administração do roteador, e não exige login.
+A versão, lançada na segunda, dia vinte e um, também corrige falhas em outros componentes ligados por padrão, como o D N S masq e o "Busy Box".
+O firewall padrão do Open W R T bloqueia o painel vindo da internet.
+Por isso, segundo a L W N, o risco imediato vem de quem já está na rede local ou em outra rede liberada para acessar o painel.
+O projeto recomenda fortemente atualizar.
+As fontes são as notas de versão do Open W R T e a L W N.
+Terceiro destaque: a Apple corrige no i O S vinte e sete ponto três ponto um uma falha que pode ter sido explorada contra alvos específicos.
+A falha, C V E 2026, catorze cinco quatro cinco nove, está no componente de backup do aparelho.
+Processar um arquivo de banco de dados [EH1 S] [K Y UW1] [EH1 L] Lite malicioso podia levar à execução de código.
+A Apple diz estar ciente de um relato de que a falha "pode ter sido explorada num ataque extremamente sofisticado" contra pessoas específicas.
+Isso em versões anteriores ao i O S vinte e sete ponto três.
+O crédito vai para Maddie Stone, da OpenAI, e Bill Marczak, do Citizen Lab.
+A mesma atualização vale para o iPhone onze em diante e vários iPads.
+Ela corrige ainda uma falha de validação de certificado no Boring S S L, que deixava um atacante na rede interceptar tráfego.
+Entre os créditos estão o "Codex Security", da OpenAI, e um pesquisador da Anthropic.
+A fonte deste destaque é a Apple.
+Quarto destaque: o "Keycloak" vinte e seis ponto oito ponto quatro traz dezoito correções de segurança.
+Entre elas, falhas que deixavam logins pularem o segundo fator.
+A versão saiu na segunda, dia vinte e um, quase uma semana depois do vinte e seis ponto oito ponto três.
+Aquela versão corrigiu a falha crítica de login por provedor externo que contamos ontem.
+Uma das novas correções trata um fluxo de código de uso único, escolhido por política, que aceitava uma sessão autenticada só com senha.
+Outra fecha um jeito de pular ações pendentes, como cadastrar o app de código de uso único.
+Bastava uma requisição POST direta, sem o código da sessão.
+As notas não trazem a gravidade de cada item.
+Há também correções de redirecionamento aberto, de tokens emitidos para usuários desativados e de bibliotecas do servidor web "Undertow".
+Quem hospeda o próprio "Keycloak" com autenticação em múltiplos fatores deve programar a atualização.
+A fonte são as notas de versão do "Keycloak".
+Quinto destaque: o Git dois ponto noventa e oito sai com uma checagem de conectividade mais leve.
+Ela gastou de sessenta e oito a noventa e oito porcento menos C P U nos monorepos do "Git Hub".
+A versão final saiu na segunda, dia vinte e um.
+Antes dela, acompanhamos as versões candidatas em primeiro de dezembro e em dezenove de dezembro.
+Depois de cada fetch ou push, o Git confere se todos os objetos apontados pelo histórico recebido estão presentes no repositório.
+Com a checagem de conectividade em modo automático, ele passa a conferir só o que mudou, para até mil commits recebidos.
+Segundo o blog do "Git Hub", em onze monorepos grandes da empresa a C P U dessa checagem caiu de sessenta e oito a noventa e oito porcento.
+E o percentil noventa e cinco do tempo de checagem caiu de cento e quarenta e sete para cinquenta e oito milissegundos.
+A versão também passa a ler sozinha o arquivo que esconde commits de formatação do git blame.
+E corrige um bug no formato "ref table", em que uma queda do sistema podia fazer o Git achar que o repositório não tinha referências.
+O próximo passo é o dois ponto noventa e nove.
+Depois vêm, juntos, o Git três ponto zero e o dois ponto noventa e nove ponto um, que traz as correções sem mudar os padrões.
+A fonte é o blog do "Git Hub".
+Sexto destaque: o Linux sete ponto cinco vai criar e abrir um diretório numa única chamada, para fechar uma brecha de corrida.
+Hoje, um programa cria o diretório e só depois o abre para ajustar dono e permissões.
+No intervalo, outro processo pode trocar o diretório por outra coisa.
+O mantenedor Christian Brauner diz no pedido de inclusão que já viu ataques assim.
+Com a chamada open e três flags juntas, a de criar, a de diretório e a de exclusividade, o kernel cria o diretório e devolve o descritor dele de uma vez.
+Sem a flag de exclusividade, a chamada falha.
+Alguns sistemas de arquivos ainda não suportam e devolvem erro.
+É o caso dos que implementam a operação "atomic open", que precisariam de extensões de protocolo para criar diretórios.
+Segundo a "Phoronix", a mudança já entrou no código do Linux sete ponto cinco, previsto para fevereiro.
+As fontes são o pedido de inclusão no kernel e a "Phoronix".
+Sétimo e último destaque: a Moonshot lança o Kimi K três ponto dois Flash, modelo rápido para subagentes.
+E promete os pesos abertos "nas próximas semanas".
+É o primeiro modelo Flash da empresa, com contexto de um milhão de tokens e entrada de imagem e vídeo.
+A ideia, segundo a Moonshot, é que o K três ponto um Pro planeje e coordene.
+Enquanto isso, vários K três ponto dois Flash exploram o código, implementam e testam em paralelo.
+O modelo já está no site do Kimi, no app e no "Kimi Code".
+A [EY1 P IY1 AY1] ainda não tem data.
+Os preços anunciados são de trinta centavos de dólar por milhão de tokens de entrada e um dólar e vinte centavos de saída.
+A fonte é o blog da Moonshot.
+A empresa não informou o tamanho do modelo nem a licença dos pesos.
+E admite que ele tende a explicar demais e pode mexer em arquivos fora da tarefa.
