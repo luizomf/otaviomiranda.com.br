@@ -5,13 +5,13 @@
  * O QUE FAZ:
  *   Link (ancora <a>) em formato de "pilula" com borda animada.
  *   Envolve o <a> dentro de <ColorfulBorder>, herdando o efeito
- *   de glow. Props: href (destino), containerClass (classe para o
- *   wrapper externo) e linkClass (classe para o proprio <a>).
- *   Atributos extras do <a> sao propagados via spread (...linkProps).
+ *   de glow. O link ocupa a pilula inteira; quem usa define a largura
+ *   pelo elemento em volta. Props: href (destino) e bold (texto em
+ *   negrito). Atributos extras do <a> sao propagados via spread
+ *   (...linkProps).
  *
  * USADO EM:
  *   - src/components/Hero.astro
- *   - src/components/Courses.astro
  *   - src/components/RecentPosts.astro
  *   - src/pages/blog/[page].astro
  *   - src/pages/contacts.astro
@@ -20,8 +20,8 @@
  *   - <slot /> e delegado para ColorfulBorder: o conteudo filho
  *     passado a PillLink acaba dentro do <slot /> de ColorfulBorder,
  *     demonstrando composicao de componentes em cadeia.
- *   - class:list={['link', linkClass]} concatena classes de forma
- *     segura, ignorando strings vazias.
+ *   - class:list={['link', { bold }]} aplica a classe `bold` so quando a
+ *     prop e verdadeira.
  *   - O <style> scoped garante que a.link.link (especificidade
  *     aumentada) nao vaze para outros <a> da pagina.
  *   - Tipagem via Omit<astroHTML.JSX.AnchorHTMLAttributes, 'class'>
@@ -32,30 +32,30 @@ import ColorfulBorder from './ColorfulBorder.astro';
 
 type Props = Omit<astroHTML.JSX.AnchorHTMLAttributes, 'class'> & {
   href: string;
-  containerClass?: string;
-  linkClass?: string;
+  bold?: boolean;
 };
 
-const {
-  href,
-  containerClass = '',
-  linkClass = '',
-  ...linkProps
-} = Astro.props as Props;
+const { href, bold = false, ...linkProps } = Astro.props as Props;
 ---
 
-<ColorfulBorder class={containerClass}>
-  <a href={href} class:list={['link', linkClass]} {...linkProps}> <slot /></a>
+<ColorfulBorder>
+  <a href={href} class:list={['link', { bold }]} {...linkProps}> <slot /></a>
 </ColorfulBorder>
 
 <style>
   /* I'm sorry designers =) */
   a.link.link.link {
+    width: 100%;
     text-decoration: none;
+    white-space: nowrap;
     color: var(--color-text-inverse);
 
     &:hover {
       color: var(--color-text-inverse);
     }
+  }
+
+  .bold {
+    font-weight: 700;
   }
 </style>

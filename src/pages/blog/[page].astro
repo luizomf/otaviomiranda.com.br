@@ -118,13 +118,7 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
         <div class='blog-pagination-side blog-pagination-side--prev'>
           {
             page.url.prev && (
-              <PillLink
-                href={page.url.prev}
-                containerClass='blog-pagination-control'
-                linkClass='blog-pagination-link'
-              >
-                ◀ Anterior
-              </PillLink>
+              <PillLink href={page.url.prev}>◀ Anterior</PillLink>
             )
           }
         </div>
@@ -134,17 +128,7 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
         </span>
 
         <div class='blog-pagination-side blog-pagination-side--next'>
-          {
-            page.url.next && (
-              <PillLink
-                href={page.url.next}
-                containerClass='blog-pagination-control'
-                linkClass='blog-pagination-link'
-              >
-                Próxima ▶
-              </PillLink>
-            )
-          }
+          {page.url.next && <PillLink href={page.url.next}>Próxima ▶</PillLink>}
         </div>
       </div>
     </article>
@@ -224,22 +208,6 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
     justify-content: flex-end;
   }
 
-  .blog-pagination-control {
-    flex: 0 0 auto;
-    min-width: var(--layout-control-min-width);
-    max-width: 100%;
-  }
-
-  .blog-pagination-side :global(.blog-pagination-link) {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    font-size: var(--font-size-text-300);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
   .blog-pagination-current {
     --clr: var(--color-text-soft);
 
@@ -268,11 +236,6 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
       justify-self: flex-start;
       width: 100%;
       text-align: center;
-    }
-
-    .blog-pagination-control {
-      min-width: 0;
-      width: 100%;
     }
   }
 </style>

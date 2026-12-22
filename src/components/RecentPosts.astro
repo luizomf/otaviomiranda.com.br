@@ -56,13 +56,7 @@ const recentPosts: CollectionEntry<'posts'>[] = posts.slice(0, 10);
   </ul>
 
   <div class='blog-all-posts'>
-    <PillLink
-      href='/blog/1/'
-      containerClass='blog-all-posts-control'
-      linkClass='blog-all-posts-link'
-    >
-      Ver todos os posts
-    </PillLink>
+    <PillLink href='/blog/1/' bold>Ver todos os posts</PillLink>
   </div>
 </Section>
 
@@ -81,28 +75,5 @@ const recentPosts: CollectionEntry<'posts'>[] = posts.slice(0, 10);
     justify-content: center;
     max-width: 72ch;
     margin-inline: auto;
-  }
-
-  .blog-all-posts-control {
-    flex: 0 0 auto;
-    min-width: 24rem;
-    max-width: 100%;
-  }
-
-  .blog-all-posts :global(.blog-all-posts-link) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    text-decoration: none;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 540px) {
-    .blog-all-posts-control {
-      min-width: 0;
-      width: 100%;
-    }
   }
 </style>

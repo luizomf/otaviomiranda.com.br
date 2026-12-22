@@ -55,10 +55,10 @@ and deploys again. Its working files live in the ignored `run_dir/`.
   `<style>` block. Only truly global/cross-component CSS goes in `global.css`.
 - **`:global()` for parent-context selectors** (e.g.
   `:global(.section-dark) li`).
-- **`containerClass` vs `linkClass` in PillLink:** `containerClass` lands on
-  ColorfulBorder's root div (gets page scope ✓). `linkClass` lands on the inner
-  `<a>` (only has PillLink scope) — parent pages must use
-  `.wrapper :global(.linkClass)` to style it.
+- **A class passed to a child component doesn't bring the page's scope.** Astro
+  hands the scope id over as a separate prop, so the page's scoped rule matches
+  only where the child spreads its rest props. Give the component a prop, or
+  style a wrapper the page renders. `PillLink` fills whatever wraps it.
 - **Dark mode:** `data-theme="dark"` on `.article-section` elements. Scoped to
   post/blog/contacts pages only. Toggle saves to `localStorage`.
 - **`SectionHeader` owns its styles.** Rich text for the description goes in its

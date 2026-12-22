@@ -46,26 +46,17 @@ import SectionHeader from '../components/SectionHeader.astro';
     <ul class='contacts-list'>
       {
         CONTACT_LINKS.map(link => (
-          <li class='contacts-item'>
-            {link.external ? (
-              <PillLink
-                href={link.href}
-                target='_blank'
-                rel='noopener noreferrer'
-                containerClass='contacts-control'
-                linkClass='contacts-link'
-              >
-                {link.label} ↗
-              </PillLink>
-            ) : (
-              <PillLink
-                href={link.href}
-                containerClass='contacts-control'
-                linkClass='contacts-link'
-              >
-                {link.label}
-              </PillLink>
-            )}
+          <li>
+            <PillLink
+              href={link.href}
+              bold
+              {...(link.external && {
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              })}
+            >
+              {link.external ? `${link.label} ↗` : link.label}
+            </PillLink>
           </li>
         ))
       }
@@ -84,17 +75,6 @@ import SectionHeader from '../components/SectionHeader.astro';
     gap: var(--space-500);
     margin: 0 auto;
     padding-bottom: 15rem;
-  }
-
-  .contacts-control {
-    width: 100%;
-  }
-
-  .contacts-item :global(.contacts-link) {
-    width: 100%;
-    justify-content: center;
-    text-decoration: none;
-    font-weight: 700;
   }
 
   @media (max-width: 640px) {
