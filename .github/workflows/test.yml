@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: lint
+        run: npm run lint
+
       - name: test:search
         run: npm run test:search
 

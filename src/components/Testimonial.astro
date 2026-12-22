@@ -131,7 +131,8 @@ const { slug, author, role, text, proofLabel = 'Ver' } = Astro.props as Props;
     color: var(--color-text-quiet-on-dark);
     text-decoration: none;
     width: fit-content;
-    border-bottom: var(--border-width-100) dashed var(--color-border-muted-on-dark);
+    border-bottom: var(--border-width-100) dashed
+      var(--color-border-muted-on-dark);
     transition:
       color var(--motion-timing-quick-gentle),
       border-color var(--motion-timing-quick-gentle);
