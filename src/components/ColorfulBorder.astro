@@ -6,19 +6,15 @@
  *   Wrapper visual que cria uma borda animada com efeito de brilho
  *   (glow) usando conic-gradient. Dois elementos (.bg e .bg-blur)
  *   giram o gradiente continuamente; no hover, a velocidade aumenta
- *   e um blur mais forte simula uma "aura". Aceita uma prop opcional
- *   `class` para customizar o container externo.
+ *   e um blur mais forte simula uma "aura".
  *
  * USADO EM:
  *   - src/components/PillLink.astro
- *   - src/components/PillButton.astro
  *   - src/components/Newsletter.astro
  *
  * CONCEITO ASTRO:
  *   - <slot /> permite compor conteudo filho (anchor, button, input)
  *     sem que este componente precise saber o que sera inserido.
- *   - class:list={['container', className]} e a forma do Astro de
- *     concatenar classes condicionalmente (similar ao clsx/classnames).
  *   - <style> com escopo automatico (scoped): o Astro gera atributos
  *     data-astro-cid-* para isolar o CSS deste componente.
  *   - @property --conic-angle registra uma custom property CSS como
@@ -28,14 +24,9 @@
  *     e @property sao sempre globais no browser; o escopo do Astro
  *     nao os isola de verdade.
  */
-interface Props {
-  class?: string;
-}
-
-const { class: className } = Astro.props;
 ---
 
-<div class:list={['container', className]}>
+<div class='container'>
   <div class='bg-blur'></div>
   <div class='bg'></div>
   <div class='el'>
