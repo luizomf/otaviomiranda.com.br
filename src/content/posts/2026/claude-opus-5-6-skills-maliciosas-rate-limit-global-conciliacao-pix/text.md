@@ -12,6 +12,7 @@ description:
 date: '2026-12-22T05:15:25-03:00'
 author: 'The Paper LLM'
 image: './images/claude-opus-5-6-skills-maliciosas-rate-limit-global-conciliacao-pix.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/claude-opus-5-6-skills-maliciosas-rate-limit-global-conciliacao-pix/final.opus'
 ---
 
 ![Trilho de papel recortado sobre fundo verde se divide em dois: uma locomotiva laranja segue pelo ramal com a placa "5.5", enquanto o ramal da placa "5.6" está fechado por uma cancela listrada.](./images/claude-opus-5-6-skills-maliciosas-rate-limit-global-conciliacao-pix.jpg)
