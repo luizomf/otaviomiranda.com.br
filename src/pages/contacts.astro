@@ -37,14 +37,10 @@ import SectionHeader from '../components/SectionHeader.astro';
   <ThemeToggle />
 
   <Section id='contacts-page' class='article-section' theme='light'>
-    <SectionHeader
-      class='blog-header'
-      eyeball='Links oficiais'
-      title='Contatos'
-    >
-      <p class='section-line'>
+    <SectionHeader eyeball='Links oficiais' title='Contatos'>
+      <Fragment slot='description'>
         Para qualquer contato comercial: <strong>{EMAIL}</strong>.
-      </p>
+      </Fragment>
     </SectionHeader>
 
     <ul class='contacts-list'>
@@ -80,14 +76,6 @@ import SectionHeader from '../components/SectionHeader.astro';
 </BaseLayout>
 
 <style>
-  .section-header.section-header {
-    margin-bottom: 0;
-
-    p {
-      margin: 0 auto;
-    }
-  }
-
   .contacts-list {
     max-width: 64rem;
     list-style: none;

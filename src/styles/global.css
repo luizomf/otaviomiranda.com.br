@@ -842,72 +842,15 @@ svg {
 }
 
 /* ===============================
-   DESIGN SYSTEM: Section Header + Blog
+   Blog Wrapper
 ================================ */
 /*
  * What this does:
- *   Defines the shared section-header system and blog wrapper styles:
- *   - `.section-header`: centered flex wrapper for section titles
- *   - `.section-eyeball`: small uppercase label above the title
- *   - `.section-line`: subtitle/description with a readable max width
- *   - `.section-title`: large heading with tighter tracking
- *   - `.section-blog`: the vertical wrapper around blog listings
- *
- *   `.section-dark` variants adjust these colors for dark backgrounds.
+ *   `.section-blog` is the vertical wrapper around blog listings and posts.
  *
  * Why this is global:
- *   These classes are reused across the home page, blog archive, contacts, and
- *   likely future pages. They are the shared section-heading design system.
+ *   The home page, the archive and the posts pass it to `Section`.
  */
-
-.section-header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: clamp(var(--space-1100), 8vw, var(--space-1600)) 0;
-  padding-top: clamp(var(--space-1200), 8vw, var(--space-1700));
-  max-width: 80ch;
-  margin: 0 auto;
-  margin-bottom: clamp(var(--space-1300), 8vw, var(--space-1800));
-
-  p {
-    margin: 0;
-  }
-}
-
-.section-eyeball {
-  font-size: var(--font-size-label);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 400;
-  margin-bottom: var(--space-200);
-}
-
-.section-dark .section-eyeball {
-  color: var(--color-text-muted-on-dark);
-}
-
-.section-line {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-section-line);
-  max-width: 60ch;
-  margin: 0 auto;
-}
-
-.section-dark .section-line {
-  color: var(--color-text-muted-on-dark);
-}
-
-.section-title {
-  font-size: var(--font-size-heading-600);
-  margin: var(--space-600) auto;
-  line-height: var(--line-height-100);
-  letter-spacing: 0;
-  font-weight: 700;
-}
 
 .section-blog {
   margin: 0 auto;
@@ -1092,16 +1035,6 @@ body:has(.article-section[data-theme='dark']) {
     html[data-theme='dark'] .article-section
   )
   footer.nav,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .section-line,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .section-eyeball,
 :is(
     .article-section[data-theme='dark'],
     html[data-theme='dark'] .article-section

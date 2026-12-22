@@ -61,9 +61,8 @@ and deploys again. Its working files live in the ignored `run_dir/`.
   `.wrapper :global(.linkClass)` to style it.
 - **Dark mode:** `data-theme="dark"` on `.article-section` elements. Scoped to
   post/blog/contacts pages only. Toggle saves to `localStorage`.
-- **SectionHeader classes stay global** (`.section-header`, `.section-eyeball`,
-  `.section-title`, `.section-line`) because `.section-line` is used as slotted
-  content in contacts.astro and scoped styles wouldn't reach it.
+- **`SectionHeader` owns its styles.** Rich text for the description goes in its
+  `description` slot; anything else goes in the default slot.
 
 ## Conventions
 

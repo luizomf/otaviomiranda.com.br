@@ -4,8 +4,9 @@
  *
  * O QUE FAZ:
  *   Renderiza o cabecalho padrao de uma secao com o pattern: eyeball (texto
- *   pequeno acima), titulo principal e descricao opcional. Tambem aceita
- *   conteudo extra via <slot /> abaixo da descricao.
+ *   pequeno acima), titulo principal e descricao opcional. A descricao vem
+ *   da prop `description` (texto) ou do slot "description" (HTML). Conteudo
+ *   extra entra via <slot /> abaixo dela.
  *
  * USADO EM:
  *   - Courses.astro, Testimonials.astro, Newsletter.astro, RecentPosts.astro
@@ -14,10 +15,11 @@
  * CONCEITO ASTRO:
  *   - Props tipadas com "interface Props": define o contrato de dados do
  *     componente. O Astro valida os tipos em tempo de build.
- *   - Astro.props: desestruturado aqui para extrair eyeball, title, description
- *     e class (renomeada para className, pois "class" e palavra reservada em JS).
- *   - Renderizacao condicional: {description && <p>...} — JSX-like, so renderiza
- *     o <p> se description for truthy. Isso e avaliado no servidor (build time).
+ *   - Astro.props: desestruturado aqui para extrair eyeball, title e description.
+ *   - Renderizacao condicional: {hasDescription && <p>...} — JSX-like, so
+ *     renderiza o <p> quando ha descricao. Isso e avaliado no servidor (build).
+ *   - Slot nomeado com fallback: <slot name='description'>{description}</slot>
+ *     usa a prop quando o pai nao preenche o slot.
  *   - <slot />: permite que o componente pai injete conteudo adicional dentro
  *     do <header>, apos o titulo e descricao.
  */
@@ -25,18 +27,70 @@ interface Props {
   eyeball: string;
   title: string;
   description?: string;
-  class?: string;
 }
 
-const { eyeball, title, description, class: className } = Astro.props;
+const { eyeball, title, description } = Astro.props;
+const hasDescription = description || Astro.slots.has('description');
 ---
 
-<header class:list={['section-header', className]}>
+<header class='section-header'>
   <p class='section-eyeball'>{eyeball}</p>
 
   <h2 class='section-title'>{title}</h2>
 
-  {description && <p class='section-line'>{description}</p>}
+  {
+    hasDescription && (
+      <p class='section-line'>
+        <slot name='description'>{description}</slot>
+      </p>
+    )
+  }
 
   <slot />
 </header>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: clamp(var(--space-1100), 8vw, var(--space-1600)) 0;
+    padding-top: clamp(var(--space-1200), 8vw, var(--space-1700));
+    max-width: 80ch;
+    margin: 0 auto;
+    margin-bottom: clamp(var(--space-1300), 8vw, var(--space-1800));
+  }
+
+  .section-eyeball {
+    font-size: var(--font-size-label);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+  }
+
+  .section-line {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-section-line);
+    max-width: 60ch;
+  }
+
+  .section-title {
+    font-size: var(--font-size-heading-600);
+    margin: var(--space-600) auto;
+    line-height: var(--line-height-100);
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+
+  :global(.section-dark) :is(.section-eyeball, .section-line) {
+    color: var(--color-text-muted-on-dark);
+  }
+
+  :global(html[data-theme='dark'] .article-section)
+    :is(.section-eyeball, .section-line) {
+    color: var(--color-text-on-dark);
+  }
+</style>
