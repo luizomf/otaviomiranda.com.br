@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  comparePostsByDateDesc,
+  getEntryDateLabel,
+  getEntryDateTimeAttr,
+  getEntrySortDate,
+} from '../src/utils/post-date.ts';
+import { getEntryHref, getEntrySlugPath } from '../src/utils/post-path.ts';
+
+const post = (id, date) => ({ id, data: { date } });
+
+test('post URLs drop the content file name', () => {
+  assert.equal(getEntrySlugPath(post('2026/my-post/text')), '2026/my-post');
+  assert.equal(getEntrySlugPath(post('2018/old-post/texto')), '2018/old-post');
+  assert.equal(getEntryHref(post('2026/my-post/text')), '/2026/my-post/');
+});
+
+test('post URLs keep "text" anywhere but the end', () => {
+  assert.equal(
+    getEntrySlugPath(post('2026/text/plain-text')),
+    '2026/text/plain-text',
+  );
+});
+
+test('dates are shown in São Paulo time, whatever the build machine uses', () => {
+  const lateEvening = post('2026/a/text', new Date('2026-03-02T01:30:00Z'));
+
+  assert.equal(getEntryDateLabel(lateEvening), '01/03/2026');
+  assert.equal(getEntryDateTimeAttr(lateEvening), '2026-03-02T01:30:00.000Z');
+});
+
+test('a post without a valid date falls back to the year in its path', () => {
+  const undated = post('2018/a/text', new Date('nope'));
+
+  assert.equal(getEntryDateLabel(undated), '2018');
+  assert.equal(getEntryDateTimeAttr(undated), '2018-01-01T00:00:00.000Z');
+});
+
+test('a post without date or year sorts last and shows no date', () => {
+  const unknown = post('drafts/a/text');
+
+  assert.equal(getEntrySortDate(unknown).getTime(), 0);
+  assert.equal(getEntryDateLabel(unknown), undefined);
+  assert.equal(getEntryDateTimeAttr(unknown), undefined);
+});
+
+test('posts sort newest first, ties broken by path', () => {
+  const sameDay = new Date('2026-01-02T12:00:00Z');
+  const posts = [
+    post('2025/old/text', new Date('2025-01-01T12:00:00Z')),
+    post('2026/a/text', sameDay),
+    post('2026/b/text', sameDay),
+  ];
+
+  assert.deepEqual(
+    posts.sort(comparePostsByDateDesc).map(({ id }) => id),
+    ['2026/b/text', '2026/a/text', '2025/old/text'],
+  );
+});

@@ -12,8 +12,11 @@ Personal site and blog. Astro SSG, deployed to GitHub Pages by
 - `npm run build`: search-index, CSS-token and social-meta checks around
   `astro check` and the build.
 - `npm run lint`: `astro check` plus Prettier (`npm run lint:fix` rewrites).
-- `npm run test:search`, `test:fonts`, `test:css-tokens`, `test:rss`; CI
-  (`test.yml`) runs these plus `test:editor` on every PR and push to `main`.
+- `npm run test:search`, `test:fonts`, `test:css-tokens`, `test:rss`,
+  `test:utils`, and `test:pages` after a build; CI (`test.yml`) runs these, the
+  build and `test:editor` on every PR and push to `main`.
+- `npm run visual-diff -- <before-dist> <after-dist>`: any CSS change that isn't
+  meant to change the look proves it here (README).
 - `npm run test:editor`: Playwright against a running dev server (README).
 
 ## Key paths
