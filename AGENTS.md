@@ -59,8 +59,10 @@ and deploys again. Its working files live in the ignored `run_dir/`.
   hands the scope id over as a separate prop, so the page's scoped rule matches
   only where the child spreads its rest props. Give the component a prop, or
   style a wrapper the page renders. `PillLink` fills whatever wraps it.
-- **Dark mode:** `data-theme="dark"` on `.article-section` elements. Scoped to
-  post/blog/contacts pages only. Toggle saves to `localStorage`.
+- **Dark mode:** `html[data-theme='dark']` gives every `.article-section` a dark
+  `color-scheme`; components inside write `light-dark(light, dark)` colors in
+  their own styles, so `global.css` lists no component. The build compiles
+  `light-dark()` for older browsers. The toggle saves to `localStorage`.
 - **`SectionHeader` owns its styles.** Rich text for the description goes in its
   `description` slot; anything else goes in the default slot.
 

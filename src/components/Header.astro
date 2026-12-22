@@ -64,8 +64,7 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 </script>
 
 <style>
-  nav.nav,
-  footer.nav {
+  nav.nav {
     width: 100%;
     max-width: var(--layout-content-max-width);
     margin: 0 auto;
@@ -77,17 +76,23 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
     font-size: var(--font-size-text-200);
     line-height: var(--line-height-300);
-    color: var(--color-text-muted);
+    color: light-dark(var(--color-text-muted), var(--color-text-on-dark));
     gap: clamp(var(--space-500), 5vw, var(--space-1100));
 
     a {
       text-decoration: none;
-      color: var(--color-link-subtle);
+      color: light-dark(
+        var(--color-link-subtle),
+        var(--color-link-strong-on-dark)
+      );
       white-space: nowrap;
 
       &:hover {
         text-decoration: underline;
-        color: var(--color-link-hover);
+        color: light-dark(
+          var(--color-link-hover),
+          var(--color-link-strong-on-dark-hover)
+        );
       }
     }
   }
@@ -127,6 +132,7 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
   }
 
   :global(.site-search pagefind-modal-trigger) {
+    color-scheme: inherit; /* Pagefind resets it with `all: initial` */
     display: inline-flex;
     flex: 0 0 3.6rem;
     width: 3.6rem;
@@ -141,7 +147,10 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
     align-items: center !important;
     justify-content: center !important;
     gap: 0 !important;
-    color: var(--color-link-subtle) !important;
+    color: light-dark(
+      var(--color-link-subtle),
+      var(--color-link-strong-on-dark)
+    ) !important;
     background: transparent !important;
     border: 0 !important;
     border-radius: 999px !important;
@@ -150,7 +159,10 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
   }
 
   :global(.site-search .pf-trigger-btn:hover) {
-    color: var(--color-link-hover) !important;
+    color: light-dark(
+      var(--color-link-hover),
+      var(--color-link-strong-on-dark-hover)
+    ) !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -158,28 +170,6 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
   :global(.site-search .pf-trigger-btn:active) {
     background: transparent !important;
-  }
-
-  :global(
-    :is(
-        .article-section[data-theme='dark'],
-        html[data-theme='dark'] .article-section
-      )
-      .site-search
-      .pf-trigger-btn
-  ) {
-    color: var(--color-link-strong-on-dark) !important;
-  }
-
-  :global(
-    :is(
-        .article-section[data-theme='dark'],
-        html[data-theme='dark'] .article-section
-      )
-      .site-search
-      .pf-trigger-btn:hover
-  ) {
-    color: var(--color-link-strong-on-dark-hover) !important;
   }
 
   :global(.site-search .pf-trigger-icon) {
@@ -216,8 +206,7 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
   }
 
   @media (max-width: 540px) {
-    nav.nav,
-    footer.nav {
+    nav.nav {
       gap: var(--space-400);
       justify-content: space-between;
     }
