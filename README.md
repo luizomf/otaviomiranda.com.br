@@ -41,8 +41,9 @@ npm run test:utils # post date and URL helpers
 npm run test:pages # smoke checks on the built pages (build first)
 ```
 
-The `Test` workflow (`.github/workflows/test.yml`) runs every `test:*` script on
-pull requests and pushes to `main`. Add a step there when you add a new one.
+The `Test` workflow (`.github/workflows/test.yml`) runs lint and every `test:*`
+script on pull requests and pushes to `main`. Add a step there when you add a
+new one.
 
 `npm run visual-diff -- <before-dist> <after-dist>` proves that a CSS refactor
 kept the look: it renders two builds in Chrome (phone and desktop, light and
