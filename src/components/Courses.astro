@@ -30,7 +30,7 @@ import { COURSES } from '../config/courses';
 const HOSTINGER_SLUG = 'hostinger';
 ---
 
-<Section id='courses' theme='light' contentClass='section-courses'>
+<Section id='courses' theme='light'>
   <SectionHeader
     eyeball='Escolha sua stack'
     title='Cursos de programação'
@@ -48,7 +48,9 @@ const HOSTINGER_SLUG = 'hostinger';
             title={course.title}
           >
             Além da qualidade da infraestrutura, a Hostinger ainda disponibiliza
-            <strong style='color: var(--color-glow-100)'>+10% de desconto</strong>
+            <strong style='color: var(--color-glow-100)'>
+              +10% de desconto
+            </strong>
             com o cupom
             <strong style='color: var(--color-glow-100)'>OTAVIOMIRANDA</strong>.
           </Course>
@@ -68,16 +70,6 @@ const HOSTINGER_SLUG = 'hostinger';
 </Section>
 
 <style>
-  /*
-Section courses
-*/
-
-  .section-courses {
-    max-width: var(--layout-section-max-width);
-    margin: 0 auto;
-    padding-bottom: var(--space-section-bottom);
-  }
-
   .courses-grid {
     perspective: 1200px;
     transform-origin: center;

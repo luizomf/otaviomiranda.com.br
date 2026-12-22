@@ -4,8 +4,8 @@
  *
  * O QUE FAZ:
  *   Wrapper generico de secao que renderiza <section> + <div class="section-content">.
- *   Aceita props para id, tema (light/dark), e classes extras tanto na <section>
- *   quanto na div interna. Todo conteudo filho e projetado via <slot />.
+ *   Aceita props para id, tema (light/dark), espacamento interno (default/page)
+ *   e classes extras na <section>. Todo conteudo filho e projetado via <slot />.
  *
  * USADO EM:
  *   - Courses.astro, Testimonials.astro, Newsletter.astro, RecentPosts.astro
@@ -24,15 +24,28 @@
 interface Props {
   id?: string;
   theme?: 'light' | 'dark';
+  spacing?: 'default' | 'page';
   class?: string;
-  contentClass?: string;
 }
 
-const { id, theme = 'light', class: className, contentClass } = Astro.props;
+const {
+  id,
+  theme = 'light',
+  spacing = 'default',
+  class: className,
+} = Astro.props;
 ---
 
 <section id={id} class:list={['section', `section-${theme}`, className]}>
-  <div class:list={['section-content', contentClass]}>
+  <div class:list={['section-content', { 'spacing-page': spacing === 'page' }]}>
     <slot />
   </div>
 </section>
+
+<style>
+  /* Less space above, more below: listings and posts. */
+  .spacing-page {
+    padding-top: var(--space-300);
+    padding-bottom: var(--space-section-bottom);
+  }
+</style>
