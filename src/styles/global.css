@@ -385,7 +385,13 @@ p {
 }
 
 hr {
-  border: var(--border-width-100) solid var(--color-border-soft);
+  border: var(--border-width-100) solid;
+  border-color: light-dark(
+      var(--color-border-soft),
+      var(--color-border-dark-strong)
+    )
+    light-dark(var(--color-border-soft), transparent)
+    light-dark(var(--color-border-soft), var(--color-border-dark-soft));
 }
 
 p,
@@ -401,8 +407,11 @@ ol {
 
 blockquote {
   padding: clamp(var(--space-600), 3vw, var(--space-1000));
-  color: var(--color-text);
-  background-color: var(--color-surface-soft);
+  color: light-dark(var(--color-text), var(--color-text-strong-on-dark));
+  background-color: light-dark(
+    var(--color-surface-soft),
+    var(--color-surface-dark-elevated)
+  );
   border-radius: var(--radius-md);
   font-family: var(--font-family-code);
   font-size: var(--font-size-text-400);
@@ -444,14 +453,18 @@ pre code {
 
 :where(p, li, blockquote, figcaption, h1, h2, h3, h4, h5, h6) code {
   padding: 0 var(--space-100);
-  border: var(--border-width-100) solid var(--color-border-soft);
+  border: var(--border-width-100) solid
+    light-dark(var(--color-border-soft), var(--color-border-dark-soft));
   border-radius: var(--radius-300);
   font-family: var(--font-family-code);
   font-size: 0.95em;
   font-variant-ligatures: none;
   font-feature-settings: 'dlig' 0;
-  background-color: var(--color-surface-soft);
-  color: var(--color-text-strong);
+  background-color: light-dark(
+    var(--color-surface-soft),
+    var(--color-surface-dark-elevated)
+  );
+  color: light-dark(var(--color-text-strong), var(--color-text-high-on-dark));
 }
 
 /* ===============================
@@ -746,16 +759,28 @@ svg {
 
   a {
     text-decoration: none;
-    color: var(--color-link-strong);
+    color: light-dark(var(--color-link-strong), var(--color-link-on-dark));
 
     &:hover {
       text-decoration: underline;
-      color: var(--color-link-hover);
+      color: light-dark(
+        var(--color-link-hover),
+        var(--color-link-on-dark-hover)
+      );
     }
   }
 
   h1 {
     margin-top: 0;
+  }
+}
+
+/* In dark, links are underlined until hovered. */
+html[data-theme='dark'] .article a {
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
   }
 }
 
@@ -929,149 +954,38 @@ button:disabled {
 ================================ */
 /*
  * What this does:
- *   Overrides colors when `data-theme="dark"` is active on `.article-section`.
- *   It affects text, background, links, blockquotes, hr, navigation, post
- *   metadata, pagination, and blog-link styling.
+ *   `html[data-theme='dark']` turns every `.article-section` dark: its canvas,
+ *   its text color and, above all, its `color-scheme`. Whatever is inside
+ *   follows by writing its own colors as `light-dark(light, dark)`.
  *
  * Why this is global:
- *   The theme toggle flips `data-theme` at the DOM level, and these selectors
- *   affect elements rendered by multiple different components. Scoped CSS from
- *   a single component would not be able to coordinate all of those children.
+ *   The theme belongs to the page. This block names no component: each one
+ *   keeps its dark colors next to its light ones, in its own styles.
  *
  * Astro note:
- *   Astro supports scoped `<style>` blocks, but site-wide theme overrides need
- *   to live here. The toggle logic runs on the client and updates the DOM.
+ *   BaseLayout sets `data-theme` before the first paint and ThemeToggle flips
+ *   it. The build compiles `light-dark()` for older browsers (`cssTarget` in
+ *   astro.config.mjs), which works only while `:root` declares a color-scheme.
  */
+
+:root {
+  color-scheme: light;
+}
 
 .article-section {
   border-top: var(--border-width-100) solid transparent;
   border-bottom: var(--border-width-100) solid transparent;
 }
 
-:is(
-  .article-section[data-theme='dark'],
-  html[data-theme='dark'] .article-section
-) {
+html[data-theme='dark'] .article-section {
+  color-scheme: dark;
   color: var(--color-text-high-on-dark);
   background-color: var(--color-surface-dark-canvas);
-  color-scheme: dark;
-
-  border-top: var(--border-width-100) solid transparent;
-  border-bottom: var(--border-width-100) solid transparent;
 }
 
 html[data-theme='dark'],
-html[data-theme='dark'] body,
-html:has(.article-section[data-theme='dark']),
-body:has(.article-section[data-theme='dark']) {
+html[data-theme='dark'] body {
   background-color: var(--color-surface-dark-canvas);
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .article
-  a {
-  color: var(--color-link-on-dark);
-  text-decoration: underline;
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .article
-  a:hover {
-  color: var(--color-link-on-dark-hover);
-  text-decoration: none;
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .post-meta {
-  color: var(--color-text-soft-on-dark);
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  blockquote {
-  color: var(--color-text-strong-on-dark);
-  background-color: var(--color-surface-dark-elevated);
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  :where(p, li, blockquote, figcaption, h1, h2, h3, h4, h5, h6)
-  code {
-  color: var(--color-text-high-on-dark);
-  background-color: var(--color-surface-dark-elevated);
-  border-color: var(--color-border-dark-soft);
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  hr {
-  border: var(--border-width-100) solid transparent;
-  border-top: var(--border-width-100) solid var(--color-border-dark-strong);
-  border-bottom: var(--border-width-100) solid var(--color-border-dark-soft);
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  nav.nav,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  footer.nav,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .blog-post-link.blog-post-link,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .blog-post-description,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .blog-post-meta,
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .blog-pagination-current {
-  color: var(--color-text-on-dark);
-
-  a {
-    color: var(--color-link-strong-on-dark);
-
-    &:hover {
-      color: var(--color-link-strong-on-dark-hover);
-    }
-  }
-}
-
-:is(
-    .article-section[data-theme='dark'],
-    html[data-theme='dark'] .article-section
-  )
-  .blog-post-link.blog-post-link {
-  text-decoration: none;
 }
 
 /* ===============================

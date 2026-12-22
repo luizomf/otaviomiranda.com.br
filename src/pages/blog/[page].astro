@@ -159,13 +159,20 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
     display: block;
     font-size: var(--font-size-text-600);
     font-weight: 700;
-    color: var(--color-text-strong);
+    color: light-dark(var(--color-text-strong), var(--color-text-on-dark));
     text-decoration: none;
     padding: 1.3rem 0;
+
+    &:hover {
+      color: light-dark(
+        var(--color-text-strong),
+        var(--color-link-on-dark-hover)
+      );
+    }
   }
 
   .blog-post-description {
-    color: var(--color-text-subtle);
+    color: light-dark(var(--color-text-subtle), var(--color-text-on-dark));
     font-size: var(--font-size-body);
     margin: 0;
     padding-bottom: var(--space-300);
@@ -177,13 +184,10 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
     margin: 1.3rem 0;
     flex-wrap: wrap;
     font-size: var(--font-size-label);
-    color: var(--color-text-soft);
+    color: light-dark(var(--color-text-soft), var(--color-text-on-dark));
     text-transform: uppercase;
     font-weight: 600;
     letter-spacing: 0.05em;
-  }
-
-  .blog-post-date {
   }
 
   .blog-pagination {
@@ -209,11 +213,9 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
   }
 
   .blog-pagination-current {
-    --clr: var(--color-text-soft);
-
-    color: var(--clr);
+    color: light-dark(var(--color-text-soft), var(--color-text-on-dark));
     font-size: var(--font-size-text-300);
-    border: var(--border-width-200) solid var(--clr);
+    border: var(--border-width-200) solid var(--color-text-soft);
 
     line-height: var(--line-height-100);
     border-radius: var(--radius-full);

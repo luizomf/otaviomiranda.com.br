@@ -65,14 +65,14 @@ const hasDescription = description || Astro.slots.has('description');
 
   .section-eyeball {
     font-size: var(--font-size-label);
-    color: var(--color-text-muted);
+    color: light-dark(var(--color-text-muted), var(--color-text-on-dark));
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-weight: 400;
   }
 
   .section-line {
-    color: var(--color-text-muted);
+    color: light-dark(var(--color-text-muted), var(--color-text-on-dark));
     font-size: var(--font-size-section-line);
     max-width: 60ch;
   }
@@ -87,10 +87,5 @@ const hasDescription = description || Astro.slots.has('description');
 
   :global(.section-dark) :is(.section-eyeball, .section-line) {
     color: var(--color-text-muted-on-dark);
-  }
-
-  :global(html[data-theme='dark'] .article-section)
-    :is(.section-eyeball, .section-line) {
-    color: var(--color-text-on-dark);
   }
 </style>

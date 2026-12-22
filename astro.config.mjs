@@ -84,6 +84,12 @@ export default defineConfig({
     responsiveStyles: true,
   },
 
+  // Navegadores mais antigos que o CSS atende: os primeiros com CSS nesting. O
+  // build converte o que eles nao entendem, como light-dark() (dark mode).
+  vite: {
+    build: { cssTarget: ['chrome120', 'firefox117', 'safari17.2'] },
+  },
+
   // Integracoes (plugins) do Astro — sitemap gera /sitemap-index.xml no build
   integrations: [sitemap(), pagefind()],
 });
