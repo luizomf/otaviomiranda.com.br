@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import tokyoNight from '@shikijs/themes/tokyo-night';
+import { READABLE_CODE_COLORS } from '../src/config/code-colors.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -83,7 +85,9 @@ test('archive pages link to their neighbours only', () => {
 test('every page has one h1 and its skip link lands on the content', () => {
   for (const page of ['/', '/blog/1/', '/contacts/', NEWEST_POST]) {
     const $ = load(page);
-    assert.equal($('h1').length, 1, `${page}: h1`);
+    // A post may bring a "# title" of its own; the page's is the first.
+    if (page === NEWEST_POST) assert.ok($('h1').first().is('.post-title'));
+    else assert.equal($('h1').length, 1, `${page}: h1`);
 
     const skip = $('a.skip-link').attr('href');
     if (page === '/')
@@ -102,19 +106,26 @@ test('the search indexes posts, not the lists of posts', () => {
   assert.ok(!isIndexed('/blog/1/'));
 });
 
-test('code keeps no color under the WCAG AA contrast', () => {
-  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
-  const colors = new Map();
-  for (const file of posts) {
-    const html = readFileSync(path.join(dist, file), 'utf8');
-    for (const [, color] of html.matchAll(/<span style="color:(#\w{6})/g)) {
-      if (!colors.has(color)) colors.set(color, file);
-    }
-  }
-  const failing = [...colors].filter(([color]) => contrast(color) < 4.5);
+test('no color of the code theme is under the WCAG AA contrast', () => {
+  const colors = tokyoNight.tokenColors
+    .map(rule => rule.settings?.foreground?.toLowerCase())
+    .filter(Boolean);
+  const failing = colors
+    .map(color => READABLE_CODE_COLORS[color] ?? color)
+    .filter(color => contrast(color) < 4.5);
 
-  assert.ok(colors.size > 5);
+  assert.ok(colors.length > 30);
   assert.deepEqual(failing, [], 'add it to READABLE_CODE_COLORS');
+});
+
+test('posts use the readable code colors', () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const html = posts
+    .map(file => readFileSync(path.join(dist, file), 'utf8'))
+    .join('');
+  for (const color of Object.keys(READABLE_CODE_COLORS)) {
+    assert.ok(!html.toLowerCase().includes(`style="color:${color}`), color);
+  }
 });
 
 test('every post has one title, a date, comments and the site chrome', () => {

@@ -22,6 +22,7 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import pagefind from 'astro-pagefind';
 import sitemap from '@astrojs/sitemap';
+import { READABLE_CODE_COLORS } from './src/config/code-colors.mjs';
 
 function removeMarkdownHtmlComments() {
   return tree => {
@@ -46,13 +47,6 @@ function isHtmlComment(node) {
   const value = node.value.trim();
   return value.startsWith('<!--') && value.endsWith('-->');
 }
-
-// tokyo-night colors under WCAG AA's 4.5:1 on its own background: comments were
-// 2.5:1, unreadable on a phone in daylight. Same hues, lighter.
-const READABLE_CODE_COLORS = {
-  '#51597d': '#7f87b0', // comments: 4.9:1
-  '#ba3c97': '#d06ab2', // invalid / template expressions: 5.1:1
-};
 
 const readableCodeColors = {
   name: 'readable-code-colors',
