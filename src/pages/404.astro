@@ -1,0 +1,48 @@
+---
+/**
+ * ARQUIVO: 404.astro
+ *
+ * O QUE FAZ:
+ *   Pagina de "nao encontrado". O GitHub Pages serve dist/404.html para
+ *   qualquer endereco que nao existe, com status 404.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PillLink from '../components/PillLink.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+---
+
+<BaseLayout
+  title='Página não encontrada | Otávio Miranda'
+  description='Este endereço não existe ou mudou de lugar.'
+  contentId='not-found'
+  searchable={false}
+>
+  <Header />
+  <ThemeToggle />
+
+  <Section id='not-found' class='article-section' spacing='page'>
+    <SectionHeader
+      as='h1'
+      eyeball='Erro 404'
+      title='Página não encontrada'
+      description='Este endereço não existe ou mudou de lugar. A busca no topo da página procura em todos os posts.'
+    />
+
+    <div class='not-found-link'>
+      <PillLink href='/blog/1/' bold>Ver todos os posts</PillLink>
+    </div>
+  </Section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found-link {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+</style>
