@@ -1,6 +1,6 @@
 // Smoke checks on the built pages. Needs a `dist/`: run `npm run build` first.
 import assert from 'node:assert/strict';
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -138,7 +138,7 @@ test('every link and picture inside the site leads somewhere', () => {
       const anchor = decodeURIComponent(hash.slice(1));
       const found = ids.has(folder)
         ? !anchor || ids.get(folder).has(anchor)
-        : !file.endsWith('/') && existsSync(path.join(dist, file));
+        : statSync(path.join(dist, file), { throwIfNoEntry: false })?.isFile();
       if (!found) dead.push(`${page} -> ${target}`);
     });
   }
