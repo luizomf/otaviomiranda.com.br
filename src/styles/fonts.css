@@ -1,4 +1,22 @@
-/* Full, self-hosted fonts. Provenance and licenses: public/fonts/fira-mono-nerd/. */
+/*
+ * Self-hosted fonts. Provenance, licenses and how the two files per weight are
+ * made: public/fonts/fira-mono-nerd/.
+ *
+ * Every glyph is available, in two files per weight: `-text` (62 KB) has all the
+ * characters, the full face (1.2 MB) serves the Nerd Font icons. The icons live
+ * in the Unicode private-use areas, so a browser fetches the full face only for
+ * a page that shows one.
+ */
+@font-face {
+  font-family: 'FiraMono Nerd Font';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/fira-mono-nerd/FiraMonoNerdFont-Regular-text.woff2')
+    format('woff2');
+  unicode-range: U+0-DFFF, U+F900-EFFFF;
+}
+
 @font-face {
   font-family: 'FiraMono Nerd Font';
   font-style: normal;
@@ -6,6 +24,17 @@
   font-display: swap;
   src: url('/fonts/fira-mono-nerd/FiraMonoNerdFont-Regular.woff2')
     format('woff2');
+  unicode-range: U+E000-F8FF, U+F0000-10FFFF;
+}
+
+@font-face {
+  font-family: 'FiraMono Nerd Font';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/fira-mono-nerd/FiraMonoNerdFont-Medium-text.woff2')
+    format('woff2');
+  unicode-range: U+0-DFFF, U+F900-EFFFF;
 }
 
 @font-face {
@@ -15,6 +44,17 @@
   font-display: swap;
   src: url('/fonts/fira-mono-nerd/FiraMonoNerdFont-Medium.woff2')
     format('woff2');
+  unicode-range: U+E000-F8FF, U+F0000-10FFFF;
+}
+
+@font-face {
+  font-family: 'FiraMono Nerd Font';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/fira-mono-nerd/FiraMonoNerdFont-Bold-text.woff2')
+    format('woff2');
+  unicode-range: U+0-DFFF, U+F900-EFFFF;
 }
 
 @font-face {
@@ -23,4 +63,5 @@
   font-weight: 700;
   font-display: swap;
   src: url('/fonts/fira-mono-nerd/FiraMonoNerdFont-Bold.woff2') format('woff2');
+  unicode-range: U+E000-F8FF, U+F0000-10FFFF;
 }

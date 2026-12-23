@@ -19,7 +19,8 @@ for (const width of [390, 1440]) {
       );
       return loaded.map(group => group.map(face => face.status));
     });
-    expect(faces).toEqual([['loaded'], ['loaded'], ['loaded']]);
+    // Two files per weight: the text one and, for the icon, the full one.
+    expect(faces).toEqual(Array(3).fill(['loaded', 'loaded']));
     await expect(page.locator('body')).toHaveCSS('font-size', '19px');
     await expect(page.locator('body')).toHaveCSS(
       'font-variant-ligatures',
@@ -42,6 +43,17 @@ for (const width of [390, 1440]) {
     ).toBe(true);
   });
 }
+
+test('a page without icons downloads only the text faces', async ({ page }) => {
+  const fonts: string[] = [];
+  page.on('request', request => {
+    if (request.resourceType() === 'font') fonts.push(request.url());
+  });
+  await page.goto('/blog/1/');
+  await page.evaluate(() => document.fonts.ready);
+  expect(fonts.length).toBeGreaterThan(0);
+  expect(fonts.filter(url => !url.endsWith('-text.woff2'))).toEqual([]);
+});
 
 test('editor code uses the local font with ligatures disabled', async ({
   page,

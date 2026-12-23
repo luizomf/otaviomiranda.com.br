@@ -34,6 +34,29 @@ done
 | Medium  | `c08fa15b2ddadfbe42a5b70c18d3bb55be0ef040d3fa72776eee785c880fc28e` | `ed979bd056261d3b4891a28fe5222350a49d922f5737a6db34beddb9f29a834f` |      1191344 |
 | Bold    | `a63b9130003d29ae740e4aa3ac74e5ba44ab51d6e4cbd16dac239ee19b48036d` | `16bac0d6c65d895ee6427403a175b182c9d7d34aad552900b12b977b7a6dca8e` |      1197192 |
 
+## Text files
+
+`FiraMonoNerdFont-<weight>-text.woff2` holds the same glyphs, metrics and layout
+features for every character outside the Unicode private-use areas (Latin, Greek,
+Cyrillic, punctuation, arrows, box drawing): 1,627 code points, about 62 KB. The
+other 10,610 are the Nerd Font icons, served by the full faces above.
+`src/styles/fonts.css` splits the two with `unicode-range`, so a page without
+icons never downloads a full face.
+
+Made with FontTools 4.65.0 from the full WOFF2 files (it drops `PfEd`, which only
+the FontForge editor reads):
+
+```sh
+for weight in Regular Medium Bold; do
+  uv run --with fonttools==4.65.0 --with brotli \
+    pyftsubset FiraMonoNerdFont-$weight.woff2 \
+    --unicodes='U+0000-DFFF,U+F900-EFFFF' --layout-features='*' \
+    --name-IDs='*' --name-languages='*' --notdef-outline --glyph-names \
+    --legacy-cmap --symbol-cmap --drop-tables= --flavor=woff2 \
+    --output-file=FiraMonoNerdFont-$weight-text.woff2
+done
+```
+
 ## Licensing and icon provenance
 
 - `LICENSE` and `UPSTREAM-README.md` are verbatim copies from the supplied
@@ -65,10 +88,10 @@ entry investigated, not a legal audit of every icon's authorship history.
 
 ## Integration and size policy
 
-`src/styles/fonts.css` defines the three local faces with `font-display: swap`.
+`src/styles/fonts.css` defines the three local weights with `font-display: swap`.
 The site imports it through `global.css`; the isolated editor imports only that
 font stylesheet, not the site's reset. BaseLayout's existing Regular/Bold
-preloads point to these files; Medium loads on demand. Monaco and preview code
+preloads point to the text files; Medium and the icons load on demand. Monaco and preview code
 use the same family, with programming ligatures explicitly disabled. Monaco
 remeasures its font metrics after loading. Editor UI and prose retain their
 existing system typography. No font CDN was added; existing editor library CDNs
@@ -80,9 +103,9 @@ Font sizes and line heights stay unchanged (site body 19px, code 16px, Monaco
 do not justify a blind 2–3px reduction. Omnews/Inconsolata is outside this
 change.
 
-Full glyph preservation costs about **1.2 MB per face**, versus roughly 100 KB
-per old Fira Code face. The existing two preloads now total about 2.39 MB. This
-is an explicit full-font tradeoff, not a subset optimized for Latin text.
+Every glyph stays available, but a full face costs about **1.2 MB**. Preloading
+two of them made every page a 2.4 MB download (about 50 seconds on 3G) for icons
+no page shows; the two text files total 126 KB.
 
 Run `npm run test:fonts` for asset hashes and integration guards, and
 `npm run test:editor` against the running site for browser regressions.

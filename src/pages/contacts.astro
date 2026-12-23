@@ -32,12 +32,13 @@ import SectionHeader from '../components/SectionHeader.astro';
 <BaseLayout
   title='Contatos | Otávio Miranda'
   description='Links oficiais e canais de contato do Otávio Miranda em uma página interna simples.'
+  contentId='contacts-page'
 >
   <Header />
   <ThemeToggle />
 
   <Section id='contacts-page' class='article-section' theme='light'>
-    <SectionHeader eyeball='Links oficiais' title='Contatos'>
+    <SectionHeader as='h1' eyeball='Links oficiais' title='Contatos'>
       <Fragment slot='description'>
         Para qualquer contato comercial: <strong>{EMAIL}</strong>.
       </Fragment>

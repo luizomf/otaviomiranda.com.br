@@ -179,7 +179,7 @@
   --color-neutral-700: hsl(240 22% 70% / 1);
   --color-neutral-620: hsl(240 22% 62% / 1);
   --color-neutral-600: hsl(240 22% 60% / 1);
-  --color-neutral-560: hsl(240 12% 56% / 1);
+  --color-neutral-480: hsl(240 12% 48% / 1);
   --color-neutral-450: hsl(240 22% 45% / 1);
   --color-neutral-420: hsl(240 13% 42% / 1);
   --color-neutral-320: hsl(240 14% 32% / 1);
@@ -193,7 +193,7 @@
   --color-text-strong: var(--color-neutral-100);
   --color-text-muted: var(--color-neutral-320);
   --color-text-subtle: var(--color-neutral-420);
-  --color-text-soft: var(--color-neutral-560);
+  --color-text-soft: var(--color-neutral-480);
   --color-text-inverse: var(--color-neutral-950);
   --color-text-high-on-dark: var(--color-neutral-900);
   --color-text-on-dark: var(--color-neutral-800);
@@ -628,6 +628,33 @@ svg {
 }
 
 /* ===============================
+   Skip Link
+================================ */
+/*
+ * What this does:
+ *   The first Tab on a page shows a link that jumps past the navigation. It
+ *   stays off screen until it has focus.
+ *
+ * Why this is global:
+ *   BaseLayout renders it on every page that passes a `contentId`.
+ */
+.skip-link {
+  position: fixed;
+  left: var(--space-400);
+  top: 0;
+  z-index: 10000;
+  padding: var(--space-400) var(--space-700);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--color-link-strong);
+  color: var(--color-white-alpha-1000);
+  transform: translateY(-110%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+/* ===============================
    Theme Toggle
 ================================ */
 /*
@@ -653,8 +680,20 @@ svg {
   display: block;
 }
 
-.theme-toggle:hover {
+.theme-toggle:is(:hover, :focus-within) {
   opacity: 1;
+}
+
+/* A bigger target for thumbs around the small switch, at no layout cost. */
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--space-200) * -1);
+}
+
+.theme-toggle #theme-mode:focus-visible ~ .theme-toggle-track {
+  outline: var(--border-width-200) solid var(--color-link-hover);
+  outline-offset: var(--border-width-200);
 }
 
 .theme-toggle #theme-mode {
