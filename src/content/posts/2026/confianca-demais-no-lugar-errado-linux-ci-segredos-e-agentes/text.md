@@ -203,7 +203,7 @@ só de modelo maior. Nasce também de operação menor, verificável, barata e c
 falha detectável. Um bom `EDIT` não dá palestra. Ele só impede a ferramenta de
 mexer no lugar errado com muita convicção.
 
-Fonte: [antirez](http://antirez.com/news/166).
+Fonte: [antirez](https://antirez.com/news/166).
 
 ## Destaques rápidos para hoje.
 
@@ -270,7 +270,7 @@ Fontes: [Simon Willison](https://simonwillison.net/2026/May/19/5-minute-llms/),
 [Overeager Coding Agents](https://arxiv.org/abs/2605.18583v1),
 [Code as Agent Harness](https://arxiv.org/abs/2605.18747v1),
 [Reversa](https://arxiv.org/abs/2605.18684v1) e
-[antirez](http://antirez.com/news/166).
+[antirez](https://antirez.com/news/166).
 
 > Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.
 

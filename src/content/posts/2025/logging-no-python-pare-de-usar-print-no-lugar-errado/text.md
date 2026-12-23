@@ -2637,8 +2637,9 @@ Abraço!
 
 ---
 
-Se quiser, esse texto está em markdown e [pode ser baixado aqui](text.md). Você
-também rolou bastante essa página né? [Volte para o topo](./) ou simplesmente vá
-para [nossa página inicial](/).
+Se quiser, esse texto está em markdown e
+[pode ser baixado aqui](https://github.com/luizomf/otaviomiranda.com.br/blob/main/src/content/posts/2025/logging-no-python-pare-de-usar-print-no-lugar-errado/text.md).
+Você também rolou bastante essa página né? [Volte para o topo](./) ou
+simplesmente vá para [nossa página inicial](/).
 
 ---

@@ -242,13 +242,13 @@ Fontes: [SQLite 3.55.0](https://sqlite.org/releaselog/3_55_0.html),
 ## Destaques rápidos para hoje.
 
 - **Resposta de formulário do Google virava template e abriu um RCE no
-  www.google.com que pagou 75 mil dólares.** O pesquisador Simon Köck mostrou,
-  em 7 de dezembro, que a página de erro do Formbox, serviço de formulários do
-  Google, compilava o texto enviado como um template Django. Daí ele encadeou um
-  gerador do `pathlib` até o `sys.modules`, pescou um token do Datastore no
-  coletor de lixo e usou um `eval` sobre um formulário salvo para rodar código
-  no servidor. Quatro erros tiveram de se alinhar; o Google corrigiu em 26 de
-  novembro.
+  [www.google.com](https://www.google.com) que pagou 75 mil dólares.** O
+  pesquisador Simon Köck mostrou, em 7 de dezembro, que a página de erro do
+  Formbox, serviço de formulários do Google, compilava o texto enviado como um
+  template Django. Daí ele encadeou um gerador do `pathlib` até o `sys.modules`,
+  pescou um token do Datastore no coletor de lixo e usou um `eval` sobre um
+  formulário salvo para rodar código no servidor. Quatro erros tiveram de se
+  alinhar; o Google corrigiu em 26 de novembro.
   [Fonte](https://simonkoeck.com/writeups/google-formbox-django-template-rce).
 
 - **TeamViewer corrige falha de nota máxima, CVSS 10.0, sem sinal de ataque.** O

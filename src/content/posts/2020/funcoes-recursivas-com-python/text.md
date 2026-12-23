@@ -127,7 +127,7 @@ retornou.
 Veja um exemplo no gif abaixo como o fluxo do programa muda quando existe uma
 chamada para função:
 
-![Exemplo de recursão](/_image?href=%2F%40fs%2FUsers%2Fluizotavio%2FDesktop%2Ftutoriais_e_cursos%2Fotaviomiranda.com.br%2Fsrc%2Fcontent%2Fposts%2F2020%2Ffuncoes-recursivas-com-python%2Fimgs%2Frecursion-1.gif%3ForigWidth%3D940%26origHeight%3D558%26origFormat%3Dgif&w=940&h=558&f=webp)
+![Exemplo de recursão](./imgs/recursion-1.gif)
 
 No trecho simples de código acima, existe uma definição de função (linha 1),
 definição de variável (linha 5), uma chamada para função (linha 8) e em seguida
@@ -150,7 +150,7 @@ após o retorno da função.
 Vamos observar o que existe dentro da chamada de função (após a execução da
 linha 8).
 
-![Exemplo no VS Code](/_image?href=%2F%40fs%2FUsers%2Fluizotavio%2FDesktop%2Ftutoriais_e_cursos%2Fotaviomiranda.com.br%2Fsrc%2Fcontent%2Fposts%2F2020%2Ffuncoes-recursivas-com-python%2Fimgs%2Frec-2.png%3ForigWidth%3D1129%26origHeight%3D509%26origFormat%3Dpng&w=1129&h=509&f=webp)
+![Exemplo no VS Code](./imgs/rec-2.png)
 
 Após a chamada para a função, a execução do módulo é pausada temporariamente até
 que o interpretador verifique o que a função retorna. Nesse momento, ela é
@@ -161,7 +161,7 @@ retornar um valor. Perceba que o argumento enviado ao parâmetro “`nome`” es
 Assim que o retorno for concluído, a execução do módulo continuará a seguir seu
 fluxo e a chamada para a função será eliminada da “Call stack”.
 
-![Exemplo 3](/_image?href=%2F%40fs%2FUsers%2Fluizotavio%2FDesktop%2Ftutoriais_e_cursos%2Fotaviomiranda.com.br%2Fsrc%2Fcontent%2Fposts%2F2020%2Ffuncoes-recursivas-com-python%2Fimgs%2Frec-3.png%3ForigWidth%3D1321%26origHeight%3D549%26origFormat%3Dpng&w=1321&h=549&f=webp)
+![Exemplo 3](./imgs/rec-3.png)
 
 Após o retorno da função, ela é eliminada da Call Stack e o módulo pode
 prosseguir com sua execução. Aliás, também preciso mencionar que capturei o
@@ -185,7 +185,7 @@ outra função.
 Considere o mesmo código anterior, porém com uma chamada dentro da função já
 criada.
 
-![Exemplo 4](/_image?href=%2F%40fs%2FUsers%2Fluizotavio%2FDesktop%2Ftutoriais_e_cursos%2Fotaviomiranda.com.br%2Fsrc%2Fcontent%2Fposts%2F2020%2Ffuncoes-recursivas-com-python%2Fimgs%2Frec4.png%3ForigWidth%3D1429%26origHeight%3D872%26origFormat%3Dpng&w=1429&h=872&f=webp)
+![Exemplo 4](./imgs/rec4.png)
 
 Agora os passos são um pouco diferentes. Mas, se você me acompanhou até aqui,
 não terá dificuldade nenhuma para entender o que ocorreu.
@@ -247,7 +247,7 @@ A chamada dessa função (iniciando na linha 8) desencadeará mais 4 chamadas pa
 ela mesma (somando 5 no total) até atingir meu caso-base, que é quando n for
 igual a 1.
 
-![Exemplo 5](/_image?href=%2F%40fs%2FUsers%2Fluizotavio%2FDesktop%2Ftutoriais_e_cursos%2Fotaviomiranda.com.br%2Fsrc%2Fcontent%2Fposts%2F2020%2Ffuncoes-recursivas-com-python%2Fimgs%2Frec5.png%3ForigWidth%3D1037%26origHeight%3D507%26origFormat%3Dpng&w=1037&h=507&f=webp)
+![Exemplo 5](./imgs/rec5.png)
 
 Essas chamadas ocorreram na seguinte ordem:
 
@@ -268,7 +268,7 @@ Dessa maneira (vou mostrar apenas os retornos):
 
 O trecho descrito acima é exatamente como a pilha foi resolvida.
 
-![Exemplo 6](/_image?href=%2F%40fs%2FUsers%2Fluizotavio%2FDesktop%2Ftutoriais_e_cursos%2Fotaviomiranda.com.br%2Fsrc%2Fcontent%2Fposts%2F2020%2Ffuncoes-recursivas-com-python%2Fimgs%2F6.png%3ForigWidth%3D1025%26origHeight%3D411%26origFormat%3Dpng&w=1025&h=411&f=webp)
+![Exemplo 6](./imgs/6.png)
 
 Perceba que após retornar todos os valores e a pilha terminar de ser resolvida,
 todas as chamadas e suas variáveis locais agora foram eliminadas da memória e

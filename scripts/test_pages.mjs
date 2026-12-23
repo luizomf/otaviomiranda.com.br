@@ -1,6 +1,6 @@
 // Smoke checks on the built pages. Needs a `dist/`: run `npm run build` first.
 import assert from 'node:assert/strict';
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -102,6 +102,48 @@ test('posts link to their neighbours in the archive', () => {
 
   assert.deepEqual(neighbours(newest), [[second], []]);
   assert.deepEqual(neighbours(second), [[third], [newest]]);
+});
+
+// A picture copied from the dev server ("/_image?href=/@fs/...") lands here too.
+test('every link and picture inside the site leads somewhere', () => {
+  const site = 'https://otaviomiranda.com.br';
+  const pages = new Map(
+    globSync('**/*.html', { cwd: dist }).map(file => [
+      `/${file.replace(/index\.html$/, '')}`,
+      cheerio.load(readFileSync(path.join(dist, file))),
+    ]),
+  );
+  const ids = new Map(
+    [...pages].map(([page, $]) => [
+      page,
+      new Set(
+        $('[id]')
+          .map((_, element) => $(element).attr('id'))
+          .get(),
+      ),
+    ]),
+  );
+  const dead = [];
+  for (const [page, $] of pages) {
+    $('a[href], img[src]').each((_, element) => {
+      const target = $(element).attr('href') ?? $(element).attr('src');
+      if (!URL.canParse(target, site + page)) {
+        dead.push(`${page} -> ${target}`);
+        return;
+      }
+      const { origin, pathname, hash } = new URL(target, site + page);
+      if (origin !== site) return;
+      const file = decodeURIComponent(pathname);
+      const folder = file.endsWith('/') ? file : `${file}/`;
+      const anchor = decodeURIComponent(hash.slice(1));
+      const found = ids.has(folder)
+        ? !anchor || ids.get(folder).has(anchor)
+        : statSync(path.join(dist, file), { throwIfNoEntry: false })?.isFile();
+      if (!found) dead.push(`${page} -> ${target}`);
+    });
+  }
+
+  assert.deepEqual(dead, []);
 });
 
 test('every page has one h1 and its skip link lands on the content', () => {

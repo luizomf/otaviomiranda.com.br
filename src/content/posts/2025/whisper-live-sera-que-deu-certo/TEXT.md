@@ -555,7 +555,7 @@ perder menos tempo se fosse testar tudo isso que testei.
 
 **Obs:** escrevi esse texto com `markdown`, se quiser baixar:
 
-- [Baixar esse texto em `markdown`](TEXT.md)
+- [Baixar esse texto em `markdown`](https://github.com/luizomf/otaviomiranda.com.br/blob/main/src/content/posts/2025/whisper-live-sera-que-deu-certo/TEXT.md)
 
 Bye 👋!!!
 

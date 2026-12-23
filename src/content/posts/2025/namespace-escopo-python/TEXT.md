@@ -100,7 +100,7 @@ namespace. Algumas das formas mais comuns de criar nomes incluem:
 > **Nota:** existem diferenças entre operações de atribuição (criar ou modificar
 > um valor) e operações de acesso (apenas ler um valor). Vamos falar sobre isso
 > nesse artigo na seção
-> "[global e nonlocal - alterando nomes fora do escopo](#global-nonlocal-324)".
+> "[global e nonlocal - alterando nomes fora do escopo](#global-e-nonlocal---alterando-nomes-fora-do-escopo-atual)".
 
 Todos esses exemplos resultam na criação de nomes dentro do **namespace** ativo
 no momento da sua definição.

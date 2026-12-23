@@ -93,7 +93,7 @@ comum atualmente (06/2020): [Node.js](https://nodejs.org/en/download/).
 Assim, se você pensar neste ambiente, é meio incomum falar de algo como o TS,
 porque ele não seria uma
 [linguagem interpretada](https://pt.wikipedia.org/wiki/Linguagem_interpretada#:~:text=Linguagem%20interpretada%20%C3%A9%20uma%20linguagem,pelo%20sistema%20operacional%20ou%20processador.)
-(como [Python](categoria/python/), Ruby, PHP…), nem uma
+(como Python, Ruby, PHP…), nem uma
 [linguagem que compila](https://pt.wikipedia.org/wiki/Linguagem_compilada#:~:text=Linguagem%20compilada%20%C3%A9%20uma%20linguagem,linguagem%20de%20baixo%20n%C3%ADvel%2C%20como)
 para bytecode ou código de máquina como outras linguagens de mais baixo nível
 fazem. O TS com Node.js seria uma linguagem que compila diretamente para outra
@@ -382,7 +382,7 @@ configurações muito diferentes por aí, ou talvez você tenha que conversar co
 seu time antes de sair configurando o ambiente de um projeto como um todo.
 
 Se você tem experiencia com isso, provavelmente poderá pular para
-“**[Instalando o TypeScript, ts-node e eslint](#Instalando_o_TypeScript,_tsnode_e_eslint)**“.
+“**[Instalando o TypeScript, ts-node e eslint](#instalando-o-typescript-ts-node-e-eslint)**“.
 
 Antes de começar, você vai precisar do seguinte (se quiser o mesmo ambiente que
 o meu):

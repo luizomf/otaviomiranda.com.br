@@ -224,7 +224,7 @@ por passo. São benchmarks dos próprios pesquisadores, sobre dois kernels e sem
 reprodução independente apresentada. “20 vezes” não descreve todo modelo, Mac ou
 workload. O experimento mostra por que números de inferência precisam separar
 prefill de decode e declarar hardware, modelo e implementação. Fonte:
-[Berkeley Artificial Intelligence Research Blog](http://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/).
+[Berkeley Artificial Intelligence Research Blog](https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/).
 
 ## Especificações começam a sair da prosa e entrar nos gates
 
