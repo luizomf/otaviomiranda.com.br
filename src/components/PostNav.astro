@@ -1,0 +1,75 @@
+---
+/**
+ * ARQUIVO: PostNav.astro
+ *
+ * O QUE FAZ:
+ *   Links para o post anterior e o proximo, no fim de cada post. "Proximo" e o
+ *   publicado depois; o post mais novo e o mais antigo mostram so um link.
+ *
+ * USADO EM:
+ *   - pages/[...slug].astro
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getEntryHref } from '../utils/post-path';
+
+interface Props {
+  previous?: CollectionEntry<'posts'>;
+  next?: CollectionEntry<'posts'>;
+}
+
+const { previous, next } = Astro.props;
+---
+
+<nav class='post-nav' aria-label='Mais posts'>
+  {
+    previous && (
+      <a href={getEntryHref(previous)} rel='prev'>
+        <span>← Anterior</span>
+        <strong>{previous.data.title}</strong>
+      </a>
+    )
+  }
+  {
+    next && (
+      <a href={getEntryHref(next)} rel='next' class='next'>
+        <span>Próximo →</span>
+        <strong>{next.data.title}</strong>
+      </a>
+    )
+  }
+</nav>
+
+<style>
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-500);
+    max-width: 72ch;
+    margin: var(--space-1500) auto 0;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+    padding: var(--space-500);
+    border: var(--border-width-100) solid
+      light-dark(var(--color-border-soft), var(--color-border-dark-soft));
+    border-radius: var(--radius-md);
+    color: light-dark(var(--color-text-strong), var(--color-text-high-on-dark));
+    font-size: var(--font-size-text-400);
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: var(--color-accent-550);
+  }
+
+  .next {
+    text-align: right;
+  }
+
+  span {
+    color: light-dark(var(--color-text-soft), var(--color-text-soft-on-dark));
+  }
+</style>

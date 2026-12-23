@@ -38,26 +38,36 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Newsletter from '../components/Newsletter.astro';
+import PostNav from '../components/PostNav.astro';
+import { comparePostsByDateDesc } from '../utils/post-date';
 import { getEntrySlugPath } from '../utils/post-path';
 import Section from '../components/Section.astro';
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('posts');
-  return blogEntries.map((entry: CollectionEntry<'posts'>) => {
+  blogEntries.sort(comparePostsByDateDesc);
+
+  return blogEntries.map((entry: CollectionEntry<'posts'>, index) => {
     const slugPath = getEntrySlugPath(entry);
 
     return {
       params: { slug: slugPath },
-      props: { entry },
+      props: {
+        entry,
+        previous: blogEntries[index + 1],
+        next: blogEntries[index - 1],
+      },
     };
   });
 }
 
 interface Props {
   entry: CollectionEntry<'posts'>;
+  previous?: CollectionEntry<'posts'>;
+  next?: CollectionEntry<'posts'>;
 }
 
-const { entry } = Astro.props;
+const { entry, previous, next } = Astro.props;
 const { Content } = await render(entry);
 
 const postImages = import.meta.glob<{ default: ImageMetadata }>(
@@ -226,6 +236,8 @@ const audioSrc = entry.data.audio;
 
       <Content />
     </article>
+
+    <PostNav previous={previous} next={next} />
   </Section>
 
   <Section id='giscus' class='article-section' theme='dark'>
