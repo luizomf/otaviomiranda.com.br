@@ -79,8 +79,10 @@ function addressProblems(address) {
   const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(url)?.[1].toLowerCase();
   if (scheme && !['http', 'https', 'mailto'].includes(scheme))
     return [`link scheme: ${scheme}`];
-  // The feed's parser leaves entities as they are, and a reader decodes them.
-  return /&(?:#|colon|tab|newline)/i.test(url) ? ['entity in an address'] : [];
+  // The feed's parser leaves entities as they are, and a reader decodes them: they
+  // could spell a scheme, but not after a plain one or in a path or fragment.
+  if (scheme || /^[/#.?]/.test(url) || !url.includes('&')) return [];
+  return ['entity where a scheme could be'];
 }
 
 /** Why this post's Markdown can't be published, or [] when it's plain. */

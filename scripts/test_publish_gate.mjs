@@ -269,6 +269,25 @@ test("accepts an edition's frontmatter", () =>
     [],
   ));
 
+test('accepts addresses with parameters that look like entities', () => {
+  for (const address of [
+    'https://example.com/?a=1&tab=readme&colon=x#y',
+    '/2026/old-post/?a=1&tab=x',
+    '#a&tab',
+  ])
+    assert.deepEqual(postProblems(`${FRONT}[x](${address})\n`, POST), []);
+});
+for (const address of [
+  'javascript&colon;alert(1)',
+  'java&Tab;script:alert(1)',
+  '&#106;avascript:alert(1)',
+  '&#106avascript:alert(1)',
+  'java&NewLine;script:alert(1)',
+]) {
+  test(`refuses the address ${address}`, () =>
+    assert.notDeepEqual(postProblems(`${FRONT}[x](${address})\n`, POST), []));
+}
+
 const pullWith = fields =>
   JSON.stringify([
     { ...JSON.parse(PULL)[0], merge_commit_sha: 'SHA', ...fields },
