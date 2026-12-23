@@ -51,6 +51,8 @@ import PillLink from './PillLink.astro';
       >
 
       <PillLink href='/contacts/'>Contatos</PillLink>
+
+      <a class='hero-blog' href='/blog/1/'>Ler o blog</a>
     </div>
   </div>
 
@@ -117,6 +119,29 @@ import PillLink from './PillLink.astro';
     gap: clamp(var(--space-600), 3vw, var(--space-900))
       clamp(var(--space-500), 3vw, var(--space-700));
     max-width: 80%;
+    position: relative;
+  }
+
+  /* Out of flow, inside the bottom margin of .hero-links: a fourth pill wrapped
+     the row on some phones and pushed the whole hero up. Short screens have no
+     room above "Continue", so it stays hidden there. */
+  .hero-blog {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-400) var(--space-600);
+    line-height: 1.3;
+    white-space: nowrap;
+    font-size: var(--font-size-text-400);
+    color: var(--color-text-subtle-on-dark);
+  }
+
+  @media (min-height: 36.25em) {
+    .hero-blog {
+      display: block;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
