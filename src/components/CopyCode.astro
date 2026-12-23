@@ -1,0 +1,79 @@
+---
+/**
+ * ARQUIVO: CopyCode.astro
+ *
+ * O QUE FAZ:
+ *   Coloca um botao "Copiar" em cada bloco de codigo do post. O botao e criado
+ *   no navegador: sem JavaScript, o post continua igual e sem botao morto.
+ *
+ * USADO EM:
+ *   - pages/[...slug].astro
+ */
+---
+
+<script>
+  document
+    .querySelectorAll<HTMLPreElement>('.article-body > pre')
+    .forEach(pre => {
+      const box = document.createElement('div');
+      box.className = 'code-box';
+      pre.replaceWith(box);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy';
+      button.textContent = 'Copiar';
+      button.setAttribute('aria-live', 'polite');
+
+      let reset: ReturnType<typeof setTimeout> | undefined;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+          button.textContent = 'Copiado';
+        } catch {
+          button.textContent = 'Não copiou';
+        }
+        clearTimeout(reset);
+        reset = setTimeout(() => (button.textContent = 'Copiar'), 2000);
+      });
+
+      box.append(pre, button);
+    });
+</script>
+
+<style is:global>
+  .code-box {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Room for the button, so it never covers the first line. */
+  .code-box > pre {
+    padding-top: calc(var(--space-200) * 2 + 2.8rem);
+  }
+
+  .code-copy {
+    position: absolute;
+    top: var(--space-200);
+    right: var(--space-200);
+    min-height: 2.8rem;
+    padding: 0 var(--space-400);
+    border: var(--border-width-100) solid var(--color-white-alpha-100);
+    border-radius: var(--radius-300);
+    background: hsl(235 19% 20% / 0.92);
+    color: hsl(229 73% 86%);
+    font-family: var(--font-family-code);
+    font-size: var(--font-size-text-300, 1.3rem);
+    cursor: pointer;
+  }
+
+  .code-copy:hover {
+    background: hsl(235 19% 28%);
+  }
+
+  .code-copy:focus-visible {
+    outline: 2px solid var(--color-accent-750);
+    outline-offset: 2px;
+  }
+</style>

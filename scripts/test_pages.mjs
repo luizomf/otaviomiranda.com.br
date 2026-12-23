@@ -82,6 +82,28 @@ test('archive pages link to their neighbours only', () => {
   assert.deepEqual(neighbours(last), [`/blog/${last - 1}`]);
 });
 
+test('a wrong address gets a page with a way out, kept out of search engines', () => {
+  const $ = cheerio.load(readFileSync(path.join(dist, '404.html')));
+
+  assert.equal($('h1').length, 1);
+  assert.equal($('meta[name=robots]').attr('content'), 'noindex');
+  assert.ok($('main a[href="/blog/1/"]').length > 0);
+});
+
+test('posts link to their neighbours in the archive', () => {
+  const [newest, second, third] = hrefs(
+    load('/blog/1/'),
+    '#blog-archive li > a',
+  );
+  const neighbours = post => {
+    const $ = load(post);
+    return [hrefs($, 'a[rel=prev]'), hrefs($, 'a[rel=next]')];
+  };
+
+  assert.deepEqual(neighbours(newest), [[second], []]);
+  assert.deepEqual(neighbours(second), [[third], [newest]]);
+});
+
 test('every page has one h1 and its skip link lands on the content', () => {
   for (const page of ['/', '/blog/1/', '/contacts/', NEWEST_POST]) {
     const $ = load(page);
