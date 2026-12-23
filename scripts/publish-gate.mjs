@@ -3,6 +3,7 @@
  * Refuses to deploy commits that nobody reviewed, unless they only publish a post.
  *
  * Usage: node publish-gate.mjs <deployed-commit> <new-commit>   (in the repository)
+ * Works before a push too: origin/main's hash and your commit's.
  *
  * Every commit between the two must be one of:
  *   - the merge into main of a pull request the repository's owner opened from a
@@ -205,11 +206,18 @@ function acceptedIn(commit) {
 }
 
 function mergedByPullRequest(commit) {
-  const answer = execFileSync(
-    'gh',
-    ['api', `repos/{owner}/{repo}/commits/${commit}/pulls`],
-    { encoding: 'utf8' },
-  );
+  let answer;
+  try {
+    answer = execFileSync(
+      'gh',
+      ['api', `repos/{owner}/{repo}/commits/${commit}/pulls`],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+  } catch (error) {
+    // Before a push GitHub doesn't know the commit; no answer is never a yes.
+    console.error(`No answer about ${commit}: ${String(error.stderr).trim()}`);
+    return false;
+  }
   return JSON.parse(answer).some(
     pr =>
       pr.merged_at &&

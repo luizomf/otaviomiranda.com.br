@@ -62,11 +62,11 @@ const bin = join(root, 'bin');
 mkdirSync(bin);
 
 /** Commits made by each step on top of a base, judged by the real command. */
-function judge(steps, { pulls = '[]' } = {}) {
+function judge(steps, { pulls = '[]', gh = '' } = {}) {
   const repo = mkdtempSync(join(root, 'repo-'));
   writeFileSync(
     join(bin, 'gh'),
-    `#!/bin/sh\nsha=\${2#*commits/}; sha=\${sha%/pulls}\nprintf '%s' '${pulls}' | sed "s/SHA/$sha/; s/MERGED/$(git rev-parse HEAD)/"\n`,
+    `#!/bin/sh\n${gh}\nsha=\${2#*commits/}; sha=\${sha%/pulls}\nprintf '%s' '${pulls}' | sed "s/SHA/$sha/; s/MERGED/$(git rev-parse HEAD)/"\n`,
   );
   chmodSync(join(bin, 'gh'), 0o755);
   const env = {
@@ -284,6 +284,9 @@ for (const [name, fields] of Object.entries({
   test(`refuses: a pull request ${name}`, () =>
     assert.equal(judge(change, { pulls: pullWith(fields) }), false));
 }
+
+test('refuses, with the reason, when GitHub gives no answer', () =>
+  assert.equal(judge(change, { pulls: '[]', gh: 'exit 1' }), false));
 
 const OLD = 'src/content/posts/2026/old-post';
 test('refuses: a file added to a published post', () =>
