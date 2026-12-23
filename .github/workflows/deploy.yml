@@ -26,7 +26,7 @@ jobs:
           fetch-depth: 0
       - name: Check every commit since the last deploy
         env:
-          GATE: e2921d8108486176db7b65a2e1333ee07684c65f
+          GATE: 7664427f16d9a213e129e5a585dae05f5a605538
           GH_TOKEN: ${{ github.token }}
         run: |
           live=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')
