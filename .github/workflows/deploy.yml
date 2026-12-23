@@ -11,7 +11,31 @@ permissions:
   id-token: write
 
 jobs:
+  # Only pull requests and plain posts go live: scripts/publish-gate.mjs, always the
+  # copy in GATE. After changing that file, point GATE at the merged commit.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+      - name: Check every commit since the last deploy
+        env:
+          GATE: e2921d8108486176db7b65a2e1333ee07684c65f
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          live=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')
+          git worktree add --detach "$RUNNER_TEMP/gate" "$GATE"
+          npm ci --prefix "$RUNNER_TEMP/gate" --ignore-scripts --no-audit --no-fund
+          node "$RUNNER_TEMP/gate/scripts/publish-gate.mjs" "$live" "$GITHUB_SHA"
+
   build:
+    needs: gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git
@@ -20,6 +44,8 @@ jobs:
         uses: withastro/action@74d664f13f9f9063e37b49d74a74613dbf94db3c # v6.0.0
         with:
           node-version: 24
+          # Runs on main share the cache, so a deploy builds from the sources alone.
+          cache: false
 
   deploy:
     needs: build

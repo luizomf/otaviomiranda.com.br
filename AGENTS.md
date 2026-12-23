@@ -42,7 +42,11 @@ commits a new post under `src/content/posts/<year>/<slug>/`, pushes straight to
 `main` and dispatches a deploy; later it adds the post's `audio:` frontmatter
 and deploys again. Its working files live in the ignored `run_dir/`.
 
-- Pushing your own work to `main` is fine, and so is a PR; pick what fits.
+- **Your own work reaches `main` by a PR, reverts included.** The deploy refuses
+  any commit pushed straight to `main` that isn't a new plain post or a post's
+  `audio:` line (`scripts/publish-gate.mjs`), and keeps refusing, the daily post
+  too, until a PR lists that commit in `.github/publish-gate-accepted`; the
+  deploy's log gives the exact lines.
 - The job fetches first and stops when its checkout isn't a clean `main` equal
   to `origin/main`. After landing something on `main` from elsewhere,
   fast-forward the job's checkout (`git pull --ff-only`), and leave any checkout
