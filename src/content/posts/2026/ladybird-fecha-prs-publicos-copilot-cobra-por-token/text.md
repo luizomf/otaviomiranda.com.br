@@ -140,7 +140,7 @@ releases o bastante para compensar parte da bagunça do código gerado rápido.
 Para quem já tem Claude Code ou Codex instalado, é um experimento de fim de
 semana: um arquivo markdown e a instrução de desconfiar do seu próprio código.
 
-Fonte: [antirez](http://antirez.com/news/168).
+Fonte: [antirez](https://antirez.com/news/168).
 
 ## morerandom alimenta o /dev/random do homelab com microfone, câmera e WASM
 
@@ -261,7 +261,7 @@ os próximos relatos de prática continuam apontando para o mesmo lugar.
 Fontes de contexto:
 [TechCrunch](https://techcrunch.com/2026/06/07/is-this-the-dawn-of-the-tokenpocalypse/),
 [R&A IT Strategy & Architecture](https://ea.rna.nl/2026/06/07/anthropic-openai-may-be-spending-more-than-1000-for-every-100-you-pay-them/)
-e [antirez](http://antirez.com/news/168).
+e [antirez](https://antirez.com/news/168).
 
 > Nota: gerado por IA (The Paper LLM), com fontes originais listadas por bloco.
 

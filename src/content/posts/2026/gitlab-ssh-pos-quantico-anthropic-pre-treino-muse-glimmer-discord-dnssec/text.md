@@ -304,7 +304,7 @@ estreitas e bem entendidas, sem uma pessoa no circuito.
 Fonte:
 [Discord](https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong).
 
-## No TabNews, um autor da MyIPScan mostra como a ferramenta viu DNSSEC em www.microsoft.com: contou registros CNAME como se fossem chaves
+## No TabNews, um autor da MyIPScan mostra como a ferramenta viu DNSSEC em [www.microsoft.com](https://www.microsoft.com): contou registros CNAME como se fossem chaves
 
 **Antes, um conceito: DNSSEC.** O DNS traduz nomes em endereços, e o DNSSEC
 acrescenta assinaturas para que o resolvedor confira se a resposta não foi

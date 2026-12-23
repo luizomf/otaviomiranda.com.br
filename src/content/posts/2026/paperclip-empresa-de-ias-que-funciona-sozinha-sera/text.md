@@ -61,9 +61,9 @@ Obrigado Hostinger por acreditar no meu conteúdo 💜.
 
 Aqui está tudo o que fiz com o **Paperclip**, você pode tirar suas conclusões:
 
-[![Vídeo de Otávio Miranda no YouTube sobre o Paperclip](./images/paperclip-ainda-sou-dev.jpg)](http://youtu.be/Mcp3fXfFV5A)
+[![Vídeo de Otávio Miranda no YouTube sobre o Paperclip](./images/paperclip-ainda-sou-dev.jpg)](https://youtu.be/Mcp3fXfFV5A)
 
-- Vídeo: [youtu.be/Mcp3fXfFV5A](http://youtu.be/Mcp3fXfFV5A)
+- Vídeo: [youtu.be/Mcp3fXfFV5A](https://youtu.be/Mcp3fXfFV5A)
 - Arquivo
   [Gist](https://gist.github.com/luizomf/502c3d6a6ae8548273aa6cc02411d78c) usado
   no vídeo

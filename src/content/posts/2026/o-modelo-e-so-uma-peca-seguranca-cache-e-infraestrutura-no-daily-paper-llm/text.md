@@ -200,7 +200,7 @@ com LLM. O caso mostra como testes novos podem iluminar uma camada de bindings
 que passou anos sem ser cutucada.
 
 Fonte:
-[blog do mantenedor do PyOpenGL](http://blog.vrplumber.com/b/2026/07/12/pyopengl-400a1/).
+[blog do mantenedor do PyOpenGL](https://blog.vrplumber.com/b/2026/07/12/pyopengl-400a1/).
 
 ### AT Protocol aparece como infraestrutura para apps local-first
 

@@ -17,11 +17,10 @@ extremamente importantes e sensíveis: dados pessoais e dinheiro. Portanto, a
 segurança é primordial para que todos os dados passem através de conexões
 seguras.
 
-Certamente, você já deve ter ouvido algum especialista em
-[segurança online](/categoria/seguranca/) explicando que, uma das primeiras
-coisas a se verificar para saber se um e-commerce qualquer é seguro, é verificar
-se ele possui “aquele cadeado” falando que a conexão é segura (ou, ao invés de
-usar **HTTP** no início do
+Certamente, você já deve ter ouvido algum especialista em segurança online
+explicando que, uma das primeiras coisas a se verificar para saber se um
+e-commerce qualquer é seguro, é verificar se ele possui “aquele cadeado” falando
+que a conexão é segura (ou, ao invés de usar **HTTP** no início do
 [domínio](/2018/dominio-e-hospedagem-guia-para-leigos/), usar **HTTPS**).
 
 Na verdade, todos os sites que utilizam
@@ -78,8 +77,8 @@ Virtualhost para **Apache**.
 Se você ainda não instalou nem configurou nenhum desses servidores Web, siga um
 dos tutoriais abaixo:
 
-- [nginx + php-fpm no Linux (Debian ou Ubuntu)](/2018/nginx-php-fpm-no-linux/)
-- [Como instalar e configurar o Apache2 e o PHP-FPM no Ubuntu ou Debian](/2018/apache2-php-fpm-ubuntu-debian/)
+- nginx + php-fpm no Linux (Debian ou Ubuntu)
+- Como instalar e configurar o Apache2 e o PHP-FPM no Ubuntu ou Debian
 
 Feito isso, agora é só prosseguir com o tutorial.
 
@@ -118,7 +117,7 @@ A única coisa que você precisa alterar são os domínios. Geralmente, um domí
 tem duas versões:
 
 - meudominio.com.br
-- www.meudominio.com.br
+- www<!-- -->.meudominio.com.br
 
 Ambas apontando para o mesmo local, se esse for o seu caso, no comando acima
 altere apenas a parte “meudominio.com.br” para o seu domínio nos dois locais.
@@ -303,7 +302,7 @@ Eu criei um virtualhost simples aqui no apache na porta 80 que ficou assim:
 </VirtualHost>
 ```
 
-Um virtualhost bem básico com [PHP-FPM](/2018/apache2-php-fpm-ubuntu-debian/).
+Um virtualhost bem básico com PHP-FPM.
 
 Para certificado SSL-TLS, vou clonar esse virtualhost, porém adicionando algumas
 coisinhas, veja:
