@@ -17,6 +17,7 @@
     "test:rss": "node scripts/test_rss_images.mjs",
     "check:css-tokens": "node scripts/check_css_tokens.mjs",
     "test:css-tokens": "node --test scripts/test_css_tokens.mjs",
+    "test:publish-gate": "node --test scripts/test_publish_gate.mjs",
     "test:utils": "node --test scripts/test_utils.mjs",
     "test:pages": "node --test scripts/test_pages.mjs",
     "visual-diff": "node scripts/visual_diff.mjs",
@@ -35,8 +36,12 @@
     "@playwright/test": "^1.63.0",
     "astro": "^7.0.6",
     "astro-pagefind": "2.0.1",
+    "js-yaml": "^4.3.0",
     "pagefind": "1.5.0",
-    "typescript": "^5.9.3"
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5"
   },
   "overrides": {
     "pagefind": "1.5.0",

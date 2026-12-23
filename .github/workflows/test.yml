@@ -45,6 +45,9 @@ jobs:
       - name: test:rss
         run: npm run test:rss
 
+      - name: test:publish-gate
+        run: npm run test:publish-gate
+
       - name: test:utils
         run: npm run test:utils
 
