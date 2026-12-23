@@ -587,7 +587,7 @@ PersistentKeepalive = 25
 [Peer]
 PublicKey = <chave pública do m132>
 AllowedIPs = 10.100.0.25/32, fd10:100::25/128
-Endpoint = 187.108.118.25:51820
+Endpoint = 203.0.113.25:51820
 PersistentKeepalive = 25
 ```
 
