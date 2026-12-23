@@ -119,6 +119,13 @@ import PillLink from './PillLink.astro';
     max-width: 80%;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title {
+      animation: none;
+      border-right-color: transparent;
+    }
+  }
+
   @keyframes typewritter {
     0% {
       width: 0;

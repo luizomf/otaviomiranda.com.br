@@ -179,6 +179,7 @@ const audioSrc = entry.data.audio;
   imageType={ogImageType}
   imageAlt={entry.data.title}
   ogType='article'
+  contentId='post-content'
 >
   <Header />
 
@@ -211,7 +212,11 @@ const audioSrc = entry.data.audio;
         {
           audioSrc && (
             <div class='post-audio'>
-              <audio controls preload='none'>
+              <audio
+                controls
+                preload='none'
+                aria-label={`Ouvir: ${entry.data.title}`}
+              >
                 <source src={audioSrc} type='audio/ogg; codecs=opus' />
               </audio>
             </div>

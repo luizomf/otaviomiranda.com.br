@@ -69,7 +69,12 @@ const blogPageTitle = `Blog - Página ${page.currentPage} de ${page.lastPage} | 
 const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do blog do Otávio Miranda, com tutoriais e notas sobre programação, Linux, DevOps, segurança, IA e engenharia de software.`;
 ---
 
-<BaseLayout title={blogPageTitle} description={blogPageDescription}>
+<BaseLayout
+  title={blogPageTitle}
+  description={blogPageDescription}
+  searchable={false /* a hit here only points at a list of posts */}
+  contentId='blog-archive'
+>
   <Header />
 
   <ThemeToggle />
@@ -81,6 +86,7 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
     spacing='page'
   >
     <SectionHeader
+      as='h1'
       eyeball='Arquivo'
       title='Todos os posts'
       description={`Página ${page.currentPage} de ${page.lastPage}. Explorando o acervo de tutoriais e anotações.`}

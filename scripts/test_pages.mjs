@@ -14,6 +14,17 @@ const hrefs = ($, selector) =>
   $(selector)
     .map((_, link) => $(link).attr('href'))
     .get();
+const NEWEST_POST = hrefs(load('/blog/1/'), '#blog-archive li > a')[0];
+
+// WCAG contrast of a code color on the code block's background.
+const luminance = hex => {
+  const [r, g, b] = hex
+    .match(/\w{2}/g)
+    .map(pair => parseInt(pair, 16) / 255)
+    .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = hex => (luminance(hex) + 0.05) / (luminance('#1a1b26') + 0.05);
 const isBuilt = href => existsSync(path.join(dist, href, 'index.html'));
 
 test('home shows every section, the newest posts and the courses', () => {
@@ -67,6 +78,43 @@ test('archive pages link to their neighbours only', () => {
   assert.deepEqual(neighbours(1), ['/blog/2']);
   assert.deepEqual(neighbours(2), ['/blog/1', '/blog/3']);
   assert.deepEqual(neighbours(last), [`/blog/${last - 1}`]);
+});
+
+test('every page has one h1 and its skip link lands on the content', () => {
+  for (const page of ['/', '/blog/1/', '/contacts/', NEWEST_POST]) {
+    const $ = load(page);
+    assert.equal($('h1').length, 1, `${page}: h1`);
+
+    const skip = $('a.skip-link').attr('href');
+    if (page === '/')
+      assert.equal(skip, undefined); // no navigation to skip
+    else assert.equal($(skip).length, 1, `${page}: skip link target`);
+  }
+});
+
+test('the search indexes posts, not the lists of posts', () => {
+  const isIndexed = page => load(page)('[data-pagefind-body]').length === 1;
+
+  assert.ok(isIndexed('/'));
+  assert.ok(isIndexed('/contacts/'));
+  assert.ok(isIndexed('/editor/'));
+  assert.ok(isIndexed(NEWEST_POST));
+  assert.ok(!isIndexed('/blog/1/'));
+});
+
+test('code keeps no color under the WCAG AA contrast', () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const colors = new Map();
+  for (const file of posts) {
+    const html = readFileSync(path.join(dist, file), 'utf8');
+    for (const [, color] of html.matchAll(/<span style="color:(#\w{6})/g)) {
+      if (!colors.has(color)) colors.set(color, file);
+    }
+  }
+  const failing = [...colors].filter(([color]) => contrast(color) < 4.5);
+
+  assert.ok(colors.size > 5);
+  assert.deepEqual(failing, [], 'add it to READABLE_CODE_COLORS');
 });
 
 test('every post has one title, a date, comments and the site chrome', () => {

@@ -153,6 +153,10 @@
         );
       }
 
+      const stillStars = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
       function loop() {
         ctx.clearRect(0, 0, w, h);
 
@@ -161,7 +165,7 @@
           p.draw();
         }
 
-        requestAnimationFrame(loop);
+        if (!stillStars) requestAnimationFrame(loop);
       }
 
       let resizeTimeout: NodeJS.Timeout;
@@ -172,6 +176,7 @@
         resizeTimeout = setTimeout(() => {
           resize();
           rebuildParticles();
+          if (stillStars) loop();
         }, 150);
       });
 

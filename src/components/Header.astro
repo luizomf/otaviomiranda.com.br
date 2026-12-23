@@ -86,6 +86,9 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
         var(--color-link-strong-on-dark)
       );
       white-space: nowrap;
+      /* A taller target for thumbs; the margin keeps the bar's height. */
+      padding-block: var(--space-400);
+      margin-block: calc(var(--space-400) * -1);
 
       &:hover {
         text-decoration: underline;

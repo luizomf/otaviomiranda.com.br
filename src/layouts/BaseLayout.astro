@@ -37,6 +37,10 @@ interface Props {
   canonical?: string;
   robots?: string;
   ogType?: string;
+  /** Whether the site search indexes this page. */
+  searchable?: boolean;
+  /** Id of the element after the navigation; adds a skip link to it. */
+  contentId?: string;
 }
 
 const DEFAULT_IMAGE =
@@ -57,6 +61,8 @@ const {
   canonical,
   robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
   ogType = 'website',
+  searchable = true,
+  contentId,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://otaviomiranda.com.br');
@@ -165,7 +171,14 @@ const resolvedImageAlt =
     <link rel='icon' type='image/svg+xml' href='/favicon.svg' sizes='any' />
   </head>
   <body>
-    <main class='main'>
+    {
+      contentId && (
+        <a class='skip-link' href={`#${contentId}`}>
+          Pular para o conteúdo
+        </a>
+      )
+    }
+    <main class='main' data-pagefind-body={searchable ? '' : undefined}>
       <slot />
     </main>
   </body>

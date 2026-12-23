@@ -27,16 +27,18 @@ interface Props {
   eyeball: string;
   title: string;
   description?: string;
+  /** Tag of the title: 'h1' where it names the whole page. */
+  as?: 'h1' | 'h2';
 }
 
-const { eyeball, title, description } = Astro.props;
+const { eyeball, title, description, as: Title = 'h2' } = Astro.props as Props;
 const hasDescription = description || Astro.slots.has('description');
 ---
 
 <header class='section-header'>
   <p class='section-eyeball'>{eyeball}</p>
 
-  <h2 class='section-title'>{title}</h2>
+  <Title class='section-title'>{title}</Title>
 
   {
     hasDescription && (
