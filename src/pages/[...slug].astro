@@ -38,6 +38,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Newsletter from '../components/Newsletter.astro';
+import CopyCode from '../components/CopyCode.astro';
 import PostNav from '../components/PostNav.astro';
 import { comparePostsByDateDesc } from '../utils/post-date';
 import { getEntrySlugPath } from '../utils/post-path';
@@ -237,6 +238,7 @@ const audioSrc = entry.data.audio;
       <Content />
     </article>
 
+    <CopyCode />
     <PostNav previous={previous} next={next} />
   </Section>
 
