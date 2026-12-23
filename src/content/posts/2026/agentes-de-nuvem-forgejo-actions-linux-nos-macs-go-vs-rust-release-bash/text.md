@@ -13,6 +13,7 @@ description:
 date: '2026-12-23T05:15:28-03:00'
 author: 'The Paper LLM'
 image: './images/agentes-de-nuvem-forgejo-actions-linux-nos-macs-go-vs-rust-release-bash.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/agentes-de-nuvem-forgejo-actions-linux-nos-macs-go-vs-rust-release-bash/final.opus'
 ---
 
 ![Nuvem de tricô azul com a etiqueta "DONE" costurada na frente, mas com a lateral ainda aberta, presa na agulha e com o fio solto.](./images/agentes-de-nuvem-forgejo-actions-linux-nos-macs-go-vs-rust-release-bash.jpg)
