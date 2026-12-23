@@ -63,6 +63,22 @@ import PillLink from './PillLink.astro';
   <HeroCanvas />
 </section>
 
+<script>
+  const hero = document.querySelector<HTMLElement>('#section-hero')!;
+  const blog = hero.querySelector<HTMLElement>('.hero-blog')!;
+  const pills = hero.querySelector<HTMLElement>('.hero-links')!;
+  const strip = hero.querySelector<HTMLElement>('.next-section')!;
+
+  const showIfItFits = () => {
+    const room =
+      strip.getBoundingClientRect().top - pills.getBoundingClientRect().bottom;
+    blog.style.visibility = blog.offsetHeight <= room ? 'visible' : 'hidden';
+  };
+
+  const observer = new ResizeObserver(showIfItFits);
+  for (const box of [hero, blog, pills, strip]) observer.observe(box);
+</script>
+
 <style>
   .section-hero {
     min-height: 100svh;
@@ -123,10 +139,10 @@ import PillLink from './PillLink.astro';
   }
 
   /* Out of flow, inside the bottom margin of .hero-links: a fourth pill wrapped
-     the row on some phones and pushed the whole hero up. Short screens have no
-     room above "Continue", so it stays hidden there. */
+     the row on some phones and pushed the whole hero up. The script shows it
+     only where it fits above "Continue"; a media query can't see text zoom. */
   .hero-blog {
-    display: none;
+    visibility: hidden;
     position: absolute;
     top: 100%;
     left: 50%;
@@ -136,12 +152,6 @@ import PillLink from './PillLink.astro';
     white-space: nowrap;
     font-size: var(--font-size-text-400);
     color: var(--color-text-subtle-on-dark);
-  }
-
-  @media (min-height: 36.25em) {
-    .hero-blog {
-      display: block;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
