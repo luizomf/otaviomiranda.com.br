@@ -47,6 +47,26 @@ function isHtmlComment(node) {
   return value.startsWith('<!--') && value.endsWith('-->');
 }
 
+// tokyo-night colors under WCAG AA's 4.5:1 on its own background: comments were
+// 2.5:1, unreadable on a phone in daylight. Same hues, lighter.
+const READABLE_CODE_COLORS = {
+  '#51597d': '#7f87b0', // comments: 4.9:1
+  '#ba3c97': '#d06ab2', // invalid / template expressions: 5.1:1
+};
+
+const readableCodeColors = {
+  name: 'readable-code-colors',
+  span(node) {
+    const { style } = node.properties;
+    if (typeof style !== 'string') return;
+
+    node.properties.style = style.replace(
+      /#[\da-f]{6}/gi,
+      color => READABLE_CODE_COLORS[color.toLowerCase()] ?? color,
+    );
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   // URL final do site — usada pelo sitemap, canonical URLs e Open Graph
@@ -64,6 +84,7 @@ export default defineConfig({
       // Tema que se assemelha ao legacy dark highlighter
       // theme: 'github-dark-high-contrast',
       theme: 'tokyo-night',
+      transformers: [readableCodeColors],
       wrap: true, // Forca a quebra de linha em telas pequenas ao inves de scroll infinito
       langAlias: {
         mjs: 'javascript',
