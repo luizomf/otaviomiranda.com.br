@@ -39,6 +39,11 @@ servidor.
 
 ## Proxmox corrige duas rotas até o root do servidor, uma pelo console e outra de dentro da VM, e a correção do QEMU já ganhou um complemento
 
+> **Atualização (24/12):** a versão 11.1.3-7 do `pve-qemu-kvm` já chegou ao
+> `pve-no-subscription`, o repositório do Proxmox VE 9 para quem não tem
+> assinatura. Fonte:
+> [lista de pacotes do repositório](https://download.proxmox.com/debian/pve/dists/trixie/pve-no-subscription/binary-amd64/).
+
 O Proxmox VE é um sistema para rodar máquinas virtuais e contêineres num
 servidor próprio, muito usado em empresas e em laboratórios caseiros. A máquina
 física é o host. Quem controla o host controla tudo o que roda nele.

@@ -414,7 +414,12 @@ Fontes: [post de Joseph Liu](https://jo3-l.dev/posts/chonky-sdk/),
   vulnerável.
 
   As notas ligam a CVE-2026-150246 ao tratamento das opções `--prefix`, `--root`
-  e `--`. Nem as notas nem o anúncio explicam como a falha é explorada. Fontes:
+  e `--`. O anúncio público explica a exploração, que dá root a um usuário
+  local: ele troca o próprio nome de exibição no AccountsService, que roda como
+  root, por um texto que o `usermod` lê como a opção `--prefix`, e um link
+  simbólico leva a gravação ao `/etc/passwd` do sistema. Já havia um exploit
+  público. Fontes:
+  [anúncio na oss-security](https://www.openwall.com/lists/oss-security/2026/12/15/1),
   [LWN](https://lwn.net/Articles/1114185/),
   [versões do shadow-utils](https://github.com/shadow-maint/shadow/releases).
 

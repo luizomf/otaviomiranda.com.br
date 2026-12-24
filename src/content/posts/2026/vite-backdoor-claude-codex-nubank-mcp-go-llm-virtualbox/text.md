@@ -56,10 +56,11 @@ duas consequências.
 
 **As versões.** Estão afetadas as séries 4.0.0 a 6.4.5, 7.0.0 a 7.3.7, 8.0.0 a
 8.1.6, 8.2.0 a 8.2.4 e 8.3.0 a 8.3.6, além do `vite-plus` até 1.5.0. As
-correções estão nas versões 6.4.6, 7.3.8, 8.1.7, 8.2.5 e 8.3.7, e no `vite-plus`
+correções estão nas versões 6.4.6, 7.3.8, 8.1.7, 8.2.6 e 8.3.7, e no `vite-plus`
 1.5.1. Segundo a SecurityWeek, elas saíram em 9 de novembro. O aviso do Vite,
 com uma prova de conceito, ficou público no GitHub em 10 de novembro, no horário
-UTC.
+UTC. Ele cita a 8.2.5, mas essa versão não está no npm: quem usa a série 8.2
+deve instalar a 8.2.6.
 
 **A linha do tempo da exploração.** A empresa de segurança Lupovis diz ter visto
 a primeira família de ataques nos seus sensores a partir de 15 de novembro. O
