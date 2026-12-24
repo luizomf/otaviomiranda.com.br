@@ -100,6 +100,11 @@ Fonte: [CloudOpsBench, no arXiv](https://arxiv.org/abs/2612.35297v1).
 
 ## Forgejo tem uma falha sem correção no Actions, já usada contra o próprio projeto, e recomenda desligar o recurso
 
+> **Atualização (24/12):** a correção saiu na quarta (23), nas versões 17.0.5 e
+> 15.0.15. Segundo o Forgejo, depois de atualizar, o Actions pode ser religado
+> com segurança. Fonte:
+> [aviso de segurança do Forgejo](https://codeberg.org/forgejo/security-announcements/issues/66).
+
 **O aviso.** O Forgejo é uma plataforma de Git que você hospeda no próprio
 servidor, parecida com o GitHub. Na tarde de terça-feira (22), o projeto avisou
 que existe uma falha sem correção, explorável pelo Forgejo Actions. O atacante

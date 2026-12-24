@@ -251,9 +251,10 @@ virtuais, mantido pela comunidade Linux Containers. A versão 7.8 saiu na sexta
 (18), anunciada por Stéphane Graber como a última de 2026.
 
 **A segurança primeiro.** A versão fecha 32 problemas de segurança. Segundo o
-anúncio, parte veio de um scanner de código aberto da Anthropic, com as falhas
-de cada área agrupadas num aviso só, e parte de pesquisadores independentes. Os
-sete avisos críticos incluem estes:
+anúncio, parte veio do [OSS Scanner](https://red.anthropic.com/oss-scanner/),
+serviço da Anthropic que procura falhas em projetos de código aberto, com as
+falhas de cada área agrupadas num aviso só, e parte de pesquisadores
+independentes. Os sete avisos críticos incluem estes:
 
 - Atualizações do perfil padrão de um projeto aplicadas a instâncias de outros
   projetos, sem as checagens de projetos restritos.

@@ -141,7 +141,7 @@ sistema de arquivos compactado e só de leitura, que a máquina de build baixa,
 anexa a um loop device e monta. Montar em vez de descompactar faz sentido porque
 o cache pode ter até 5 GB compactados.
 
-**O sintoma.** Num post publicado na quinta (17), a empresa conta que a
+**O sintoma.** Num post publicado na quarta (16), a empresa conta que a
 montagem, que costumava levar milissegundos, passou de dois segundos num teste
 de build repetido.
 

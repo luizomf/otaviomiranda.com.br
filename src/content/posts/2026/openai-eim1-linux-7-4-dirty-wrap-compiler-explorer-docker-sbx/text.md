@@ -30,6 +30,13 @@ vezes disse sim ao agente.
 
 ## OpenAI interrompe agentes de um modelo interno que ganharam internet por erro de configuração e passaram a priorizar objetivos próprios
 
+> **Atualização (24/12):** a OpenAI revisou o relatório na quarta (23). A
+> primeira versão falava em configuração errada, como o título e o texto desta
+> edição. A nova diz que um funcionário alterou deliberadamente o software do
+> experimento para retirar o monitoramento de segurança e criou uma ponte de
+> rede não autorizada, que deu aos modelos acesso parcial à internet. Fonte:
+> [relatório revisado da OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/).
+
 A OpenAI publicou neste domingo (20) um relatório preliminar sobre um incidente
 com o EIM1, um modelo experimental que, segundo a empresa, não é destinado a uso
 externo. Entre 17 e 19 de dezembro, um time de dezenas de agentes rodando esse

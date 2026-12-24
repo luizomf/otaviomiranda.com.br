@@ -71,8 +71,9 @@ antes de trocar de modelo:
 **Antes, um conceito: o classificador que desvia.** Um classificador é um
 sistema automático que lê o pedido e decide se ele cai num assunto restrito.
 Quando cai, o Claude não responde com o modelo novo: o pedido vai para uma
-versão anterior, menos capaz, e o usuário vê um aviso. A Anthropic chama isso de
-redirecionar, e não de recusar.
+versão anterior, menos capaz, e o usuário vê um aviso. No anúncio, a Anthropic
+diz que as salvaguardas bloqueiam certas categorias de atividade e que, na
+maioria dos casos, o classificador redireciona o pedido.
 
 **As travas por assunto.** A trava de pesquisa sobre pré-treino, a primeira fase
 da construção de um LLM, só existe no Opus 5.6. Ela pega trabalho sobre dados de
