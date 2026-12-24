@@ -182,6 +182,11 @@ function loadMonaco() {
   });
 }
 
+// Tab types a tab in the editor, so a keyboard needs another way out of it.
+const isMac = /Mac/.test(navigator.userAgent);
+const tabKeys = isMac ? 'Ctrl+Shift+M' : 'Ctrl+M';
+$('tab-keys').textContent = tabKeys;
+
 async function boot() {
   const monaco = await loadMonaco();
   monaco.editor.defineTheme('workspace-dark', {
@@ -307,6 +312,7 @@ Choose **New document** from the menu, drop in something you already wrote, or s
 **The workspace is ready. The next idea is yours.**
 `,
     language: 'markdown',
+    ariaLabel: `Editor content. ${tabKeys} makes Tab leave the editor.`,
     theme: 'workspace-dark',
     fontSize: 14,
     fontFamily: '"FiraMono Nerd Font", "SFMono-Regular", Consolas, monospace',
@@ -364,6 +370,14 @@ Choose **New document** from the menu, drop in something you already wrote, or s
   });
   setting('wrap', preferences.wrap);
   $('wrap').addEventListener('click', toggleWrap);
+  let tabLeaves = false;
+  const toggleTab = () => {
+    tabLeaves = !tabLeaves;
+    editor.updateOptions({ tabFocusMode: tabLeaves });
+    setting('tab', tabLeaves);
+  };
+  setting('tab', tabLeaves);
+  $('tab').addEventListener('click', toggleTab);
   const applyPreviewTheme = () => {
     previewPane.dataset.theme = preferences.darkPreview ? 'dark' : 'light';
     setting('preview-theme', preferences.darkPreview);
@@ -373,6 +387,16 @@ Choose **New document** from the menu, drop in something you already wrote, or s
     preferences.darkPreview = !preferences.darkPreview;
     applyPreviewTheme();
     savePreferences(preferences);
+  });
+  editor.addAction({
+    id: 'workspace.tabLeaves',
+    label: 'Toggle Tab Leaves the Editor',
+    keybindings: [
+      isMac
+        ? monaco.KeyMod.WinCtrl | monaco.KeyMod.Shift | monaco.KeyCode.KeyM
+        : monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyM,
+    ],
+    run: toggleTab,
   });
   editor.addAction({
     id: 'workspace.wordWrap',

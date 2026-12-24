@@ -214,6 +214,8 @@ The browser-based Markdown workspace at `/editor/` includes:
 - Write, split, and read layouts; a draggable divider (double-click to reset).
 - Zen mode in every layout, with an exit handle and Escape shortcut.
 - Word wrap (`Alt+Z`), optional Vim motions, and synchronized scrolling.
+- `Ctrl+M` (`Ctrl+Shift+M` on a Mac) makes Tab leave the editor instead of
+  typing.
 - Light/dark preview with styled tables, quotes, task lists, and highlighted
   code.
 - Open or drop one `.md`, `.markdown`, or `.txt` file (up to 10 MB).

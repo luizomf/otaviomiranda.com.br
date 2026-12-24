@@ -47,8 +47,11 @@ export function createPreview(element) {
       FORBID_ATTR: ['style', 'id', 'name'],
     });
     for (const input of element.querySelectorAll('input')) {
-      if (input.type === 'checkbox') input.disabled = true;
-      else input.remove();
+      if (input.type === 'checkbox') {
+        input.disabled = true;
+        const task = input.closest('li')?.textContent.trim().split('\n')[0];
+        input.setAttribute('aria-label', task || 'Task');
+      } else input.remove();
     }
     // Preview navigation must not replace the workspace and lose the document.
     for (const link of element.querySelectorAll('a[href]')) {
