@@ -31,7 +31,7 @@ Personal site and blog. Astro SSG, deployed to GitHub Pages by
 | `src/content/posts/`    | Posts: `<year>/<slug>/text.md` + frontmatter, `images/`, `tts.txt`           |
 | `src/content.config.ts` | Zod schema for content collection                                            |
 | `src/config/`           | Static data (courses, testimonials, contacts, coupon)                        |
-| `src/utils/`            | `post-date.ts`, `post-path.ts`, `shared-pictures.ts` — helpers for posts     |
+| `src/utils/`            | `post-author.ts`, `post-date.ts`, `post-path.ts`, `shared-pictures.ts`       |
 | `scripts/`              | Build checks, their tests, `new_post.mjs`, one-off migration scripts         |
 | `astro.config.mjs`      | Astro config — site URL, integrations, image settings                        |
 
