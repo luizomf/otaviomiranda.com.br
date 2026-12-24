@@ -123,7 +123,8 @@ export function inspectPictures({ dist, posts }) {
     .filter(([file]) => !built.includes(file))
     .map(([file, from]) => `${from} -> /${file}`);
 
-  // Originals are published byte for byte, under a name with a hash.
+  // Originals are published byte for byte, as name.hash.ext. Two equal files share
+  // one address, so a new post's copy of an old picture could rename the old one.
   const bySize = Map.groupBy(
     built.filter(file => PICTURE.test(file)),
     file => statSync(path.join(dist, file)).size,
@@ -132,8 +133,10 @@ export function inspectPictures({ dist, posts }) {
   const kept = new Set();
   for (const [source, post] of sharedOriginals(posts)) {
     const bytes = readFileSync(source);
-    const copies = (bySize.get(bytes.length) ?? []).filter(file =>
-      readFileSync(path.join(dist, file)).equals(bytes),
+    const copies = (bySize.get(bytes.length) ?? []).filter(
+      file =>
+        path.basename(file).startsWith(`${path.parse(source).name}.`) &&
+        readFileSync(path.join(dist, file)).equals(bytes),
     );
     if (copies.length === 0)
       lost.push(`${post}: ${path.relative(posts, source)}`);

@@ -84,6 +84,12 @@ test('a post that has been in the feed keeps the originals of its pictures', () 
     1,
     'same size, other bytes',
   );
+  assert.equal(
+    inspect({ posts, dist: { '_astro/copy.hash.jpg': 'original' } }).lost
+      .length,
+    1,
+    'same bytes, published under another name',
+  );
 });
 
 test('a post from when cards were originals keeps its card, however written', () => {
