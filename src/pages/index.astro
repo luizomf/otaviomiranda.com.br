@@ -26,6 +26,7 @@ import Testimonials from '../components/Testimonials.astro';
 import Footer from '../components/Footer.astro';
 import Newsletter from '../components/Newsletter.astro';
 import RecentPosts from '../components/RecentPosts.astro';
+import { HOME_COUPON, isCouponActive } from '../config/coupon';
 ---
 
 <BaseLayout>
@@ -35,8 +36,8 @@ import RecentPosts from '../components/RecentPosts.astro';
   <!-- 2. Courses Section -->
   <Courses />
 
-  <!-- 3. Coupon Section -->
-  <Coupon />
+  <!-- 3. Coupon Section, while the code is valid -->
+  {isCouponActive(HOME_COUPON) && <Coupon />}
 
   <!-- 4. Blog Posts Static Placeholder (Will become dynamic later) -->
   <RecentPosts />
