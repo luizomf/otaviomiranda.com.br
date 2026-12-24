@@ -112,6 +112,7 @@ async function main() {
   for (const filePath of htmlFiles) {
     const html = await fs.readFile(filePath, 'utf8');
     const $ = cheerio.load(html);
+    if ($('meta[http-equiv="refresh"]').length > 0) continue; // a redirect
     const relativePath = getRootRelativePath(filePath);
     const distRelativePath = getDistRelativePath(filePath);
     const documentTitle = $('title').first().text().trim();

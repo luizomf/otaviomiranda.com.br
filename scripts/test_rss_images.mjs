@@ -41,7 +41,7 @@ const posts = [
       author: 'Test',
       image: './images/missing-cover.png',
     },
-    body: '# Heading\n\nBefore **bold**.\n\n<!-- private comment -->\n\n![Existing](./images/photo.png "Photo title")\n\n![Missing](./images/missing.png)\n\nAfter [link](https://example.test/page).\n\n`![Code](./images/code.png)`\n\n![External](https://unreachable.invalid/photo.jpg?size=2&mode=original)\n\n![Protocol relative](//unreachable.invalid/photo.jpg)\n\n![Public](/images/public.jpg)\n\n![Reference][picture]\n\n[picture]: images/photo.png',
+    body: '# Heading\n\nBefore **bold**.\n\n<!-- private comment -->\n\n![Existing](./images/photo.png "Photo title")\n\n![Missing](./images/missing.png)\n\nAfter [link](https://example.test/page).\n\nSee [another post](/2026/second/#part) and [a CDN](//cdn.example.test/x).\n\n`![Code](./images/code.png)`\n\n![External](https://unreachable.invalid/photo.jpg?size=2&mode=original)\n\n![Protocol relative](//unreachable.invalid/photo.jpg)\n\n![Public](/images/public.jpg)\n\n![Reference][picture]\n\n[picture]: images/photo.png',
   },
   {
     // The collection ID is not a filesystem path (case and spaces matter).
@@ -185,6 +185,16 @@ try {
     assert.equal(body('a').attr('href'), 'https://example.test/page');
     assert.equal(body('code').text(), '![Code](./images/code.png)');
     assert.doesNotMatch(body.html(), /private comment/);
+  });
+  await test('links to other pages of the site work outside it', () => {
+    const hrefs = body('a')
+      .map((_, link) => body(link).attr('href'))
+      .get();
+    assert.deepEqual(hrefs, [
+      'https://example.test/page',
+      'https://example.test/2026/second/#part',
+      '//cdn.example.test/x',
+    ]);
   });
   await test('external and public images retain their URLs without fetching', () => {
     assert.equal(

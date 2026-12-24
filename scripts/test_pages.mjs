@@ -91,6 +91,47 @@ test('a wrong address gets a page with a way out, kept out of search engines', (
   assert.ok($('main a[href="/blog/1/"]').length > 0);
 });
 
+test('/blog/ leads to the archive', () => {
+  assert.equal(
+    load('/blog/')('meta[http-equiv=refresh]').attr('content'),
+    '0;url=/blog/1/',
+  );
+});
+
+// The card looks for pictures in `images/`; without one it shows a course.
+test('a post with a picture of its own is shared with it', () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const wrong = posts.filter(file => {
+    const $ = load(path.dirname(file));
+    const card = $('meta[property="og:image"]').attr('content');
+    return (
+      $('.article img[src^="/_astro/"]').length > 0 &&
+      !new URL(card).pathname.startsWith('/_astro/')
+    );
+  });
+
+  assert.deepEqual(wrong, []);
+});
+
+test('links with the same text say where they go', () => {
+  const $ = load('/');
+  const names = $('main a[href]')
+    .map((_, link) => $(link).attr('aria-label') ?? $(link).text().trim())
+    .get();
+  const targets = Map.groupBy(
+    $('main a[href]').toArray(),
+    (_, index) => names[index],
+  );
+  const vague = [...targets].filter(
+    ([, links]) => new Set(links.map(link => $(link).attr('href'))).size > 1,
+  );
+
+  assert.deepEqual(
+    vague.map(([name]) => name),
+    [],
+  );
+});
+
 test('posts link to their neighbours in the archive', () => {
   const [newest, second, third] = hrefs(
     load('/blog/1/'),

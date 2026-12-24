@@ -41,6 +41,12 @@ export async function GET(context: APIContext) {
             html(token) {
               return isHtmlComment(token.text) ? '' : false;
             },
+            link(token) {
+              // Readers show the item away from the site, where /a/path/ leads nowhere.
+              if (token.href.startsWith('/') && !token.href.startsWith('//'))
+                token.href = new URL(token.href, context.site).href;
+              return false;
+            },
             image(token) {
               // Keep external and public-root references on Marked's normal path.
               if (/^(?:[a-z][a-z\d+.-]*:|\/)/i.test(token.href)) return false;
