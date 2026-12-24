@@ -377,9 +377,9 @@ outros nodes que vão forçar o uso de **Hub-and-spoke**. Já falaremos sobre is
 
 Os dispositivos são (por hostname):
 
-- `m132` - Laptop - `192.168.0.108/24`
-- `m4128` - Laptop - `192.168.0.109/24`
-- `fedoraair` - Laptop - `192.168.0.114/24`
+- `m132` - Laptop - `192.168.1.25/24`
+- `m4128` - Laptop - `192.168.1.26/24`
+- `fedoraair` - Laptop - `192.168.1.27/24`
 - `Smartphone` - iOS - `Dinâmico`
 
 **Hostinger (São Paulo)**
@@ -387,9 +387,9 @@ Os dispositivos são (por hostname):
 Sem segredo aqui. Todos estão nos datacenters da Hostinger, de cara para a
 Internet. São 3 VPSs.
 
-- `kvm2` - VPS - `76.13.71.178/24`
-- `kvm4` - VPS - `191.101.70.130/23`
-- `kvm8` - VPS - `89.116.73.152/24`
+- `kvm2` - VPS - `192.0.2.2/24`
+- `kvm4` - VPS - `198.51.100.4/24`
+- `kvm8` - VPS - `198.51.100.8/24`
 
 **VM Google Cloud Platform (Iowa, EUA)**
 
@@ -584,7 +584,7 @@ replicar.
 [Peer]
 PublicKey = <chave pública do kvm4>
 AllowedIPs = 10.100.0.4/32, fd10:100::4/128
-Endpoint = 191.101.70.130:51820
+Endpoint = 198.51.100.4:51820
 PersistentKeepalive = 25
 
 # m132 - Laptop na rede local
@@ -685,14 +685,14 @@ Address = 10.100.0.4/24, fd10:100::4/64
 [Peer]
 PublicKey = <chave pública do kvm2>
 AllowedIPs = 10.100.0.0/24, fd10:100::0/64
-Endpoint = 76.13.71.178:51820
+Endpoint = 192.0.2.2:51820
 PersistentKeepalive = 25
 
 # kvm8 - Mesh direto (VPS com IP fixo)
 [Peer]
 PublicKey = <chave pública do kvm8>
 AllowedIPs = 10.100.0.8/32, fd10:100::8/128
-Endpoint = 89.116.73.152:51820
+Endpoint = 198.51.100.8:51820
 PersistentKeepalive = 25
 ```
 
@@ -726,39 +726,39 @@ Address = 10.100.0.25/24, fd10:100::25/64
 [Peer]
 PublicKey = <chave pública do kvm2>
 AllowedIPs = 10.100.0.0/24, fd10:100::0/64
-Endpoint = 76.13.71.178:51820
+Endpoint = 192.0.2.2:51820
 PersistentKeepalive = 25
 
 # kvm4 - Mesh direto
 [Peer]
 PublicKey = <chave pública do kvm4>
 AllowedIPs = 10.100.0.4/32, fd10:100::4/128
-Endpoint = 191.101.70.130:51820
+Endpoint = 198.51.100.4:51820
 PersistentKeepalive = 25
 
 # kvm8 - Mesh direto
 [Peer]
 PublicKey = <chave pública do kvm8>
 AllowedIPs = 10.100.0.8/32, fd10:100::8/128
-Endpoint = 89.116.73.152:51820
+Endpoint = 198.51.100.8:51820
 PersistentKeepalive = 25
 
 # m4128 - Vizinho de LAN (Endpoint local!)
 [Peer]
 PublicKey = <chave pública do m4128>
 AllowedIPs = 10.100.0.26/32, fd10:100::26/128
-Endpoint = 192.168.0.109:51820
+Endpoint = 192.168.1.26:51820
 PersistentKeepalive = 25
 
 # fedoraair - Vizinho de LAN (Endpoint local!)
 [Peer]
 PublicKey = <chave pública do fedoraair>
 AllowedIPs = 10.100.0.27/32, fd10:100::27/128
-Endpoint = 192.168.0.114:51820
+Endpoint = 192.168.1.27:51820
 PersistentKeepalive = 25
 ```
 
-Repare nos Endpoints dos vizinhos de LAN: `192.168.0.x`. São IPs internos da
+Repare nos Endpoints dos vizinhos de LAN: `192.168.1.x`. São IPs internos da
 rede local. Quando o `m132` quer falar com o `m4128`, ele vai direto pela rede
 local, sem sair para a Internet e sem passar pelo Hub.
 
@@ -784,21 +784,21 @@ Address = 10.100.0.28/24, fd10:100::28/64
 [Peer]
 PublicKey = <chave pública do kvm2>
 AllowedIPs = 10.100.0.0/24, fd10:100::0/64
-Endpoint = 76.13.71.178:51820
+Endpoint = 192.0.2.2:51820
 PersistentKeepalive = 25
 
 # kvm4 - Mesh direto
 [Peer]
 PublicKey = <chave pública do kvm4>
 AllowedIPs = 10.100.0.4/32, fd10:100::4/128
-Endpoint = 191.101.70.130:51820
+Endpoint = 198.51.100.4:51820
 PersistentKeepalive = 25
 
 # kvm8 - Mesh direto
 [Peer]
 PublicKey = <chave pública do kvm8>
 AllowedIPs = 10.100.0.8/32, fd10:100::8/128
-Endpoint = 89.116.73.152:51820
+Endpoint = 198.51.100.8:51820
 PersistentKeepalive = 25
 ```
 
