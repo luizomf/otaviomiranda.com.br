@@ -606,6 +606,9 @@ test('a keyboard can leave the editor, and task boxes have names', async ({
     'aria-pressed',
     'true',
   );
+  await expect(page.getByRole('status')).toHaveText(
+    'Tab now leaves the editor.',
+  );
   await page.keyboard.press('Tab');
   await expect(page.locator('#editor-divider')).toBeFocused();
 

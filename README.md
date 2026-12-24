@@ -242,5 +242,6 @@ npm run dev -- --host 127.0.0.1 --port 4321
 ```
 
 In another terminal, run `npm run test:editor`. Set `EDITOR_TEST_URL` to test
-another running server, including an Astro preview of the production build.
-Tests use a separate headless browser profile, never your personal tabs.
+another running server. CI runs them against `npm run preview`, the built site:
+the dev server reloads open pages while it warms up. Tests use a separate
+headless browser profile, never your personal tabs.

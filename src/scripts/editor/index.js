@@ -375,6 +375,7 @@ Choose **New document** from the menu, drop in something you already wrote, or s
     tabLeaves = !tabLeaves;
     editor.updateOptions({ tabFocusMode: tabLeaves });
     setting('tab', tabLeaves);
+    status(tabLeaves ? 'Tab now leaves the editor.' : 'Tab now types a tab.');
   };
   setting('tab', tabLeaves);
   $('tab').addEventListener('click', toggleTab);
