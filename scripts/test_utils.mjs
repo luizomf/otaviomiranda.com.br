@@ -7,6 +7,8 @@ import {
   getEntrySortDate,
 } from '../src/utils/post-date.ts';
 import { getEntryHref, getEntrySlugPath } from '../src/utils/post-path.ts';
+import { getCouponExpiryLabel, isCouponActive } from '../src/config/coupon.ts';
+import { isWrittenByOtavio } from '../src/utils/post-author.ts';
 import {
   hadOriginalAsCard,
   wasInPictureFeed,
@@ -70,4 +72,23 @@ test('the posts whose original pictures are out there', () => {
   assert.ok(!wasInPictureFeed(new Date('2026-07-31')));
   assert.ok(hadOriginalAsCard(new Date('2026-04-25T23:00:00-03:00')));
   assert.ok(!hadOriginalAsCard(new Date('2026-04-27')));
+});
+
+test('the coupon is on the home until its date, and says that date', () => {
+  const coupon = {
+    code: 'TEST',
+    expiresAt: new Date('2026-06-08T21:14:00-03:00'),
+  };
+
+  assert.ok(isCouponActive(coupon, new Date('2026-06-09T00:13:59Z')));
+  assert.ok(!isCouponActive(coupon, new Date('2026-06-09T00:14:00Z')));
+  assert.equal(getCouponExpiryLabel(coupon), 'Expira em 08/06/2026 às 21h14');
+});
+
+test('only the posts signed by Otávio are his', () => {
+  const by = author => isWrittenByOtavio({ data: { author } });
+
+  assert.ok(by('Otávio Miranda'));
+  assert.ok(by('Luiz Otávio Miranda'));
+  assert.ok(!by('The Paper LLM'));
 });

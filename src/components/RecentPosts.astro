@@ -6,7 +6,7 @@
  *   Renderiza a secao de posts recentes do blog na pagina inicial. Busca
  *   todos os posts da content collection 'posts', ordena por data
  *   decrescente, seleciona os 10 mais recentes e exibe como lista de
- *   links. Inclui um botao "Ver todos os posts" no final.
+ *   links. No final, botoes para todos os posts e para os tutoriais.
  *
  * USADO EM:
  *   - src/pages/index.astro (pagina principal do site)
@@ -57,6 +57,7 @@ const recentPosts: CollectionEntry<'posts'>[] = posts.slice(0, 10);
 
   <div class='blog-all-posts'>
     <PillLink href='/blog/1/' bold>Ver todos os posts</PillLink>
+    <PillLink href='/tutoriais/'>Ver só os tutoriais</PillLink>
   </div>
 </Section>
 
@@ -72,6 +73,8 @@ const recentPosts: CollectionEntry<'posts'>[] = posts.slice(0, 10);
   .blog-all-posts {
     margin-top: var(--space-1500);
     display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-500);
     justify-content: center;
     max-width: 72ch;
     margin-inline: auto;

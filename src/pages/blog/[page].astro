@@ -36,15 +36,11 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import PillLink from '../../components/PillLink.astro';
+import PostList from '../../components/PostList.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPathsOptions, Page } from 'astro';
 import type { CollectionEntry } from 'astro:content';
-import {
-  comparePostsByDateDesc,
-  getEntryDateLabel,
-  getEntryDateTimeAttr,
-} from '../../utils/post-date';
-import { getEntryHref } from '../../utils/post-path';
+import { comparePostsByDateDesc } from '../../utils/post-date';
 import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import ThemeToggle from '../../components/ThemeToggle.astro';
@@ -60,11 +56,6 @@ interface Props {
 }
 
 const { page } = Astro.props as Props;
-const paginatedPosts = page.data.map((post: CollectionEntry<'posts'>) => ({
-  post,
-  dateLabel: getEntryDateLabel(post),
-  dateTime: getEntryDateTimeAttr(post),
-}));
 const blogPageTitle = `Blog - Página ${page.currentPage} de ${page.lastPage} | Otávio Miranda`;
 const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do blog do Otávio Miranda, com tutoriais e notas sobre programação, Linux, DevOps, segurança, IA e engenharia de software.`;
 ---
@@ -93,32 +84,7 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
     />
 
     <article class='article markdown-body article-body blog-archive-body'>
-      <ul class='blog-list'>
-        {
-          paginatedPosts.map(({ post, dateLabel, dateTime }) => (
-            <li class='blog-post-item'>
-              <a href={getEntryHref(post)} class='blog-post-link'>
-                {post.data.title}
-              </a>
-
-              <div class='blog-post-meta'>
-                {post.data.author && (
-                  <span class='blog-post-author'>{post.data.author}</span>
-                )}
-                {dateLabel && dateTime && (
-                  <time datetime={dateTime} class='blog-post-date'>
-                    {dateLabel}
-                  </time>
-                )}
-              </div>
-
-              {post.data.description && (
-                <p class='blog-post-description'>{post.data.description}</p>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+      <PostList posts={page.data} />
 
       <div class='pagination blog-pagination'>
         <div class='blog-pagination-side blog-pagination-side--prev'>
@@ -145,55 +111,8 @@ const blogPageDescription = `Página ${page.currentPage} de ${page.lastPage} do 
 </BaseLayout>
 
 <style>
-  .blog-list {
-    margin: 0;
-    margin-left: 0;
-    padding-left: 0;
-    list-style: none;
-  }
-
   .blog-archive-body {
     padding-bottom: var(--space-section-bottom);
-  }
-
-  .blog-post-item {
-    margin-bottom: var(--space-600);
-    padding-bottom: var(--space-600);
-  }
-
-  .blog-post-link.blog-post-link {
-    display: block;
-    font-size: var(--font-size-text-600);
-    font-weight: 700;
-    color: light-dark(var(--color-text-strong), var(--color-text-on-dark));
-    text-decoration: none;
-    padding: 1.3rem 0;
-
-    &:hover {
-      color: light-dark(
-        var(--color-text-strong),
-        var(--color-link-on-dark-hover)
-      );
-    }
-  }
-
-  .blog-post-description {
-    color: light-dark(var(--color-text-subtle), var(--color-text-on-dark));
-    font-size: var(--font-size-body);
-    margin: 0;
-    padding-bottom: var(--space-300);
-  }
-
-  .blog-post-meta {
-    display: flex;
-    gap: 1.3rem;
-    margin: 1.3rem 0;
-    flex-wrap: wrap;
-    font-size: var(--font-size-label);
-    color: light-dark(var(--color-text-soft), var(--color-text-on-dark));
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.05em;
   }
 
   .blog-pagination {

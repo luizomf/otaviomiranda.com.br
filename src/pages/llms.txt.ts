@@ -24,12 +24,17 @@ export async function GET(context: APIContext) {
     {
       title: 'Home',
       href: '/',
-      note: 'Main page with profile, courses, coupon, recent posts, testimonials, and newsletter sections.',
+      note: 'Main page with profile, courses, recent posts, testimonials, and newsletter sections.',
     },
     {
       title: 'Courses',
       href: '/#courses',
       note: 'Programming courses by Otávio Miranda, including Python, JavaScript, TypeScript, React, Django, NestJS, and GraphQL.',
+    },
+    {
+      title: 'Tutorials',
+      href: '/tutoriais/',
+      note: 'Every post written by Otávio Miranda himself, on one page. The daily AI-written news roundups are only in the blog archive.',
     },
     {
       title: 'Blog archive',

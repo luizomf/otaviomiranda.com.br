@@ -4,7 +4,7 @@
  *
  * O QUE FAZ:
  *   Barra de navegacao do site exibida nas paginas internas (blog, post, contatos).
- *   Renderiza links para Home, Contatos, Blog e busca dentro de um componente Section.
+ *   Renderiza links para Home, Contatos, Tutoriais, Blog e busca dentro de um componente Section.
  *   Nao aparece na landing page (index), que usa o Hero em vez disso.
  *
  * USADO EM:
@@ -32,7 +32,8 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
   <nav class='nav' aria-label='Navegação principal' data-pagefind-ignore>
     <a class='copyright-link' href='/'>Otávio Miranda</a>
     <div class='nav-actions'>
-      <a href='/contacts/'>Contatos</a>
+      <a class='nav-contacts' href='/contacts/'>Contatos</a>
+      <a href='/tutoriais/'>Tutoriais</a>
       <a href='/blog/1/'>Blog</a>
 
       <div class='site-search' data-pf-theme='dark'>
@@ -216,6 +217,13 @@ const pagefindBundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
     .nav-actions {
       gap: var(--space-500);
+    }
+  }
+
+  /* No room for four items next to the search; the footer links it too. */
+  @media (max-width: 420px) {
+    .nav-contacts {
+      display: none;
     }
   }
 </style>
