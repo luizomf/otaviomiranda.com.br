@@ -4,8 +4,8 @@ import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { imageMetadata } from 'astro/assets/utils';
 import * as cheerio from 'cheerio';
-import sharp from 'sharp';
 import tokyoNight from '@shikijs/themes/tokyo-night';
 import { READABLE_CODE_COLORS } from '../src/config/code-colors.mjs';
 import { inspectPictures } from './check_pictures.mjs';
@@ -124,7 +124,7 @@ test('no share picture is a strip of GIF frames', async () => {
     const { pathname } = new URL(card.attr('content'));
     const picture = path.join(dist, decodeURIComponent(pathname));
     if (!existsSync(picture)) continue; // hosted elsewhere
-    const { width, height } = await sharp(picture).metadata();
+    const { width, height } = await imageMetadata(readFileSync(picture));
     if (height > 2 * width) strips.push(file);
   }
 

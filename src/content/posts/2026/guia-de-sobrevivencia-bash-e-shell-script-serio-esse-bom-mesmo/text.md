@@ -397,9 +397,9 @@ declare -A status_counts
 
 while IFS= read -r line; do
     # Extrai o status HTTP (quinto campo do common log format)
-    status="${line##*\" }"
+    status="${line#*\" }"
     status="${status%% *}"
-    (( status_counts[$status]++ ))
+    status_counts[$status]=$(( ${status_counts[$status]:-0} + 1 ))
 done < access.log
 
 # Relatorio

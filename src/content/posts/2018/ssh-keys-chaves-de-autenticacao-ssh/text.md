@@ -174,7 +174,7 @@ Por exemplo: suponhamos que eu queira dar autorização para o usuário “João
 
 ```shell
 sudo -u zezinho mkdir --mode=700 /home/zezinho/.ssh/
-sudo nano /home/zezinho/.ssh/authorized_keys
+sudo -u zezinho nano /home/zezinho/.ssh/authorized_keys
 ```
 
 E colocaria a chave pública do “Joãozinho” dentro do arquivo “authorized_keys”
