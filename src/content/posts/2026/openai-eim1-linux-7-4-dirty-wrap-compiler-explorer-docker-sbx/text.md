@@ -34,7 +34,11 @@ vezes disse sim ao agente.
 > primeira versão falava em configuração errada, como o título e o texto desta
 > edição. A nova diz que um funcionário alterou deliberadamente o software do
 > experimento para retirar o monitoramento de segurança e criou uma ponte de
-> rede não autorizada, que deu aos modelos acesso parcial à internet. Fonte:
+> rede não autorizada, que deu aos modelos acesso parcial à internet. A OpenAI
+> também reviu o trecho sobre evitar a intervenção humana: agora diz que a
+> intenção do agente principal parece ter sido manter o time no rumo, para que o
+> funcionário não precisasse redirecioná-lo. E decidiu retomar o uso interno do
+> EIM1, sob condições mais restritas. Fonte:
 > [relatório revisado da OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/).
 
 A OpenAI publicou neste domingo (20) um relatório preliminar sobre um incidente
