@@ -8,6 +8,9 @@ date: 2018-04-04
 author: 'Luiz Otávio Miranda'
 ---
 
+> **Atualizado** em _24/12/2026_: o final agora mostra como deixar a renovação
+> automática funcionando.
+
 Nesse artigo você vai aprender a instalar e configurar o certificado SSL-TLS
 grátis da Let's Encrypt em quantos domínios preferir. É HTTPS gratuito para
 todos os seus sites.
@@ -360,6 +363,31 @@ Para finalizar, inicie o apache:
 
 ```shell
 service apache2 start
+```
+
+## Renovando o certificado
+
+O certificado tem prazo curto e o certbot já tenta renovar sozinho. Só que, com
+o `--standalone`, ele precisa da porta 80 livre, e agora quem está nela é o seu
+servidor web.
+
+Para resolver, diga ao certbot para parar o servidor web antes de renovar e
+iniciar de novo depois. Se você usa apache, troque `nginx` por `apache2`:
+
+```shell
+sudo certbot renew --cert-name meudominio.com.br --force-renewal \
+  --pre-hook "service nginx stop" --post-hook "service nginx start"
+```
+
+Esse comando já renova o certificado uma vez e guarda os dois comandos na
+configuração dele. Nas próximas vezes, o certbot faz tudo sozinho. Se você tem
+mais de um certificado criado com `--standalone`, repita para cada um.
+
+Para testar sem gastar outra renovação de verdade (o site também sai do ar por
+alguns segundos):
+
+```shell
+sudo certbot renew --cert-name meudominio.com.br --dry-run
 ```
 
 Prontinho, só testar.

@@ -8,6 +8,9 @@ date: 2026-06-11T22:11:00-03:00
 author: 'Otávio Miranda'
 ---
 
+> **Atualizado** em _24/12/2026_: `UsePAM yes` no hardening do bastion. Com
+> `no`, um admin sem senha definida ficava trancado do lado de fora.
+
 Aprenda a usar o SSH ProxyJump e um Jump Server (Bastion Host) pra acessar
 servidores internos sem expor SSH na internet: `-J`, `~/.ssh/config` e a config
 de produção completa do usuário de salto.
@@ -369,8 +372,8 @@ ChallengeResponseAuthentication no
 PermitRootLogin no
 # Conta com senha vazia nunca autentica
 PermitEmptyPasswords no
-# Autentica sem passar pelo PAM (menos superfície; ok porque é só chave)
-UsePAM no
+# Com "no", conta criada sem senha não entra nem com a chave certa
+UsePAM yes
 # Exige chave explicitamente, e nada mais
 AuthenticationMethods publickey
 
@@ -402,7 +405,7 @@ PermitTunnel no
 
 # --- Ruído e limites ---
 
-# Sem mensagem do dia no login
+# O sshd não mostra a mensagem do dia (no Debian/Ubuntu, quem mostra é o PAM)
 PrintMotd no
 # Sem banner de "last login"
 PrintLastLog no

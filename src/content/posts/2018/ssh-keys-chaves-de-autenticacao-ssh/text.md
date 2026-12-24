@@ -9,6 +9,9 @@ date: 2018-04-04
 author: 'Luiz Otávio Miranda'
 ---
 
+> **Atualizado** em _24/12/2026_: tem uma versão mais nova e completa deste
+> assunto em [SSH Keys](/2026/ssh-keys-chaves-ssh-com-teoria-e-pratica/).
+
 SSH keys são chaves de autenticação SSH para aprimorar a segurança do servidor
 remoto. Nesse artigo você vai aprender a configurar o par de chaves
 pública/privada no seu computador local (com Linux ou Windows) e no servidor
