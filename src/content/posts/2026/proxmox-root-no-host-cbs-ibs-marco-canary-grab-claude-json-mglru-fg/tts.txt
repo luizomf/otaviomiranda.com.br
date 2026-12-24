@@ -1,0 +1,259 @@
+Proxmox corrige falhas que davam root no servidor a partir de um console ou de uma V M, e a cobrança de C B S e I B S passa para primeiro de março.
+Imagine que você alugou uma máquina virtual, ou deixou um agente de IA solto dentro de uma, contando que nada sairia dali.
+Nesta semana, o Proxmox corrigiu falhas que quebravam essa promessa.
+De dentro de uma máquina virtual, ou só com acesso ao console de um contêiner, dava para virar administrador do servidor inteiro.
+A edição começa por aí, porque há o que atualizar hoje.
+Depois vem o adiamento da reforma tributária, que mexe com quem escreve sistema de nota fiscal.
+Um dev do TabNews mostra como guardar essas datas sem espalhar condições pelo código.
+As duas histórias seguintes seguem a mesma linha: um sistema precisa saber parar quando não tem certeza.
+É assim que a Grab libera configurações para seus usuários.
+E é o que o Claude cinco ponto seis passa a pedir de quem consome JSON pela [EY1 P IY1 AY1].
+Fechamos as principais com uma mudança na memória do Linux sete ponto cinco.
+Nos destaques rápidos: chaves Pix da Neon, a volta do invasor à Scylla D B e uma falha crítica no Grafana.
+Também entram o novo G N U Coreutils e um celular aposentado que virou servidor.
+Primeira história: o Proxmox corrige duas rotas até o root do servidor, uma pelo console e outra de dentro da máquina virtual.
+E a correção do Q E M U já ganhou um complemento.
+O Proxmox V E é um sistema para rodar máquinas virtuais e contêineres num servidor próprio, muito usado em empresas e em laboratórios caseiros.
+A máquina física é o host. Quem controla o host controla tudo o que roda nele.
+Vamos à rota do console. O aviso saiu na terça-feira, dia vinte e dois.
+Uma conta com permissão apenas para abrir o console de um contêiner conseguia executar comandos como root no host.
+O mesmo vale para o console de uma máquina virtual cuja tela esteja configurada como terminal serial.
+O problema estava em dois programas que mostram o terminal para quem acessa à distância, o V N C term e o "Spice Term".
+Eles rodam como root no host e confiavam demais nos dados enviados pelo cliente.
+Um deles, por exemplo, aceitava um tamanho de tela absurdo e passava a escrever fora da memória reservada.
+O pesquisador "John Jean", que relatou as falhas, demonstrou o ataque e não publicou o código.
+Ele observa que o risco depende de existirem contas limitadas, como as de clientes de hospedagem.
+Num servidor em que só os administradores entram, ninguém está nessa posição.
+Existe um terceiro console, o X term ponto J S, que não tem a falha.
+Só que usá-lo no dia a dia não protege: o atacante fala direto com a [EY1 P IY1 AY1] e escolhe o console vulnerável.
+Agora, a rota da máquina virtual.
+Outro aviso, de quarta-feira, dia vinte e três, trata da C V E 2026, treze sete seis oito oito, no Q E M U.
+O Q E M U é o programa que faz o papel do hardware para a máquina virtual.
+Para acelerar a rede, o kernel do host assume parte do trabalho, num mecanismo chamado V host net.
+A falha fazia o kernel continuar escrevendo numa área de memória que o Q E M U já tinha liberado.
+Quem fosse root dentro da máquina virtual podia explorar isso para sair dela.
+Os pesquisadores da "Wakefield" dizem ter chegado ao root do host em vinte e duas de vinte e duas tentativas.
+Isso foi no Proxmox V E nove ponto dois, onde o Q E M U roda como root.
+Eles também relatam sucesso no Debian treze, no Ubuntu vinte e seis ponto zero quatro e no AlmaLinux dez.
+Mas, nesses sistemas, eles combinaram a falha com outra, da biblioteca libvirt.
+O texto deles é público e inclui um programa que dispara o erro. O código que chega ao root ficou de fora.
+E aí vem a correção da correção.
+O primeiro conserto veio no pacote do Q E M U para Proxmox, na versão onze ponto um ponto três, revisão cinco.
+No mesmo dia, um usuário relatou máquinas virtuais travadas na inicialização depois de atualizar.
+Às sete e cinquenta e seis da noite de quarta, no horário de Brasília, o Proxmox registrou a revisão sete.
+Ela resolve duas pendências da revisão cinco. A primeira é uma brecha.
+Uma máquina virtual maliciosa que não negociasse a versão um do padrão Virt I O ainda conseguia acionar a falha.
+A segunda é um defeito que afetava, por exemplo, máquinas virtuais com o firmware O V M F e a pasta compartilhada Virt I O F S.
+A equipe diz que essa pode ser a causa do travamento relatado, mas ainda não o reproduziu.
+Entre as duas, a revisão seis fechou outras falhas do mesmo tipo em dispositivos emulados, como um dos modelos de placa de rede.
+O que fazer, então, no Proxmox V E nove? Primeiro, atualize o host e confira a versão de três pacotes.
+O "Spice Term" deve estar na três ponto quatro ponto três, ou mais nova.
+O V N C term, na um ponto nove ponto três, ou mais nova.
+E o Q E M U do Proxmox, na onze ponto um ponto três, revisão sete, ou mais nova.
+O próprio Proxmox tem um comando que mostra as versões instaladas.
+Os comandos e nomes exatos desta edição estão no artigo escrito.
+Se o seu repositório ainda só oferecer a revisão cinco, instale-a mesmo assim: ela traz a correção inicial, com a brecha que acabamos de descrever.
+Quem usa O V M F com Virt I O F S deve testar uma máquina virtual antes.
+Na noite de quarta, a equipe colocou a revisão sete no repositório de testes. Não conseguimos confirmar se ela já chegou aos outros.
+Segundo passo: desligue e ligue de novo cada máquina virtual pelo Proxmox, ou migre-a ao vivo para um host já atualizado.
+Uma máquina em execução continua no Q E M U antigo, e reiniciar por dentro dela não basta.
+Feche também os consoles que ficaram abertos, porque eles continuam no programa antigo.
+E, enquanto não atualizar, deixe as permissões de console, da máquina virtual e do sistema, só com quem você confiaria o próprio host.
+Quem está no Proxmox oito tem uma pendência maior: o suporte terminou em agosto.
+Segundo a empresa de segurança Rescana, os repositórios dessa série ainda estavam com os programas de console antigos no dia vinte e dois.
+O caminho é planejar a ida para a versão nove, com backup testado.
+Quem usa Q E M U fora do Proxmox também deve acompanhar sua distribuição.
+Na consulta desta manhã, o rastreador do Debian marcava o pacote como vulnerável em todas as versões mantidas.
+As fontes deste bloco são os avisos, o fórum, a documentação e o registro de mudanças do Proxmox.
+Também são fontes a análise de "John Jean", o relato da "Wakefield" ao Q E M U, a Rescana e o rastreador de segurança do Debian.
+Segunda história: a cobrança de C B S e I B S passa para primeiro de março, mas a nota fiscal muda já em primeiro de janeiro.
+E um dev do TabNews mostra como tirar essas datas do meio do código.
+A reforma tributária troca impostos sobre o consumo por novos tributos.
+Os dois que mais aparecem nas notas fiscais são a C B S, federal, e o I B S, de estados e municípios.
+A cobrança começaria em primeiro de janeiro. Veja o que mudou.
+Na segunda-feira, dia vinte e um, o ministro Dias Toffoli, do Supremo Tribunal Federal, homologou um acordo sobre a data.
+O início da cobrança passa para primeiro de março de 2027.
+Até vinte e oito de fevereiro, seguem valendo os tributos atuais, como PIS e Cofins.
+A decisão já vale, mas ainda precisa do referendo dos outros ministros.
+A votação virtual foi interrompida por um pedido de Flávio Dino e recomeçará no plenário físico, sem data marcada.
+Agora, veja o que não foi adiado.
+Um comunicado da Receita Federal e do Comitê Gestor do I B S, publicado na quarta, dia vinte e três, separa três coisas que é fácil confundir.
+A primeira é a cobrança, que começa em primeiro de março.
+A segunda é a alíquota na nota. Quem destaca os tributos passa a informar as alíquotas reais em primeiro de janeiro.
+São dez vírgula quatro porcento de C B S e zero vírgula um porcento de I B S, com os redutores que couberem.
+Até o fim de fevereiro, esse destaque é só um teste, sem recolhimento.
+A terceira é a obrigação de emitir com os novos campos, que segue um calendário próprio, por tipo de documento e de empresa.
+Nesse calendário, um ato conjunto do dia vinte e dois marcou primeiro de março para três grupos que interessam a muita gente.
+São as empresas do Simples Nacional que não optaram pelo regime regular dos novos tributos, os condomínios e as locações.
+Já outros serviços e documentos continuam com início em primeiro de janeiro.
+O comunicado também promete não punir erros de destaque até vinte e oito de fevereiro.
+Isso vale desde que a empresa cumpra os requisitos do programa de conformidade.
+E o problema no código? No TabNews, quem descreve é o autor do perfil do Send N F, um emissor de notas.
+Ele conta o que acontece quando a regra vira uma comparação de data espalhada pelo sistema.
+A data é uma só, embora a norma tenha várias. O código não diz de onde ela veio.
+E, quando a regra muda, ninguém sabe se encontrou todos os lugares.
+A saída que ele propõe é tratar a vigência como dado.
+Uma lista guarda, em cada linha, a norma de origem, a data de início e a condição para a regra valer.
+Uma única função percorre a lista e usa a primeira regra que combina com a nota.
+Três detalhes fazem a ideia funcionar.
+O primeiro: a data usada é a da competência, o mês a que o serviço se refere.
+Uma nota de fevereiro emitida em março segue a regra de fevereiro. Usar a data de hoje quebraria esse caso.
+O segundo: sem regra, o sistema para. Se nenhum item da lista combina, a função lança um erro.
+Presumir que o campo é opcional emitiria uma nota errada em silêncio.
+O terceiro: cada data tem dois testes, o último dia sem a regra e o primeiro dia com ela.
+O exemplo publicado é um recorte, e o próprio autor avisa que há casos fora dele.
+Use a ideia e confira as datas no cronograma oficial, com a contabilidade ao lado.
+O padrão serve para qualquer regra com prazo, como preço promocional, limite de Pix ou versão de contrato.
+Quando obrigação, alíquota e cobrança mudam em dias diferentes, elas merecem campos diferentes.
+As fontes deste bloco são o Comitê Gestor do I B S, a Receita Federal, a Advocacia-Geral da União, a Agência Brasil e o post no TabNews.
+Terceira história: a Grab passa a liberar mudanças de configuração aos poucos.
+Mas os donos dessas mudanças desligaram a proteção em cerca de noventa e dois porcento dos casos.
+A Grab é um superaplicativo de transporte, entregas e pagamentos do Sudeste Asiático.
+Muito do comportamento do app fica em configurações, que as equipes alteram sem publicar código novo.
+São vinte e quatro mil e vinte e sete configurações ativas e cerca de seiscentas e trinta e quatro mudanças por dia.
+O risco está na diferença de tratamento. Código passa por testes, homologação e liberação gradual.
+Já uma configuração passava por uma validação de formato e uma aprovação, e então valia para todo mundo de uma vez.
+Pense num limite digitado na unidade errada.
+O formato está correto, a aprovação passa e o erro chega a todos os usuários antes que alguém perceba.
+A solução é um "canary", a técnica de testar a mudança num grupo pequeno antes de ampliar.
+A Grab transforma o identificador de cada passageiro, motorista ou lojista num número fixo de um a cem.
+Se a fase libera vinte porcento, entram os números até vinte.
+Como a conta sempre dá o mesmo resultado, a mesma pessoa fica no mesmo grupo a cada acesso.
+O app não fica alternando entre o valor antigo e o novo.
+O desenho também facilita voltar atrás.
+Antes de começar, o sistema guarda duas cópias que não mudam mais: a configuração antiga e a aprovada.
+Cada fase é calculada a partir dessas duas cópias, nunca a partir da fase anterior.
+Isso traz um efeito prático. Se uma etapa falhar no meio, repetir a operação dá o mesmo resultado.
+E desfazer significa gravar de volta a cópia antiga, exatamente como era.
+Outro ponto: falta de informação conta como problema.
+A cada minuto, o sistema consulta as métricas escolhidas pelo dono da mudança.
+Se a consulta falha ou não há dados, isso vale tanto quanto um alerta.
+Depois de três leituras ruins seguidas, a liberação para e pede uma decisão.
+Agora, o número desconfortável.
+Os donos desligaram o "canary" em cerca de noventa e dois porcento das mudanças em que ele poderia ser usado.
+O motivo mais informado foi baixo risco, em cinquenta e dois porcento dos casos.
+Em dezenove porcento, faltava uma métrica adequada para acompanhar.
+Em dezessete porcento, a justificativa foi que o "canary" não se aplicava.
+E, em onze porcento, era urgência, reversão ou liberação que já estava completa.
+A resposta da Grab é reduzir o trabalho manual. O avanço e a reversão automáticos já existem como opção.
+O próximo passo é usar por padrão as métricas de saúde que cada serviço já define.
+Há também um limite técnico que a empresa reconhece.
+O sistema olha a saúde geral, sem comparar quem recebeu a mudança com quem não recebeu.
+Com poucos usuários expostos, um defeito pequeno pode se perder no meio do tráfego normal.
+Para um projeto menor, dá para aproveitar três ideias sem copiar a estrutura.
+São elas: sorteio estável por usuário, cópia exata para voltar e parada quando faltam dados.
+É a mesma decisão da função de datas da história anterior, que prefere lançar um erro a adivinhar.
+A fonte deste bloco é o blog de engenharia da Grab.
+Quarta história: o Claude cinco ponto seis ganha um aviso para quando o JSON não segue o formato pedido.
+E essa resposta chega como sucesso e é cobrada.
+Muitos programas pedem ao modelo uma resposta em JSON com campos definidos, para que o código consiga lê-la.
+O recurso que cuida disso na [EY1 P IY1 AY1] do Claude se chama saídas estruturadas.
+Você envia um schema, que é a descrição do formato, e recebe os dados naquele molde.
+A documentação agora diz que, em casos raros, a resposta pode não seguir o schema.
+Nos modelos posteriores ao Claude cinco ponto cinco, a [EY1 P IY1 AY1] pode sinalizar isso com um novo motivo de parada.
+O nome dele é "schema enforcement failed", ou seja, falha em impor o formato.
+A Anthropic não informa com que frequência isso acontece.
+O site "Notebook Check" noticiou a mudança como o fim da garantia de JSON no Claude cinco ponto seis.
+A página atual traz uma nuance. O aviso de casos raros aparece para as saídas estruturadas em geral.
+A novidade dos modelos recentes é o sinal explícito.
+Os modelos até o cinco ponto cinco não devolvem esse sinal e também têm exceções documentadas.
+Podem, por exemplo, trocar maiúsculas e minúsculas num valor de lista fechada.
+E por que é fácil deixar passar? A resposta chega com código H T T P duzentos, o mesmo de um pedido que deu certo, e é cobrada.
+O conteúdo pode vir vazio ou com o JSON pela metade.
+O sinal muda conforme o caminho usado. No Amazon Bedrock, o pedido termina em erro.
+No processamento em lote, o item aparece como concluído.
+Na camada compatível com o S D K da OpenAI, o motivo é igual ao de uma resposta cortada por tamanho.
+O que mudar no seu código? Primeiro, leia o JSON só quando o motivo de parada for "end turn", o fim normal da resposta.
+E execute ferramentas só quando o motivo for "tool use", o pedido de uso de ferramenta.
+Segundo, se vier o aviso de falha no schema, descarte a resposta e não a coloque no histórico da conversa.
+Terceiro, tente de novo pelo seu próprio código, porque o S D K não repete esse pedido.
+Confira antes se alguma ferramenta do servidor já rodou, pois ela pode rodar outra vez.
+Quarto, se falhar de novo, veja se o prompt e o schema pedem os mesmos campos.
+Persistindo, registre o caso ou mande para uma pessoa.
+A documentação também recomenda reservar, no limite máximo de tokens, cerca do dobro da saída esperada, contando o raciocínio do modelo.
+E atenção: JSON válido ainda pode trazer dado inventado.
+Se um campo é obrigatório e a informação não existe no texto, o modelo pode preenchê-lo por conta própria.
+A orientação é manter o campo obrigatório e aceitar o valor nulo, para que exista um jeito honesto de dizer "não encontrei".
+O Opus cinco ponto seis e o Sonnet cinco ponto seis saíram nesta semana, e o lançamento está na edição de terça.
+Quem já trocou de modelo deve incluir esse tratamento antes de confiar no resultado.
+As fontes deste bloco são a documentação do Claude e o "Notebook Check".
+Quinta história: o Linux sete ponto cinco passa a contar melhor o uso de cada página para decidir o que fica na memória.
+E os ganhos dependem muito da carga.
+Quando você abre um arquivo, o Linux guarda uma cópia dele na RAM para a próxima leitura ser rápida.
+A memória acaba, e o kernel precisa escolher o que sai.
+Se ele descarta algo que será usado logo depois, tem de buscar tudo de novo no disco.
+Um dos mecanismos do kernel para essa escolha é o M G L R U.
+Ele organiza a memória em gerações, das mais novas às mais antigas.
+Os pedaços da geração mais velha são os primeiros candidatos a sair.
+O ponto fraco estava em reconhecer o que é muito usado.
+A proteção só entrava em ação depois que o kernel já tinha descartado e relido dados demais, e a contagem de acessos saturava cedo.
+A novidade, chamada M G L R U, F G, promove pela frequência de uso. Cada acesso soma pontos.
+Ao atingir um limite, o pedaço de memória passa para uma geração mais nova.
+Conforme as gerações envelhecem, a vantagem antiga se perde sozinha, sem o kernel atualizar item por item.
+O trabalho é de Kairui Song, da Tencent, e já foi incorporado ao Linux sete ponto cinco, que ainda está em desenvolvimento.
+Os números são do próprio autor e variam bastante com a carga.
+Na compilação do kernel com pouca memória e pressão moderada, o tempo quase não mudou.
+Ficou entre zero vírgula dois e dois porcento menor.
+O segundo teste é a mesma compilação, com swap em disco e o sistema configurado para usá-lo ao máximo.
+Ali, o tempo caiu de dez minutos e trinta segundos para seis minutos e três segundos.
+O algoritmo clássico já levava seis minutos e dezenove, então aqui a mudança corrige sobretudo um ponto fraco do M G L R U.
+O terceiro teste foi de leitura de arquivos, com poucos dados concentrando os acessos.
+Nele, houve em média doze vírgula nove porcento mais operações por segundo que no M G L R U anterior.
+O autor também mostra um caso em que o algoritmo clássico continua na frente.
+São arquivos mapeados na memória, quando o programa avisa que a leitura será aleatória.
+Nesse teste, a versão nova ficou doze vírgula quatro porcento atrás.
+Há ainda um efeito para quem usa Kubernetes.
+O conjunto de memória em uso ativo ajuda a plataforma a decidir quais pods remover quando falta RAM.
+Segundo o autor, o M G L R U dava um valor instável, e havia quem o desligasse por isso. A série refaz essa contagem.
+Para saber se o seu sistema usa o M G L R U, consulte o arquivo de estado que o próprio kernel mantém.
+O código com final sete indica todos os componentes ligados, e o código todo zerado, desligados.
+Não há o que instalar agora: o ganho chega com o kernel novo, e vale medir com a sua carga.
+As fontes deste bloco são a lista do kernel, o commit no Linux, a documentação do M G L R U e a "Phoronix".
+Agora, os destaques rápidos para hoje.
+Primeiro destaque: o Banco Central informa exposição de dados de chaves Pix sob guarda da Neon.
+Foram quatrocentas e setenta e uma mil, oitocentas e quarenta e três chaves.
+Segundo o Banco Central, um terceiro não autorizado obteve os dados entre primeiro de agosto e vinte e sete de novembro.
+São nome, C P F, instituição, agência, conta e estatísticas de fraude ligadas às chaves.
+Senhas, saldos e extratos ficaram de fora.
+A Neon diz ter visto um padrão incomum de consultas, mas nega vazamento e uso por terceiros.
+O aviso aos afetados vem só pelo aplicativo ou internet banking.
+Se alguém ligar ou mandar mensagem falando do caso, trate como golpe.
+As fontes são o Banco Central e a Agência Brasil.
+Segundo destaque: um invasor voltou à nuvem da Scylla D B com credenciais que já tinham sido apagadas do Jenkins.
+O relatório é da Nebu Sec, contratada para investigar.
+Ele conta que o ataque ao serviço de banco de dados começou numa ferramenta interna exposta à internet.
+A Scylla D B avisou onze clientes sobre acesso indevido a dados.
+A empresa removeu as credenciais do Jenkins, seu servidor de automação, no dia dezoito.
+No dia dezenove, o invasor voltou com credenciais apagadas dali, que os serviços emissores ainda aceitavam.
+Apagar um segredo do cofre elimina só a sua cópia: revogue também no serviço que o criou.
+As fontes são a Nebu Sec e a Scylla D B.
+Terceiro destaque: o Grafana corrige uma falha crítica que um usuário só de leitura pode acionar.
+Ela está nas expressões [EH1 S] [K Y UW1] [EH1 L] do painel de monitoramento.
+Uma consulta montada para isso pode derrubar o servidor e, segundo a empresa, poderia permitir a execução de código.
+Visitantes sem conta também alcançam a falha onde o acesso anônimo de leitura está ligado.
+O recurso vem ativo desde a versão treze ponto um ponto zero.
+Nas anteriores afetadas, o risco existe só se alguém o ligou.
+Na série treze, a correção está nas versões treze ponto quatro ponto um, treze ponto três ponto quatro e treze ponto dois ponto nove.
+Também está na treze ponto um ponto treze e na treze ponto zero ponto dezesseis.
+Para quem segue na série doze, a versão corrigida é a doze ponto quatro ponto dezoito.
+Se não puder atualizar agora, desative a opção dessas expressões, conferindo antes quais painéis e alertas dependem dela.
+O registro da CISA, a agência de cibersegurança dos Estados Unidos, não apontava exploração no dia vinte e dois.
+As fontes são o Grafana e o registro da CISA.
+Quarto destaque: o G N U Coreutils nove ponto treze conta caracteres até quatorze vezes mais rápido.
+O pacote reúne comandos básicos do Linux, como os de copiar arquivos, mover arquivos e mudar permissões.
+O ganho de quatorze vezes é do contador de caracteres com texto ASCII. Em U T F oito, são sete vezes.
+Já o comando que recorta trechos por caractere ficou dez vezes mais rápido em U T F oito.
+Há também correções de permissão em dois casos.
+Um é o da cópia que preserva o modo do arquivo. O outro é o de mover arquivos entre sistemas de arquivos diferentes.
+Os dois comandos agora limpam listas de acesso que sobravam no destino.
+A versão chega aos poucos, pelas atualizações da sua distribuição.
+A fonte é o anúncio do G N U Coreutils.
+Último destaque: no TabNews, um Galaxy A quinze aposentado virou servidor de casa, sem root.
+O autor roda o Jellyfin para filmes, o "Syncthing" para backup de fotos e acesso remoto pelo "Tailscale".
+Tudo isso fica sobre o Termux, um terminal para Android.
+Um agente de IA entra por S S H e confere a saúde do aparelho toda manhã.
+A lição mais útil está no repositório: o celular reiniciava a cada três dias.
+O motivo é uma proteção do sistema, que faz isso após setenta e duas horas sem desbloqueio.
+Desligá-la resolveu, ao custo de uma defesa a menos se o aparelho for roubado.
+Bateria ligada o tempo todo na tomada segue como preocupação do autor.
+As fontes são o post no TabNews e o repositório do projeto no "Git Hub".
