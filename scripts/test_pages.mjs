@@ -7,6 +7,7 @@ import path from 'node:path';
 import * as cheerio from 'cheerio';
 import tokyoNight from '@shikijs/themes/tokyo-night';
 import { READABLE_CODE_COLORS } from '../src/config/code-colors.mjs';
+import { inspectPictures } from './check_pictures.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -144,6 +145,27 @@ test('every link and picture inside the site leads somewhere', () => {
   }
 
   assert.deepEqual(dead, []);
+});
+
+// The site has 1 GB on GitHub Pages. A picture ends up here when no post names it, or
+// when a page reads a property of an imported picture, which publishes its original.
+test('every published picture is used', () => {
+  const posts = path.join(root, 'src/content/posts');
+
+  assert.deepEqual(inspectPictures({ dist, posts }).unused, []);
+});
+
+// An Astro or Vite upgrade that renames built files breaks every picture address that
+// feed readers, shares and search engines hold. A feed
+// original, an old card, a new card and a page's copy.
+test('built pictures keep the names they were published under', () => {
+  for (const name of [
+    'claude-code-automatiza-permissoes-e-openclaw-tira-alguem-da-fila.BaefuxSk.jpg',
+    'lgtm.DrehXNvo.jpg',
+    'wireguard-1._lr78sL1_KOe1M.jpg',
+    'lgtm.DrehXNvo_17L63j.webp',
+  ])
+    assert.ok(existsSync(path.join(dist, '_astro', name)), name);
 });
 
 test('every page has one h1 and its skip link lands on the content', () => {

@@ -42,6 +42,7 @@ import CopyCode from '../components/CopyCode.astro';
 import PostNav from '../components/PostNav.astro';
 import { comparePostsByDateDesc } from '../utils/post-date';
 import { getEntrySlugPath } from '../utils/post-path';
+import { hadOriginalAsCard } from '../utils/shared-pictures';
 import Section from '../components/Section.astro';
 
 export async function getStaticPaths() {
@@ -135,11 +136,19 @@ function getFirstBodyImage(
   return getPostImage(`./images/${match[1]}`, entryId);
 }
 
-function getImageType(imageMetadata: ImageMetadata): string | undefined {
-  if (imageMetadata.format === 'jpg') return 'image/jpeg';
-  if (!imageMetadata.format) return undefined;
+// Reading a property of an imported picture, even its width, makes Astro publish the
+// original next to the copies. getImage tells the size without that. Its default
+// layout would also build a set of smaller cards that no page links to.
+async function getOgImage(src: ImageMetadata) {
+  const { options } = await getImage({ src, layout: 'none' });
 
-  return `image/${imageMetadata.format}`;
+  return getImage({
+    src,
+    layout: 'none',
+    width: Math.min(Number(options.width), OG_IMAGE_MAX_WIDTH),
+    format: OG_IMAGE_FORMAT,
+    quality: OG_IMAGE_QUALITY,
+  });
 }
 
 const frontmatterImage = entry.data.image?.trim();
@@ -152,31 +161,23 @@ const frontmatterImageMetadata = frontmatterImage
 const bodyImageMetadata = getFirstBodyImage(entry.body, entry.id);
 const imageMetadata = frontmatterImageMetadata ?? bodyImageMetadata;
 const optimizedOgImage = imageMetadata
-  ? await getImage({
-      src: imageMetadata,
-      width: Math.min(imageMetadata.width, OG_IMAGE_MAX_WIDTH),
-      format: OG_IMAGE_FORMAT,
-      quality: OG_IMAGE_QUALITY,
-    })
+  ? await getOgImage(imageMetadata)
   : undefined;
+if (hadOriginalAsCard(entry.data.date)) {
+  // Read on purpose: old shares of these posts still load the originals.
+  void [frontmatterImageMetadata?.src, bodyImageMetadata?.src];
+}
 const resolvedImage =
   optimizedOgImage?.src ??
-  (!frontmatterImageKey ? frontmatterImage : undefined) ??
-  imageMetadata?.src;
+  (!frontmatterImageKey ? frontmatterImage : undefined);
 const ogImage = resolvedImage?.startsWith('http')
   ? resolvedImage
   : resolvedImage
     ? new URL(resolvedImage, site).toString()
     : undefined;
-const ogImageWidth =
-  Number(optimizedOgImage?.attributes.width) || imageMetadata?.width;
-const ogImageHeight =
-  Number(optimizedOgImage?.attributes.height) || imageMetadata?.height;
-const ogImageType = optimizedOgImage
-  ? 'image/jpeg'
-  : imageMetadata
-    ? getImageType(imageMetadata)
-    : undefined;
+const ogImageWidth = Number(optimizedOgImage?.attributes.width) || undefined;
+const ogImageHeight = Number(optimizedOgImage?.attributes.height) || undefined;
+const ogImageType = optimizedOgImage ? 'image/jpeg' : undefined;
 
 const audioSrc = entry.data.audio;
 ---

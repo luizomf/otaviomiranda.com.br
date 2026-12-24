@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node scripts/check_search_index.mjs --prepare && node scripts/check_css_tokens.mjs && astro check && astro build && node scripts/check_search_index.mjs && node scripts/check_social_meta.mjs",
+    "build": "node scripts/check_search_index.mjs --prepare && node scripts/check_css_tokens.mjs && astro check && astro build && node scripts/check_search_index.mjs && node scripts/check_social_meta.mjs && node scripts/check_pictures.mjs",
     "test:editor": "playwright test",
     "test:search": "node --test scripts/test_search_index.mjs",
     "test:fonts": "node --test scripts/test_fonts.mjs",
@@ -18,6 +18,7 @@
     "check:css-tokens": "node scripts/check_css_tokens.mjs",
     "test:css-tokens": "node --test scripts/test_css_tokens.mjs",
     "test:publish-gate": "node --test scripts/test_publish_gate.mjs",
+    "test:pictures": "node --test scripts/test_pictures.mjs",
     "test:utils": "node --test scripts/test_utils.mjs",
     "test:pages": "node --test scripts/test_pages.mjs",
     "visual-diff": "node scripts/visual_diff.mjs",

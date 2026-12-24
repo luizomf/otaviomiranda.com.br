@@ -9,13 +9,13 @@ Personal site and blog. Astro SSG, deployed to GitHub Pages by
 
 ## Checks
 
-- `npm run build`: search-index, CSS-token and social-meta checks around
-  `astro check` and the build.
+- `npm run build`: search-index, CSS-token, social-meta and picture checks
+  around `astro check` and the build.
 - `npm run lint`: `astro check` plus Prettier (`npm run lint:fix` rewrites); CI
   runs it too.
 - `npm run test:search`, `test:fonts`, `test:css-tokens`, `test:rss`,
-  `test:utils`, and `test:pages` after a build; CI (`test.yml`) runs these, the
-  build and `test:editor` on every PR and push to `main`.
+  `test:pictures`, `test:utils`, and `test:pages` after a build; CI (`test.yml`)
+  runs these, the build and `test:editor` on every PR and push to `main`.
 - `npm run visual-diff -- <before-dist> <after-dist>`: any CSS change that isn't
   meant to change the look proves it here (README).
 - `npm run test:editor`: Playwright against a running dev server (README).
@@ -31,7 +31,7 @@ Personal site and blog. Astro SSG, deployed to GitHub Pages by
 | `src/content/posts/`    | Posts: `<year>/<slug>/text.md` + frontmatter, `images/`, `tts.txt`           |
 | `src/content.config.ts` | Zod schema for content collection                                            |
 | `src/config/`           | Static data (courses, testimonials, contacts, coupon)                        |
-| `src/utils/`            | `post-date.ts`, `post-path.ts` — helpers for content collection              |
+| `src/utils/`            | `post-date.ts`, `post-path.ts`, `shared-pictures.ts` — helpers for posts     |
 | `scripts/`              | Build checks, their tests, `new_post.mjs`, one-off migration scripts         |
 | `astro.config.mjs`      | Astro config — site URL, integrations, image settings                        |
 
@@ -70,6 +70,13 @@ and deploys again. Its working files live in the ignored `run_dir/`.
   `light-dark()` for older browsers. The toggle saves to `localStorage`.
 - **`SectionHeader` owns its styles.** Rich text for the description goes in its
   `description` slot; anything else goes in the default slot.
+
+- **Only pictures that something loads are published.** Pages show resized
+  copies. Reading any property of an imported picture (`image.width`) makes
+  Astro publish its original too: ask `getImage` instead, as `[...slug].astro`
+  does. Originals that feed readers and old social cards hold stay online on
+  purpose (`src/utils/shared-pictures.ts`); `scripts/check_pictures.mjs` guards
+  both.
 
 ## Conventions
 

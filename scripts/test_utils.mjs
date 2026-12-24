@@ -7,6 +7,10 @@ import {
   getEntrySortDate,
 } from '../src/utils/post-date.ts';
 import { getEntryHref, getEntrySlugPath } from '../src/utils/post-path.ts';
+import {
+  hadOriginalAsCard,
+  wasInPictureFeed,
+} from '../src/utils/shared-pictures.ts';
 
 const post = (id, date) => ({ id, data: { date } });
 
@@ -57,4 +61,13 @@ test('posts sort newest first, ties broken by path', () => {
     posts.sort(comparePostsByDateDesc).map(({ id }) => id),
     ['2026/b/text', '2026/a/text', '2025/old/text'],
   );
+});
+
+// These dates are history: moving one breaks pictures that others still load.
+test('the posts whose original pictures are out there', () => {
+  assert.ok(wasInPictureFeed(new Date('2026-08-10T05:15:33-03:00')));
+  assert.ok(wasInPictureFeed(new Date('2030-01-01')));
+  assert.ok(!wasInPictureFeed(new Date('2026-07-31')));
+  assert.ok(hadOriginalAsCard(new Date('2026-04-25T23:00:00-03:00')));
+  assert.ok(!hadOriginalAsCard(new Date('2026-04-27')));
 });
