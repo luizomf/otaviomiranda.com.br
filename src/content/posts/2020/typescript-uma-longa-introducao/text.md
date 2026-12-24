@@ -7,6 +7,11 @@ date: 2018-09-02
 author: 'Luiz Otávio Miranda'
 ---
 
+> **Atualizado** em _24/12/2026_: os comandos agora fixam o TypeScript 5 e o
+> ESLint 8, que são as versões que funcionam com as configurações daqui. O
+> ESLint 8 já não recebe correções: em projeto novo, siga o
+> [guia do typescript-eslint](https://typescript-eslint.io/getting-started/).
+
 Esse post vai te ajudar a entender melhor o que é o TypeScript de maneira geral.
 Vamos entrar um pouco mais na parte conceitual sem aprofundarmos em detalhes
 para que você saiba como e quando usá-lo.

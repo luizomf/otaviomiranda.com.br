@@ -8,6 +8,10 @@ date: 2026-03-15
 author: 'Otávio Miranda'
 ---
 
+> **Atualizado** em _24/12/2026_: as regras de NAT do Hub não derrubam mais o
+> IPv6 do servidor e funcionam no Ubuntu 25.10 ou mais novo (lá tem um comando
+> pra rodar antes, está nos comentários da config).
+
 Veja como montar uma VPN WireGuard de verdade: com topologias, túneis, NAT e
 tudo que eu descobri configurando 7 nodes espalhados por casa, Hostinger e GCP.
 
@@ -620,8 +624,13 @@ ListenPort = 51820
 Address = 10.100.0.2/24, fd10:100::2/64
 
 # Habilita o encaminhamento de pacotes
-PostUp = sysctl -w net.ipv4.ip_forward=1
-PostUp = sysctl -w net.ipv6.conf.all.forwarding=1
+# No Ubuntu 25.10 ou mais novo o AppArmor bloqueia isto: rode antes, uma vez só:
+#   { case $(sysctl -n net/ipv6/conf/eth0/accept_ra) in 1|2) echo 'net/ipv6/conf/eth0/accept_ra=2';; esac; printf 'net.ipv4.ip_forward=1\nnet.ipv6.conf.all.forwarding=1\n'; } | sudo tee /etc/sysctl.d/99-wgfront.conf
+#   sudo sysctl -p /etc/sysctl.d/99-wgfront.conf
+PostUp = sysctl -w net.ipv4.ip_forward=1 || echo "AVISO: o wg-quick nao conseguiu ligar o encaminhamento. Se ainda nao rodou os comandos do comentario neste arquivo, rode uma vez" >&2
+# Sem isto, um servidor que recebe a rota IPv6 do provedor (accept_ra=1) a perderia
+PostUp = [ "$(sysctl -n net.ipv6.conf.all.forwarding)$(sysctl -n net/ipv6/conf/eth0/accept_ra)" != 01 ] || sysctl -w net/ipv6/conf/eth0/accept_ra=2
+PostUp = sysctl -w net.ipv6.conf.all.forwarding=1 || echo "AVISO: o wg-quick nao conseguiu ligar o encaminhamento. Se ainda nao rodou os comandos do comentario neste arquivo, rode uma vez" >&2
 
 # Regras de firewall para NAT masquerading
 PostUp = iptables -A FORWARD -i %i -j ACCEPT
@@ -632,19 +641,19 @@ PostUp = ip6tables -A FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCE
 PostUp = ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
 # Limpeza (quando o WireGuard desliga)
-PostDown = iptables -D FORWARD -i %i -j ACCEPT
-PostDown = iptables -D FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCEPT
-PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
-PostDown = ip6tables -D FORWARD -i %i -j ACCEPT
-PostDown = ip6tables -D FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCEPT
-PostDown = ip6tables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT || true
+PostDown = iptables -D FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCEPT || true
+PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE || true
+PostDown = ip6tables -D FORWARD -i %i -j ACCEPT || true
+PostDown = ip6tables -D FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCEPT || true
+PostDown = ip6tables -t nat -D POSTROUTING -o eth0 -j MASQUERADE || true
 ```
 
 > **`%i`** é substituído automaticamente pelo nome da interface (`wg0`).
 >
 > **`eth0`** é a interface de rede que tem acesso à Internet no servidor. No seu
 > caso pode ser `ens3`, `enp1s0` ou outro nome. Para descobrir, rode `ip route`
-> e veja qual interface aparece na rota `default`.
+> e veja qual interface aparece na rota `default`. Troque em todas as linhas.
 >
 > **`PostUp`** roda quando o WireGuard sobe. **`PostDown`** roda quando desce.
 > Assim o servidor fica limpo quando a VPN está desligada.
