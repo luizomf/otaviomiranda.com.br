@@ -22,8 +22,8 @@ estranhas nos logs, como tentativas de login no seu arquivo
 ser alguém tentando fazer brute force no seu servidor.
 
 Existem várias maneiras de prevenir
-[brute force](https://www.profissionaisti.com.br/2011/11/o-que-e-brute-force-nada-alem-de-forca-bruta/),
-e vários outros ataques, apenas manipulando regras de firewall. Um bom exemplo
+[brute force](https://pt.wikipedia.org/wiki/Ataque_de_for%C3%A7a_bruta), e
+vários outros ataques, apenas manipulando regras de firewall. Um bom exemplo
 disso é a [Google Cloud](https://cloud.google.com/), que permite liberar portas
 específicas nas VMs apenas para sua rede, porém, não são todos os provedores que
 permitem tal configuração.
@@ -42,8 +42,7 @@ artigo.
 ## Antes de continuar
 
 Será necessário um servidor com OpenSSH instalado e um usuário com acesso
-[sudo](https://www.todoespacoonline.com/w/2015/10/su-sudo-e-sudoers-no-linux/)
-nesse servidor.
+[sudo](https://pt.wikipedia.org/wiki/Sudo) nesse servidor.
 
 **Atenção:** se você está fazendo isso em um servidor de produção, não feche sua
 conexão SSH antes de criar uma nova conexão e conseguir se conectar com sucesso.
@@ -156,7 +155,7 @@ e mova o mouse próximo a barrinha de carregamento até terminar.
 
 Na imagem abaixo detalho o que você precisa fazer dentro do puttygen:
 
-![Exemplo 1](./imgs/1.jpg)
+![Exemplo 1](./images/1.jpg)
 
 Copie sua chave pública para o servidor, como explico na próxima etapa.
 
@@ -174,7 +173,7 @@ Por exemplo: suponhamos que eu queira dar autorização para o usuário “João
 “Zézinho”. Então eu digitaria o seguinte no servidor remoto:
 
 ```shell
-sudo mkdir --mode=600 /home/zezinho/.ssh/
+sudo -u zezinho mkdir --mode=700 /home/zezinho/.ssh/
 sudo nano /home/zezinho/.ssh/authorized_keys
 ```
 

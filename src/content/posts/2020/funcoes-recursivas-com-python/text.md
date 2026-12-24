@@ -127,7 +127,7 @@ retornou.
 Veja um exemplo no gif abaixo como o fluxo do programa muda quando existe uma
 chamada para função:
 
-![Exemplo de recursão](./imgs/recursion-1.gif)
+![Exemplo de recursão](./images/recursion-1.gif)
 
 No trecho simples de código acima, existe uma definição de função (linha 1),
 definição de variável (linha 5), uma chamada para função (linha 8) e em seguida
@@ -150,7 +150,7 @@ após o retorno da função.
 Vamos observar o que existe dentro da chamada de função (após a execução da
 linha 8).
 
-![Exemplo no VS Code](./imgs/rec-2.png)
+![Exemplo no VS Code](./images/rec-2.png)
 
 Após a chamada para a função, a execução do módulo é pausada temporariamente até
 que o interpretador verifique o que a função retorna. Nesse momento, ela é
@@ -161,7 +161,7 @@ retornar um valor. Perceba que o argumento enviado ao parâmetro “`nome`” es
 Assim que o retorno for concluído, a execução do módulo continuará a seguir seu
 fluxo e a chamada para a função será eliminada da “Call stack”.
 
-![Exemplo 3](./imgs/rec-3.png)
+![Exemplo 3](./images/rec-3.png)
 
 Após o retorno da função, ela é eliminada da Call Stack e o módulo pode
 prosseguir com sua execução. Aliás, também preciso mencionar que capturei o
@@ -185,7 +185,7 @@ outra função.
 Considere o mesmo código anterior, porém com uma chamada dentro da função já
 criada.
 
-![Exemplo 4](./imgs/rec4.png)
+![Exemplo 4](./images/rec4.png)
 
 Agora os passos são um pouco diferentes. Mas, se você me acompanhou até aqui,
 não terá dificuldade nenhuma para entender o que ocorreu.
@@ -247,7 +247,7 @@ A chamada dessa função (iniciando na linha 8) desencadeará mais 4 chamadas pa
 ela mesma (somando 5 no total) até atingir meu caso-base, que é quando n for
 igual a 1.
 
-![Exemplo 5](./imgs/rec5.png)
+![Exemplo 5](./images/rec5.png)
 
 Essas chamadas ocorreram na seguinte ordem:
 
@@ -268,7 +268,7 @@ Dessa maneira (vou mostrar apenas os retornos):
 
 O trecho descrito acima é exatamente como a pilha foi resolvida.
 
-![Exemplo 6](./imgs/6.png)
+![Exemplo 6](./images/6.png)
 
 Perceba que após retornar todos os valores e a pilha terminar de ser resolvida,
 todas as chamadas e suas variáveis locais agora foram eliminadas da memória e
@@ -442,36 +442,36 @@ Adaptação do Livro
 from typing import List
 
 
-  class Caixa:
-      def __init__(self, tem_chave=False) -> None:
-          self.tem_chave = tem_chave
+class Caixa:
+    def __init__(self, tem_chave=False) -> None:
+        self.tem_chave = tem_chave
 
-      def __repr__(self) -> str:
-          return f'Caixa({self.tem_chave})'
-
-
-  def encontra_chave(caixas: List[Caixa], index: int = 0) -> Caixa:
-      if len(caixas) <= index:
-          return Caixa()
-
-      caixa = caixas[index]
-      print(f'Procurando chave na caixa do índice {index} -> {caixa}')
-
-      if caixa.tem_chave:
-          return caixa
-
-      index += 1
-      return encontra_chave(caixas, index)
+    def __repr__(self) -> str:
+        return f'Caixa({self.tem_chave})'
 
 
-  if __name__ == "__main__":
-      caixas: List[Caixa] = [
-          Caixa(True), Caixa(), Caixa(), Caixa(),
-          Caixa(), Caixa(), Caixa(), Caixa(),
-          Caixa(), Caixa(), Caixa(), Caixa(),
-      ]
+def encontra_chave(caixas: List[Caixa], index: int = 0) -> Caixa:
+    if len(caixas) <= index:
+        return Caixa()
 
-      print(encontra_chave(caixas))
+    caixa = caixas[index]
+    print(f'Procurando chave na caixa do índice {index} -> {caixa}')
+
+    if caixa.tem_chave:
+        return caixa
+
+    index += 1
+    return encontra_chave(caixas, index)
+
+
+if __name__ == "__main__":
+    caixas: List[Caixa] = [
+        Caixa(True), Caixa(), Caixa(), Caixa(),
+        Caixa(), Caixa(), Caixa(), Caixa(),
+        Caixa(), Caixa(), Caixa(), Caixa(),
+    ]
+
+    print(encontra_chave(caixas))
 ```
 
 Meu código mesmo.

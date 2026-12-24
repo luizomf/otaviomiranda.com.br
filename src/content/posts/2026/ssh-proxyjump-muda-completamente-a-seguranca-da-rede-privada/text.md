@@ -287,12 +287,12 @@ dedicado só pra salto, aquela catraca que nem shell tem:
 
 ```bash
 sudo useradd -m -s /usr/sbin/nologin jumper
-sudo passwd -l jumper
+sudo usermod -p '*' jumper
 ```
 
 No vídeo eu comento a ideia de colocar uma senha inútil, criada para nunca ser
 usada. Aqui no artigo eu prefiro deixar o caminho mais explícito: crio o usuário
-sem shell, travo a senha com `passwd -l` e libero só a chave pública no
+sem shell, travo a senha com `usermod -p '*'` e libero só a chave pública no
 `authorized_keys`.
 
 E no `sshd_config` eu travaria tudo nesse usuário com `Match User`, liberando só

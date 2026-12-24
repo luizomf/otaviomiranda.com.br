@@ -397,7 +397,7 @@ declare -A status_counts
 
 while IFS= read -r line; do
     # Extrai o status HTTP (quinto campo do common log format)
-    status="${line##* \" }"
+    status="${line##*\" }"
     status="${status%% *}"
     (( status_counts[$status]++ ))
 done < access.log
@@ -1076,7 +1076,7 @@ load_config_file() {
   [[ -f $file ]] || die "Config is not a regular file: $file"
 
   while IFS= read -r line || [[ -n $line ]]; do
-    ((lineno++))
+    ((++lineno))
     [[ $line =~ ^[[:space:]]*($|#) ]] && continue
 
     [[ $line =~ ^[[:space:]]*([A-Z_][A-Z0-9_]*)=(.*)$ ]] \
@@ -1091,7 +1091,7 @@ load_config_file() {
     value=${value##[[:space:]]}
     value=${value%$'\r'}
 
-    if [[ $value =~ ^"(.*)"$ ]]; then
+    if [[ $value =~ ^\"(.*)\"$ ]]; then
       value=${BASH_REMATCH[1]}
     elif [[ $value =~ ^\'(.*)\'$ ]]; then
       value=${BASH_REMATCH[1]}
@@ -1162,7 +1162,7 @@ log() {
   printf -v line '%s %-5s %s' "$ts" "${level^^}" "$*"
 
   printf '%s\n' "$line" >&2
-  [[ -n ${LOG_FILE:-} ]] && printf '%s\n' "$line" >> "$LOG_FILE"
+  [[ -z ${LOG_FILE:-} ]] || printf '%s\n' "$line" >> "$LOG_FILE"
 }
 ```
 
@@ -1455,8 +1455,8 @@ shutdown_handler() {
     # Da tempo pro load balancer remover a instancia
     sleep 2
     kill -TERM "$child_pid" 2>/dev/null || true
-    wait "$child_pid"
-    exit_code=$?
+    exit_code=0
+    wait "$child_pid" || exit_code=$?
     echo "Aplicacao saiu com codigo $exit_code"
     exit "$exit_code"
 }

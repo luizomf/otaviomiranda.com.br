@@ -56,14 +56,14 @@ Imagine uma fila de letras: A, B, C.
 Agora, suponha que eu quero adicionar um novo elemento, o D. Para as filas, esse
 elemento deve ser adicionado na cauda, como mostra o diagrama a seguir:
 
-![Queues em Python - Exemplo 1](./imgs/Queues-1.png)
+![Queues em Python - Exemplo 1](./images/Queues-1.png)
 
 Mas, se eu precisasse remover um elemento da fila anterior, o elemento removido
 deveria sair na cabeça (head).
 
 Este elemento é representado pelo A na imagem a seguir:
 
-![Queues em Python - Exemplo 2](./imgs/Queues-2-1.png)
+![Queues em Python - Exemplo 2](./images/Queues-2-1.png)
 
 Além disso, perceba que agora, além da minha fila não ter mais o elemento A, os
 índices foram reorganizados. B passou a ter o índice 0, C, índice 1 e D,
@@ -220,21 +220,21 @@ Agora podemos usar a classe:
 
 ```python
 if __name__ == "__main__":
-# Instanciando
-fila = Queue()
+    # Instanciando
+    fila = Queue()
 
-# Enfileirando A, B e C
-fila.enqueue('A', 'B', 'C')
+    # Enfileirando A, B e C
+    fila.enqueue('A', 'B', 'C')
 
-# Enfileirando D
-fila.enqueue('D')
+    # Enfileirando D
+    fila.enqueue('D')
 
-# Recuperando A
-head = fila.dequeue()
-print(head)
+    # Recuperando A
+    head = fila.dequeue()
+    print(head)
 
-# Mostrando a fila
-print(fila)
+    # Mostrando a fila
+    print(fila)
 
 """
 Resultado:
@@ -316,18 +316,18 @@ permite iterar sobre nossa fila e também obter itens por índice, veja:
 
 ```python
 if __name__ == "__main__":
-# Instanciando
-fila = Queue()
+    # Instanciando
+    fila = Queue()
 
-# Enfileirando A, B, C e D
-fila.enqueue('A', 'B', 'C', 'D')
+    # Enfileirando A, B, C e D
+    fila.enqueue('A', 'B', 'C', 'D')
 
-# Obtendo o elemento com índice 1 (B)
-print('Item com índice 1:', fila[1], end='\n\n')
+    # Obtendo o elemento com índice 1 (B)
+    print('Item com índice 1:', fila[1], end='\n\n')
 
-# Iterando com for em nossa fila
-for item in fila:
-    print('Iteração:', item)
+    # Iterando com for em nossa fila
+    for item in fila:
+        print('Iteração:', item)
 
 """
 Resultado:
