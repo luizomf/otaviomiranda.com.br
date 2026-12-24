@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import sharp from 'sharp';
 import tokyoNight from '@shikijs/themes/tokyo-night';
 import { READABLE_CODE_COLORS } from '../src/config/code-colors.mjs';
 import { inspectPictures } from './check_pictures.mjs';
@@ -111,6 +112,23 @@ test('a post with a picture of its own is shared with it', () => {
   });
 
   assert.deepEqual(wrong, []);
+});
+
+// Astro stacks every frame of an animated GIF into one tall picture, while the page
+// still gives the size of a single frame. Set `image:` in that post.
+test('no share picture is a strip of GIF frames', async () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const strips = [];
+  for (const file of posts) {
+    const card = load(path.dirname(file))('meta[property="og:image"]');
+    const { pathname } = new URL(card.attr('content'));
+    const picture = path.join(dist, decodeURIComponent(pathname));
+    if (!existsSync(picture)) continue; // hosted elsewhere
+    const { width, height } = await sharp(picture).metadata();
+    if (height > 2 * width) strips.push(file);
+  }
+
+  assert.deepEqual(strips, []);
 });
 
 test('links with the same text say where they go', () => {

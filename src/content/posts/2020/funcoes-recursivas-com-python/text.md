@@ -5,6 +5,7 @@ description:
   funções que chamam a si mesmas de maneira direta ou indireta.'
 date: 2020-08-20
 author: 'Luiz Otávio Miranda'
+image: './images/rec-2.png'
 ---
 
 Funções recursivas com Python (ou qualquer linguagem de programação) são funções
