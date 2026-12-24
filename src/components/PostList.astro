@@ -1,0 +1,101 @@
+---
+/**
+ * ARQUIVO: PostList.astro
+ *
+ * O QUE FAZ:
+ *   Lista de posts com titulo, autor, data e descricao, na ordem recebida.
+ *
+ * USADO EM:
+ *   - src/pages/blog/[page].astro (arquivo com todos os posts)
+ *   - src/pages/tutoriais.astro (so os posts escritos pelo Otavio)
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getEntryDateLabel, getEntryDateTimeAttr } from '../utils/post-date';
+import { getEntryHref } from '../utils/post-path';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const items = Astro.props.posts.map(post => ({
+  post,
+  dateLabel: getEntryDateLabel(post),
+  dateTime: getEntryDateTimeAttr(post),
+}));
+---
+
+<ul class='blog-list'>
+  {
+    items.map(({ post, dateLabel, dateTime }) => (
+      <li class='blog-post-item'>
+        <a href={getEntryHref(post)} class='blog-post-link'>
+          {post.data.title}
+        </a>
+
+        <div class='blog-post-meta'>
+          {post.data.author && (
+            <span class='blog-post-author'>{post.data.author}</span>
+          )}
+          {dateLabel && dateTime && (
+            <time datetime={dateTime} class='blog-post-date'>
+              {dateLabel}
+            </time>
+          )}
+        </div>
+
+        {post.data.description && (
+          <p class='blog-post-description'>{post.data.description}</p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .blog-list {
+    margin: 0;
+    margin-left: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .blog-post-item {
+    margin-bottom: var(--space-600);
+    padding-bottom: var(--space-600);
+  }
+
+  .blog-post-link.blog-post-link {
+    display: block;
+    font-size: var(--font-size-text-600);
+    font-weight: 700;
+    color: light-dark(var(--color-text-strong), var(--color-text-on-dark));
+    text-decoration: none;
+    padding: 1.3rem 0;
+
+    &:hover {
+      color: light-dark(
+        var(--color-text-strong),
+        var(--color-link-on-dark-hover)
+      );
+    }
+  }
+
+  .blog-post-description {
+    color: light-dark(var(--color-text-subtle), var(--color-text-on-dark));
+    font-size: var(--font-size-body);
+    margin: 0;
+    padding-bottom: var(--space-300);
+  }
+
+  .blog-post-meta {
+    display: flex;
+    gap: 1.3rem;
+    margin: 1.3rem 0;
+    flex-wrap: wrap;
+    font-size: var(--font-size-label);
+    color: light-dark(var(--color-text-soft), var(--color-text-on-dark));
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+</style>

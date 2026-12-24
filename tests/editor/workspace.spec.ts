@@ -591,3 +591,35 @@ test('reader can switch between preview, editor and split layouts', async ({
   await expect(page.locator('#editor-monaco')).toBeVisible();
   await expect(page.locator('#editor-preview')).toBeVisible();
 });
+
+test('a keyboard can leave the editor, and task boxes have names', async ({
+  page,
+}) => {
+  await page.goto('/editor/');
+  const source = page.getByRole('textbox', { name: /Editor content/ });
+  await source.focus();
+  await expect(source).toBeFocused();
+
+  const isMac = await page.evaluate(() => /Mac/.test(navigator.userAgent));
+  await page.keyboard.press(isMac ? 'Control+Shift+m' : 'Control+m');
+  await expect(page.locator('#editor-tab')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.getByRole('status')).toHaveText(
+    'Tab now leaves the editor.',
+  );
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#editor-divider')).toBeFocused();
+
+  // Off again, Tab goes back to typing.
+  await openMenu(page);
+  await page.getByRole('button', { name: /Tab leaves the editor/ }).click();
+  await source.focus();
+  await page.keyboard.press('Tab');
+  await expect(source).toBeFocused();
+
+  await expect(
+    page.getByRole('checkbox', { name: 'Find a quieter place to write' }),
+  ).toBeChecked();
+});

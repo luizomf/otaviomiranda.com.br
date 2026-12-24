@@ -61,22 +61,23 @@ jobs:
       - name: test:pages
         run: npm run test:pages
 
-      # The editor suite drives Chrome (preinstalled on ubuntu-latest) against
-      # a running site, as described in the README.
-      - name: Start dev server
+      # The browser suite drives Chrome (preinstalled on ubuntu-latest) against
+      # the site built above. The dev server reloads open pages while it warms
+      # up, which failed tests at random.
+      - name: Serve the built site
         run: |
-          npm run dev -- --host 127.0.0.1 --port 4321 > dev-server.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 --port 4321 > preview.log 2>&1 &
           for _ in $(seq 60); do
             curl -sf -o /dev/null http://127.0.0.1:4321/editor/ && exit 0
             sleep 2
           done
-          echo "Dev server did not answer on /editor/ within 120s"
-          cat dev-server.log
+          echo "The preview did not answer on /editor/ within 120s"
+          cat preview.log
           exit 1
 
       - name: test:editor
         run: npm run test:editor
 
-      - name: Dev server log
+      - name: Preview log
         if: failure()
-        run: cat dev-server.log
+        run: cat preview.log

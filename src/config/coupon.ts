@@ -3,7 +3,8 @@
  *
  * O QUE FAZ:
  *   Define a configuracao do cupom de desconto exibido na home page.
- *   Contem o codigo do cupom e o texto de validade mostrado ao usuario.
+ *   Contem o codigo do cupom e a data de validade. Depois dela, a secao some da
+ *   home no proximo build; um codigo novo com data futura a traz de volta.
  *
  * USADO EM:
  *   - Coupon.astro (componente que renderiza o banner de cupom na home)
@@ -16,10 +17,28 @@
  */
 export interface CouponConfig {
   code: string;
-  expiresAtLabel: string;
+  expiresAt: Date;
 }
 
 export const HOME_COUPON: CouponConfig = {
   code: 'JUN2026',
-  expiresAtLabel: 'Expira em 08/06/2026 às 21h14',
+  expiresAt: new Date('2026-06-08T21:14:00-03:00'),
 };
+
+export function isCouponActive(
+  { expiresAt }: CouponConfig,
+  now = new Date(),
+): boolean {
+  return now < expiresAt;
+}
+
+/** "Expira em 08/06/2026 às 21h14", in São Paulo time. */
+export function getCouponExpiryLabel({ expiresAt }: CouponConfig): string {
+  const timeZone = 'America/Sao_Paulo';
+  const date = expiresAt.toLocaleDateString('pt-BR', { timeZone });
+  const time = expiresAt
+    .toLocaleTimeString('pt-BR', { timeZone, timeStyle: 'short' })
+    .replace(':', 'h');
+
+  return `Expira em ${date} às ${time}`;
+}

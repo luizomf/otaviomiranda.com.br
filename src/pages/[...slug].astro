@@ -41,6 +41,7 @@ import Newsletter from '../components/Newsletter.astro';
 import CopyCode from '../components/CopyCode.astro';
 import PostNav from '../components/PostNav.astro';
 import { comparePostsByDateDesc } from '../utils/post-date';
+import { isWrittenByOtavio } from '../utils/post-author';
 import { getEntrySlugPath } from '../utils/post-path';
 import { hadOriginalAsCard } from '../utils/shared-pictures';
 import Section from '../components/Section.astro';
@@ -180,6 +181,10 @@ const ogImageHeight = Number(optimizedOgImage?.attributes.height) || undefined;
 const ogImageType = optimizedOgImage ? 'image/jpeg' : undefined;
 
 const audioSrc = entry.data.audio;
+
+// The daily news mention everything, so a search for "docker" would bury the
+// tutorial about it. Headings keep the higher weight Pagefind gives them.
+const searchWeight = isWrittenByOtavio(entry) ? 3 : undefined;
 ---
 
 <BaseLayout
@@ -198,7 +203,10 @@ const audioSrc = entry.data.audio;
   <ThemeToggle />
 
   <Section id='post-content' class='article-section' spacing='page'>
-    <article class='article markdown-body article-body'>
+    <article
+      class='article markdown-body article-body'
+      data-pagefind-weight={searchWeight}
+    >
       <header class='post-header'>
         <h1 class='post-title'>{entry.data.title}</h1>
         <div class='post-meta'>

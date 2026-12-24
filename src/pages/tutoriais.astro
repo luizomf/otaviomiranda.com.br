@@ -1,0 +1,59 @@
+---
+/**
+ * ARQUIVO: tutoriais.astro
+ *
+ * O QUE FAZ:
+ *   Lista, em uma pagina so, os posts escritos pelo Otavio, do mais novo para o
+ *   mais antigo. O arquivo do blog mistura esses posts com as noticias do dia.
+ *
+ * USADO EM:
+ *   - https://otaviomiranda.com.br/tutoriais/ (link no Header e na home)
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Newsletter from '../components/Newsletter.astro';
+import PostList from '../components/PostList.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { getCollection } from 'astro:content';
+import { isWrittenByOtavio } from '../utils/post-author';
+import { comparePostsByDateDesc } from '../utils/post-date';
+
+const posts = await getCollection('posts', isWrittenByOtavio);
+posts.sort(comparePostsByDateDesc);
+---
+
+<BaseLayout
+  title='Tutoriais | Otávio Miranda'
+  description='Tutoriais e artigos escritos por Otávio Miranda sobre Python, TypeScript, Linux, SSH, Docker, redes e engenharia de software.'
+  searchable={false /* a hit here only points at a list of posts */}
+  contentId='tutorials'
+>
+  <Header />
+
+  <ThemeToggle />
+
+  <Section id='tutorials' class='article-section' theme='light' spacing='page'>
+    <SectionHeader
+      as='h1'
+      eyeball='Blog'
+      title='Tutoriais'
+      description='Os posts que eu escrevi, do mais novo para o mais antigo.'
+    />
+
+    <article class='article markdown-body article-body tutorials-body'>
+      <PostList posts={posts} />
+    </article>
+  </Section>
+
+  <Newsletter />
+  <Footer />
+</BaseLayout>
+
+<style>
+  .tutorials-body {
+    padding-bottom: var(--space-section-bottom);
+  }
+</style>

@@ -37,10 +37,11 @@ test('home shows every section, the newest posts and the courses', () => {
     .map((_, section) => $(section).attr('id'))
     .get();
 
-  assert.deepEqual(sections, [
+  // The coupon comes and goes with its date.
+  const lasting = sections.filter(id => id !== 'coupon');
+  assert.deepEqual(lasting, [
     'section-hero',
     'courses',
-    'coupon',
     'section-blog',
     'section-testimonials',
     'section-newsletter',
@@ -90,6 +91,35 @@ test('a wrong address gets a page with a way out, kept out of search engines', (
   assert.equal($('h1').length, 1);
   assert.equal($('meta[name=robots]').attr('content'), 'noindex');
   assert.ok($('main a[href="/blog/1/"]').length > 0);
+});
+
+test('the tutorials page lists every post Otávio wrote, and no other', () => {
+  const written = globSync('src/content/posts/**/*.md', { cwd: root })
+    .filter(file =>
+      /^author:.*Otávio Miranda/m.test(readFileSync(path.join(root, file))),
+    )
+    .map(file =>
+      path.dirname(file).replace('src/content/posts', '').concat('/'),
+    );
+  const listed = hrefs(load('/tutoriais/'), '#tutorials li > a');
+
+  assert.ok(listed.length > 30);
+  assert.deepEqual(listed.toSorted(), written.toSorted());
+  for (const page of ['/blog/1/', NEWEST_POST])
+    assert.equal(load(page)('nav.nav a[href="/tutoriais/"]').length, 1, page);
+  assert.equal(load('/')('main a[href="/tutoriais/"]').length, 1);
+});
+
+test('the search gives the posts of Otávio more weight than the news', () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const weighted = posts.filter(
+    file => load(path.dirname(file))('[data-pagefind-weight]').length,
+  );
+
+  assert.equal(
+    weighted.length,
+    hrefs(load('/tutoriais/'), '#tutorials li > a').length,
+  );
 });
 
 test('/blog/ leads to the archive', () => {

@@ -5,17 +5,13 @@
  * O QUE FAZ:
  *   Secao de cupom de desconto. Exibe um codigo promocional (ex.:
  *   "OTAVIO") dentro de um card com efeito glassmorphism (.glass)
- *   e uma label de validade. Os valores padrao vem da configuracao
- *   centralizada HOME_COUPON (src/config/coupon), mas podem ser
- *   sobrescritos via props (code, expiresAtLabel).
+ *   e uma label de validade. Os valores vem da configuracao
+ *   centralizada HOME_COUPON (src/config/coupon).
  *
  * USADO EM:
  *   - src/pages/index.astro
  *
  * CONCEITO ASTRO:
- *   - Props com valores padrao: desestruturacao com fallback
- *     (code = HOME_COUPON.code) permite que o componente funcione
- *     sem que o consumidor passe nenhuma prop.
  *   - Importacao de dados de configuracao (../config/coupon) no
  *     frontmatter: como o Astro roda no servidor/build, qualquer
  *     modulo JS/TS pode ser importado e usado para gerar HTML
@@ -29,15 +25,7 @@
  */
 import Section from './Section.astro';
 import SectionHeader from './SectionHeader.astro';
-import { HOME_COUPON } from '../config/coupon';
-
-interface Props {
-  code?: string;
-  expiresAtLabel?: string;
-}
-
-const { code = HOME_COUPON.code, expiresAtLabel = HOME_COUPON.expiresAtLabel } =
-  Astro.props as Props;
+import { getCouponExpiryLabel, HOME_COUPON } from '../config/coupon';
 ---
 
 <Section id='coupon' theme='dark' class='bg-parallax'>
@@ -47,8 +35,8 @@ const { code = HOME_COUPON.code, expiresAtLabel = HOME_COUPON.expiresAtLabel } =
     description='Leve sua carreira de desenvolvedor para o próximo nível pagando menos. Use o cupom abaixo e tenha acesso vitalício.'
   >
     <div class='discount-container'>
-      <div class='coupon glass'>{code}</div>
-      <div class='coupon-date'>{expiresAtLabel}</div>
+      <div class='coupon glass'>{HOME_COUPON.code}</div>
+      <div class='coupon-date'>{getCouponExpiryLabel(HOME_COUPON)}</div>
     </div>
   </SectionHeader>
 </Section>

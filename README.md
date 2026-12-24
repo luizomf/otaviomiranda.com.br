@@ -214,6 +214,8 @@ The browser-based Markdown workspace at `/editor/` includes:
 - Write, split, and read layouts; a draggable divider (double-click to reset).
 - Zen mode in every layout, with an exit handle and Escape shortcut.
 - Word wrap (`Alt+Z`), optional Vim motions, and synchronized scrolling.
+- `Ctrl+M` (`Ctrl+Shift+M` on a Mac) makes Tab leave the editor instead of
+  typing.
 - Light/dark preview with styled tables, quotes, task lists, and highlighted
   code.
 - Open or drop one `.md`, `.markdown`, or `.txt` file (up to 10 MB).
@@ -240,5 +242,6 @@ npm run dev -- --host 127.0.0.1 --port 4321
 ```
 
 In another terminal, run `npm run test:editor`. Set `EDITOR_TEST_URL` to test
-another running server, including an Astro preview of the production build.
-Tests use a separate headless browser profile, never your personal tabs.
+another running server. CI runs them against `npm run preview`, the built site:
+the dev server reloads open pages while it warms up. Tests use a separate
+headless browser profile, never your personal tabs.

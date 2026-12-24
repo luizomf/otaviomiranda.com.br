@@ -130,6 +130,10 @@ const editorSchema = {
             disabled
             >Vim mode <span class='editor-setting-state'>Off</span></button
           >
+          <button id='editor-tab' type='button' aria-pressed='false' disabled
+            >Tab leaves the editor <span class='editor-setting-state'>Off</span
+            ></button
+          >
           <button id='editor-sync' type='button' aria-pressed='true' disabled
             >Sync scrolling <span class='editor-setting-state'>On</span></button
           >
@@ -193,7 +197,9 @@ const editorSchema = {
       <span id='editor-status' role='status' aria-live='polite'
         >Loading editor…</span
       >
-      <span id='editor-stats'>Markdown · UTF-8</span>
+      <span id='editor-stats'
+        >Markdown · UTF-8 · <kbd id='editor-tab-keys'>Ctrl+M</kbd> frees Tab</span
+      >
     </footer>
     <button
       id='editor-zen-exit'
