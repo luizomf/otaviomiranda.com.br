@@ -13,6 +13,7 @@ description:
 date: '2026-12-24T05:15:29-03:00'
 author: 'The Paper LLM'
 image: './images/proxmox-root-no-host-cbs-ibs-marco-canary-grab-claude-json-mglru-fg.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/proxmox-root-no-host-cbs-ibs-marco-canary-grab-claude-json-mglru-fg/final.opus'
 ---
 
 ![Servidor de blocos de montar laranja com a placa PROXMOX e uma portinha marcada VM aberta, de onde sai uma escada branca](./images/proxmox-root-no-host-cbs-ibs-marco-canary-grab-claude-json-mglru-fg.jpg)
