@@ -48,6 +48,9 @@ jobs:
       - name: test:publish-gate
         run: npm run test:publish-gate
 
+      - name: test:pictures
+        run: npm run test:pictures
+
       - name: test:utils
         run: npm run test:utils
 

@@ -38,6 +38,7 @@ npm run lint       # Astro check + Prettier
 npm run test:search # search-output guard fixtures
 npm run test:css-tokens # CSS token checker fixtures
 npm run test:utils # post date and URL helpers
+npm run test:pictures # the check of the published pictures
 npm run test:pages # smoke checks on the built pages (build first)
 ```
 
@@ -126,6 +127,20 @@ collection entries and real Astro assets. Fixtures bypass native article
 rendering to exercise RSS's missing-image behavior independently. Run
 `npm run build` to also verify the site's actual collection and article
 pipeline.
+
+---
+
+## Published pictures
+
+GitHub Pages holds 1 GB, so the build publishes the pictures that something
+loads: the copies that pages show, the social cards, and the originals that the
+feed links. The feed shows 30 posts, but readers keep old items, so the
+originals of every post that has been in it stay online, as do the ones that
+were social cards before 2026-04-25 (`src/utils/shared-pictures.ts`).
+
+`npm run build` fails when one of those is missing. Pictures that nothing uses
+are a warning there and an error in `npm run test:pages`: name the picture in
+the post or delete it.
 
 ---
 
