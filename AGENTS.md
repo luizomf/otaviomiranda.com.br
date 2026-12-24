@@ -18,7 +18,8 @@ Personal site and blog. Astro SSG, deployed to GitHub Pages by
   runs these, the build and `test:editor` on every PR and push to `main`.
 - `npm run visual-diff -- <before-dist> <after-dist>`: any CSS change that isn't
   meant to change the look proves it here (README).
-- `npm run test:editor`: Playwright against a running dev server (README).
+- `npm run test:editor`: Playwright against a running site; CI serves the build
+  (README).
 
 ## Key paths
 
