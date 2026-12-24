@@ -9,7 +9,8 @@ author: 'Otávio Miranda'
 ---
 
 > **Atualizado** em _24/12/2026_: o gerador já monta o compartilhamento de
-> Internet (NAT). O exemplo abaixo usa as mesmas regras dele.
+> Internet (NAT). O trecho abaixo sobre isso serve para quem escreve a
+> configuração na mão e usa as mesmas regras dele.
 
 O [WireGuard Config Generator](https://wireguard.otaviomiranda.com.br/) não é
 nada complexo ou feito com o intuito de gerenciar sua conexões de VPN do

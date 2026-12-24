@@ -372,7 +372,7 @@ ChallengeResponseAuthentication no
 PermitRootLogin no
 # Conta com senha vazia nunca autentica
 PermitEmptyPasswords no
-# Com "no", conta sem senha definida (travada) não entra nem com a chave certa
+# Com "no", conta criada sem senha não entra nem com a chave certa
 UsePAM yes
 # Exige chave explicitamente, e nada mais
 AuthenticationMethods publickey

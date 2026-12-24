@@ -367,24 +367,27 @@ service apache2 start
 
 ## Renovando o certificado
 
-O certificado vale por 90 dias e o certbot já tenta renovar sozinho. Só que, com
+O certificado tem prazo curto e o certbot já tenta renovar sozinho. Só que, com
 o `--standalone`, ele precisa da porta 80 livre, e agora quem está nela é o seu
 servidor web.
 
-Para resolver, crie dois scripts: um para o servidor antes da renovação e o
-outro inicia de novo depois. Se você usa apache, troque `nginx` por `apache2`:
+Para resolver, diga ao certbot para parar o servidor web antes de renovar e
+iniciar de novo depois. Se você usa apache, troque `nginx` por `apache2`:
 
 ```shell
-printf '#!/bin/sh\nservice nginx stop\n' | sudo tee /etc/letsencrypt/renewal-hooks/pre/webserver.sh
-printf '#!/bin/sh\nservice nginx start\n' | sudo tee /etc/letsencrypt/renewal-hooks/post/webserver.sh
-sudo chmod +x /etc/letsencrypt/renewal-hooks/*/webserver.sh
+sudo certbot renew --cert-name meudominio.com.br --force-renewal \
+  --pre-hook "service nginx stop" --post-hook "service nginx start"
 ```
 
-O certbot só executa esses scripts quando tem certificado para renovar. Para
-testar sem gastar uma renovação de verdade:
+Esse comando já renova o certificado uma vez e guarda os dois comandos na
+configuração dele. Nas próximas vezes, o certbot faz tudo sozinho. Se você tem
+mais de um certificado criado com `--standalone`, repita para cada um.
+
+Para testar sem gastar outra renovação de verdade (o site também sai do ar por
+alguns segundos):
 
 ```shell
-sudo certbot renew --dry-run
+sudo certbot renew --cert-name meudominio.com.br --dry-run
 ```
 
 Prontinho, só testar.
