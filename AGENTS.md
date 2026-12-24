@@ -47,10 +47,10 @@ and deploys again. Its working files live in the ignored `run_dir/`.
   `audio:` line (`scripts/publish-gate.mjs`), and keeps refusing, the daily post
   too, until a PR lists that commit in `.github/publish-gate-accepted`; the
   deploy's log gives the exact lines.
-- The job fetches first and stops when its checkout isn't a clean `main` equal
-  to `origin/main`. After landing something on `main` from elsewhere,
-  fast-forward the job's checkout (`git pull --ff-only`), and leave any checkout
-  you work in back on a clean `main`.
+- The job's live run fetches first and catches its checkout up with
+  `origin/main` by itself. After landing something on `main` from elsewhere,
+  leave that checkout alone: a plain `git pull` there replaces ignored files.
+  Leave any checkout you work in back on a clean `main`.
 - Force-pushing `main` would drop or fork the job's published posts; push
   normally.
 
