@@ -63,8 +63,6 @@ PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 PostDown = ip6tables -D FORWARD -i %i -j ACCEPT
 PostDown = ip6tables -D FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCEPT
 PostDown = ip6tables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
-PostDown = sysctl -w net.ipv4.ip_forward=0
-PostDown = sysctl -w net.ipv6.conf.all.forwarding=0
 ```
 
 ## Exemplo de configuração completo
@@ -95,8 +93,6 @@ PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 PostDown = ip6tables -D FORWARD -i %i -j ACCEPT
 PostDown = ip6tables -D FORWARD -o %i -m state --state RELATED,ESTABLISHED -j ACCEPT
 PostDown = ip6tables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
-PostDown = sysctl -w net.ipv4.ip_forward=0
-PostDown = sysctl -w net.ipv6.conf.all.forwarding=0
 
 # Cliente 1
 [Peer]

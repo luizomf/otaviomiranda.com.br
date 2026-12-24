@@ -591,7 +591,7 @@ Portanto, para simular isso, suponha que eu tenha um arquivo em **ISO-8859-1**
 com a mesma codificação de caracteres. Por exemplo, o
 [Visual Studio Code](https://code.visualstudio.com/).
 
-![Exemplo de codificação no VS Code](./imgs/python-1.png)
+![Exemplo de codificação no VS Code](./images/python-1.png)
 
 Nós sabemos qual a codificação de caracteres foi usada neste arquivo (latin1),
 mas finja que não. Vamos carregar esse arquivo pelo Python usando “`rb`” (read
@@ -639,7 +639,7 @@ quiser (no caso ISO-8859-9, latin5), depois vamos abrir um novo arquivo com
 Perfeito, sem erros! Agora vamos ver como está o nosso arquivo “**text2.txt**”
 (o novo arquivo gerado). Será que os caracteres se mantiveram?
 
-![UTF-8](./imgs/python-2.png)
+![UTF-8](./images/python-2.png)
 
 Perfeito! Viu como a aproximação que o **chardet** encontrou me ajudou muito?
 Mesmo que ele não tenha detectado com 100% de certeza qual a codificação de

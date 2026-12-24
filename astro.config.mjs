@@ -105,6 +105,9 @@ export default defineConfig({
     build: { cssTarget: ['chrome120', 'firefox117', 'safari17.2'] },
   },
 
+  // O arquivo do blog comeca em /blog/1/; quem digita so /blog cairia no 404
+  redirects: { '/blog': '/blog/1/' },
+
   // Integracoes (plugins) do Astro — sitemap gera /sitemap-index.xml no build
   integrations: [sitemap(), pagefind()],
 });

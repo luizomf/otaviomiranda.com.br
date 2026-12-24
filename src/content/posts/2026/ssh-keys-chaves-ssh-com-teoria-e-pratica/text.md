@@ -249,7 +249,7 @@ No servidor, o arquivo que guarda as chaves públicas autorizadas geralmente é:
 Você pode criar esse arquivo assim:
 
 ```bash
-install -m 644 -o "$(whoami)" -g "$(id -gn)" /dev/null ~/.ssh/authorized_keys
+touch ~/.ssh/authorized_keys && chmod 644 ~/.ssh/authorized_keys
 ```
 
 Para `authorized_keys`, `644` costuma funcionar: o dono lê e escreve, grupo e

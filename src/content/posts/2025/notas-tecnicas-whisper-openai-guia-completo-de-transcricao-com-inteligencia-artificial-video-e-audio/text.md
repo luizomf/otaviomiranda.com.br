@@ -11,7 +11,7 @@ Fala aí! 👋 Este post mostra como usei a legenda `.srt` do vídeo abaixo para
 gerar resumos, descrições otimizadas para SEO, hashtags, capítulos e versões em
 outros idiomas, tudo com o apoio de ferramentas de IA.
 
-- Guia Completo do OpenAI Whisper - [Link](https://youtu.be/Ad6934NXn4A)
+- Guia Completo do OpenAI Whisper - [Link](https://youtu.be/y15070biffg)
 
 Se você caiu aqui de paraquedas, recomendo começar por esse vídeo. Também falo
 sobre ele em mais detalhes no post principal:

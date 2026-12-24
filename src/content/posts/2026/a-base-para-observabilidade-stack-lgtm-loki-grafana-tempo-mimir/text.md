@@ -327,7 +327,7 @@ dar uma olhada, o repositório está aqui:
 - **[github.com/luizomf/lgtm1](https://github.com/luizomf/lgtm1)**
 
 Se for usar VPS para brincar com isso em ambiente real, eu usei uma da
-[Hostinger](https://hostinger.com/otaviominranda) nesse laboratório e ela deu
+[Hostinger](https://hostinger.com/otaviomiranda) nesse laboratório e ela deu
 conta do recado. Mas o mais importante aqui não é o provedor. É você finalmente
 parar de depender de achismo para entender o que sua aplicação está fazendo.
 

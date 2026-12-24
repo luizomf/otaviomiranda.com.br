@@ -35,7 +35,7 @@ TypeScript também o fará.
 
 Por exemplo, imagine as versões do ECMAScript (ES3, ES5, ES6, …, ES2020):
 
-![Figura 1. Cada nova versão do ECMAScript adiciona novos recursos ao JavaScript.](./imgs/JavaScript-Versions@2x-2048x1648.png)
+![Figura 1. Cada nova versão do ECMAScript adiciona novos recursos ao JavaScript.](./images/JavaScript-Versions@2x-2048x1648.png)
 
 Figura 1. Cada nova versão do ECMAScript adiciona novos recursos ao JavaScript.
 
@@ -61,7 +61,7 @@ exemplo. Você pode ver todas elas
 Se adicionarmos o TS como um layer, como fizemos na **Figura 1**, esse diagrama
 ficaria assim:
 
-![Figura 2. O TypeScript é um superset do JavaScript.](./imgs/Typescript-is-a-javascript-superset-2048x1946.png)
+![Figura 2. O TypeScript é um superset do JavaScript.](./images/Typescript-is-a-javascript-superset-2048x1946.png)
 Figura 2. O TypeScript é um superset do JavaScript.
 
 Então, podemos perceber que o TS adiciona funcionalidades sobre o JS simples.
@@ -105,7 +105,7 @@ JavaScript gerado seria o meu código de produção, que ambos, Node.js e o
 Browser, entendem. Portanto, minha aplicação em produção rodaria apenas
 JavaScript.
 
-![Figura 3. Processo de compilação do TypeScript em JavaScript usando Node.js](./imgs/TypeScript-compilado-para-javascript-1-2048x1690.png)
+![Figura 3. Processo de compilação do TypeScript em JavaScript usando Node.js](./images/TypeScript-compilado-para-javascript-1-2048x1690.png)
 
 Figura 3. Processo de compilação do TypeScript em JavaScript usando Node.js
 
@@ -211,7 +211,7 @@ Mas, se você colocar este código em um ambiente TypeScript, antes mesmo da
 execução do seu código este erro seria detectado.
 
 ![Figura 4. O TypeScript detecta o erro antes que você possa executar seu
-código.](./imgs/typescript-error-1.png)
+código.](./images/typescript-error-1.png)
 
 Figura 4. O TypeScript detecta o erro antes que você possa executar seu código.
 
@@ -344,7 +344,7 @@ Outra coisa interessante é que se eu passar o mouse sobre determinada variável
 eu sei exatamente qual o tipo dela. Isso em bases de código maiores é uma mão na
 roda.
 
-![Figura 5. VSCode + tsserver exibindo o tipo de uma variável](./imgs/typescript-2.png)
+![Figura 5. VSCode + tsserver exibindo o tipo de uma variável](./images/typescript-2.png)
 
 Figura 5. VSCode + tsserver exibindo o tipo de uma variável
 
@@ -411,7 +411,7 @@ Abra o terminal do VSCode em `View > Terminal` e digite o seguinte:
 
 ```shell
 npm init -y
-npm i typescript ts-node eslint @types/node -D
+npm i typescript@5 ts-node eslint@8 @types/node -D
 ```
 
 - `typescript` – é o próprio TypeScript (`tsc` e `tsserver`);
@@ -452,7 +452,7 @@ Vamos instalar alguns plugins para que o ESLint funcione com o TypeScript. Para
 isso, digite no terminal:
 
 ```shell
-npm i @typescript-eslint/eslint-plugin @typescript-eslint/parser -D
+npm i @typescript-eslint/eslint-plugin@8 @typescript-eslint/parser@8 -D
 ```
 
 Crie um arquivo com o nome .eslintrc.js na raiz do seu projeto e cole o seguinte
@@ -852,7 +852,7 @@ variáveis. Quando o TS não conseguir inferir um tipo, ele vai te avisar. Use o
 seu editor para saber qual tipo foi inferido. Geralmente basta passar o mouse
 sobre a variável e o editor (como o VSCode) irá lhe informar o tipo da variável.
 
-![Figura 6. A inferência de tipos consegue saber o tipo de retorno da função e repassar isso para a variável.](./imgs/Peek-14-06-2020-17-38.gif)
+![Figura 6. A inferência de tipos consegue saber o tipo de retorno da função e repassar isso para a variável.](./images/Peek-14-06-2020-17-38.gif)
 
 Figura 6. A inferência de tipos consegue saber o tipo de retorno da função e
 repassar isso para a variável.

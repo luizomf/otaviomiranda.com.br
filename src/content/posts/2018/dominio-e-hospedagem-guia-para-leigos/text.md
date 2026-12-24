@@ -77,7 +77,7 @@ como fazê-lo na Uolhost e Hostgator.
 
 ### Na uolhost
 
-1. Acesse o [painel da uolhost](https://painelhost.uol.com.br/myProducts.html);
+1. Acesse o painel da uolhost;
 2. Entre com seus dados de usuário e senha;
 3. Acesse o menu “Domínios”;
 4. Role a página até encontrar “Seus domínios”;
@@ -152,7 +152,7 @@ seu domínio, dentre eles:
 
 Antes que você me pergunte, esses não são todos os tipos de registros de DNS.
 Caso tenha interesse, veja mais alguns tipos
-[aqui](https://wiki.dialhost.com.br/o-que-sao-tipos-de-registro/).
+[aqui](https://pt.wikipedia.org/wiki/Domain_Name_System#Registros_de_recurso).
 
 Se você contratou domínio e hospedagem no mesmo pacote de uma empresa de
 hospedagem, certamente não vai precisar se preocupar com essas configurações.
@@ -165,7 +165,7 @@ Caso tenha interesse em alterar a zona de DNS, faça o seguinte:
 
 ### Na uolhost
 
-1. [Acesse o painel](https://painelhost.uol.com.br/myProducts.html);
+1. Acesse o painel;
 2. Entre com seus dados de usuário e senha;
 3. Acesse a opção “Domínios”;
 4. No menu suspenso do domínio desejado, clique em “Alterar Zona de DNS”;

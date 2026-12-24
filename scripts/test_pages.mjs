@@ -4,6 +4,7 @@ import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { imageMetadata } from 'astro/assets/utils';
 import * as cheerio from 'cheerio';
 import tokyoNight from '@shikijs/themes/tokyo-night';
 import { READABLE_CODE_COLORS } from '../src/config/code-colors.mjs';
@@ -89,6 +90,64 @@ test('a wrong address gets a page with a way out, kept out of search engines', (
   assert.equal($('h1').length, 1);
   assert.equal($('meta[name=robots]').attr('content'), 'noindex');
   assert.ok($('main a[href="/blog/1/"]').length > 0);
+});
+
+test('/blog/ leads to the archive', () => {
+  assert.equal(
+    load('/blog/')('meta[http-equiv=refresh]').attr('content'),
+    '0;url=/blog/1/',
+  );
+});
+
+// The card looks for pictures in `images/`; without one it shows a course.
+test('a post with a picture of its own is shared with it', () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const wrong = posts.filter(file => {
+    const $ = load(path.dirname(file));
+    const card = $('meta[property="og:image"]').attr('content');
+    return (
+      $('.article img[src^="/_astro/"]').length > 0 &&
+      !new URL(card).pathname.startsWith('/_astro/')
+    );
+  });
+
+  assert.deepEqual(wrong, []);
+});
+
+// Astro stacks every frame of an animated GIF into one tall picture, while the page
+// still gives the size of a single frame. Set `image:` in that post.
+test('no share picture is a strip of GIF frames', async () => {
+  const posts = globSync('[0-9][0-9][0-9][0-9]/**/index.html', { cwd: dist });
+  const strips = [];
+  for (const file of posts) {
+    const card = load(path.dirname(file))('meta[property="og:image"]');
+    const { pathname } = new URL(card.attr('content'));
+    const picture = path.join(dist, decodeURIComponent(pathname));
+    if (!existsSync(picture)) continue; // hosted elsewhere
+    const { width, height } = await imageMetadata(readFileSync(picture));
+    if (height > 2 * width) strips.push(file);
+  }
+
+  assert.deepEqual(strips, []);
+});
+
+test('links with the same text say where they go', () => {
+  const $ = load('/');
+  const names = $('main a[href]')
+    .map((_, link) => $(link).attr('aria-label') ?? $(link).text().trim())
+    .get();
+  const targets = Map.groupBy(
+    $('main a[href]').toArray(),
+    (_, index) => names[index],
+  );
+  const vague = [...targets].filter(
+    ([, links]) => new Set(links.map(link => $(link).attr('href'))).size > 1,
+  );
+
+  assert.deepEqual(
+    vague.map(([name]) => name),
+    [],
+  );
 });
 
 test('posts link to their neighbours in the archive', () => {

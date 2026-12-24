@@ -52,6 +52,7 @@ const { slug, author, role, text, proofLabel = 'Ver' } = Astro.props as Props;
         target='_blank'
         rel='noreferrer noopener'
         class='testimonial-proof-link'
+        aria-label={`${proofLabel} o depoimento original de ${author}`}
       >
         {proofLabel}
       </a>
