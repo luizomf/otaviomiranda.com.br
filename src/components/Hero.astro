@@ -52,7 +52,9 @@ import PillLink from './PillLink.astro';
 
       <PillLink href='/contacts/'>Contatos</PillLink>
 
-      <a class='hero-blog' href='/blog/1/'>Ler o blog</a>
+      <a class='hero-blog' href='/blog/1/'
+        >Ler o blog <span class='hero-blog-arrow' aria-hidden='true'>→</span></a
+      >
     </div>
   </div>
 
@@ -66,17 +68,17 @@ import PillLink from './PillLink.astro';
 <script>
   const hero = document.querySelector<HTMLElement>('#section-hero')!;
   const blog = hero.querySelector<HTMLElement>('.hero-blog')!;
-  const pills = hero.querySelector<HTMLElement>('.hero-links')!;
   const strip = hero.querySelector<HTMLElement>('.next-section')!;
 
   const showIfItFits = () => {
-    const room =
-      strip.getBoundingClientRect().top - pills.getBoundingClientRect().bottom;
-    blog.style.visibility = blog.offsetHeight <= room ? 'visible' : 'hidden';
+    const fits =
+      blog.getBoundingClientRect().bottom <= strip.getBoundingClientRect().top;
+    blog.style.visibility = fits ? 'visible' : 'hidden';
   };
 
   const observer = new ResizeObserver(showIfItFits);
-  for (const box of [hero, blog, pills, strip]) observer.observe(box);
+  for (const box of [hero, blog, blog.parentElement!, strip])
+    observer.observe(box);
 </script>
 
 <style>
@@ -144,7 +146,8 @@ import PillLink from './PillLink.astro';
   .hero-blog {
     visibility: hidden;
     position: absolute;
-    top: 100%;
+    /* As far from the pills as they are from the text, less on short screens. */
+    top: calc(100% + clamp(0rem, 25svh - 14.2rem, var(--space-1200)));
     left: 50%;
     transform: translateX(-50%);
     padding: var(--space-400) var(--space-600);
@@ -152,6 +155,23 @@ import PillLink from './PillLink.astro';
     white-space: nowrap;
     font-size: var(--font-size-text-400);
     color: var(--color-text-subtle-on-dark);
+    text-decoration: none;
+    transition: color var(--motion-fast);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text-high-on-dark);
+    }
+  }
+
+  .hero-blog-arrow {
+    display: inline-block;
+    transition: transform var(--motion-fast);
+
+    .hero-blog:hover &,
+    .hero-blog:focus-visible & {
+      transform: translateX(var(--space-100));
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
