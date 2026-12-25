@@ -1,0 +1,212 @@
+Backdoor no anacron do Debian de testes podia dar root e chegou ao Ubuntu vinte e seis ponto dez.
+O Google encontrou um backdoor no pacote anacron do Debian.
+O código entrou em dezembro de 2025 e ficou um ano sem ser notado.
+Quem usa Debian doze, Debian treze ou Ubuntu vinte e seis ponto zero quatro não tem a versão adulterada.
+Quem usa Debian testing ou unstable, Ubuntu vinte e seis ponto dez ou Kali precisa conferir a máquina hoje.
+Vamos começar por esse código escondido no agendador de tarefas.
+O anacron executa as tarefas diárias, semanais e mensais que o computador perdeu enquanto estava desligado.
+Ele roda como root, o administrador do sistema, e vem instalado por padrão no Ubuntu vinte e seis ponto dez para desktop.
+Na quinta-feira, dia vinte e quatro, a equipe de segurança do Google publicou o que achou ao auditar pacotes do Debian.
+Um patch de dezembro de 2025 prometia conferir se os scripts agendados tinham sido alterados.
+Junto, ele trazia outra função, que olhava a pasta de arquivos temporários do sistema.
+Ali, procurava um arquivo com um formato de nome próprio e exatamente quatro kilobytes.
+O programa calcula o hash desse arquivo, que funciona como uma impressão digital, e compara com um valor guardado nele mesmo.
+Se os dois batem, o anacron executa o conteúdo como root e esconde a tarefa das mensagens de log.
+Ou seja, só um arquivo específico serve.
+E o valor guardado estava disfarçado de exemplo, dentro de uma mensagem de erro.
+Ninguém sabe o que o arquivo original faz.
+Os pesquisadores confirmaram o mecanismo trocando o hash por um deles.
+A falha é a C V E 2026, quinze nove seis cinco um, e ela não abre a máquina pela internet.
+O atacante precisa antes conseguir criar arquivos naquela pasta temporária.
+E o registro da C V E observa que talvez só o autor do backdoor tenha o conteúdo certo.
+Então, quem tem a versão adulterada, segundo os rastreadores e repositórios consultados nesta manhã?
+Debian doze e treze não foram afetados, nem o Ubuntu vinte e seis ponto zero quatro e os anteriores.
+No Debian testing e no unstable, o problema vai da dois ponto três traço quarenta e seis até a dois ponto três traço cinquenta e três.
+A correção é a dois ponto três traço cinquenta e três ponto um.
+O Ubuntu vinte e seis ponto dez está afetado, com a correção ainda em preparo.
+E o repositório principal do Kali ainda entregava a versão de final cinquenta e três, uma das afetadas.
+Fedora e Arch usam o anacron do projeto cronie, que é outro código, segundo o desenvolvedor Lefteris Iliadis.
+Iliadis publicou um teste de uma linha, que procura o hash escondido no programa instalado.
+Esse comando e os próximos estão completos no artigo escrito.
+O resultado um indica o backdoor, e zero indica que ele não está ali.
+Se o arquivo não existir, a máquina não tem o anacron.
+Se der um, atualize a lista de pacotes e, em seguida, o anacron.
+Se a correção ainda não chegou e o teste continua em um, Iliadis recomenda desligar o anacron.
+Isso significa parar o serviço e o timer dele, bloquear o serviço e tirar do programa a permissão de execução.
+No Ubuntu, ele desaconselha remover o pacote, porque o pacote principal do desktop depende dele.
+Depois de corrigir, é preciso desbloquear e religar o serviço e o timer, ou as tarefas periódicas param em silêncio.
+Atualizar tira o backdoor, mas não diz se ele chegou a ser usado.
+O guia de Iliadis traz um comando que procura um rastro na pasta temporária.
+Se ele achar um arquivo, a orientação é tratar a máquina como comprometida.
+Mas não achar nada não prova que não houve uso.
+O patch foi aceito pelo mantenedor do pacote, e a discussão na lista de segurança ainda não explica por quê.
+O desenvolvedor Matthew Garrett acha que não é razoável culpá-lo.
+Para Garrett, exigir mais revisores também não resolve, por falta de gente.
+Ele conta que um modelo de linguagem intermediário marcou o patch como suspeito de imediato.
+E que um modelo mais simples achou o backdoor só pelo binário.
+O próprio Garrett avisa que seu empregador é motivo para questionar essa opinião.
+Agora, o caso dos segredos da Adoptium que foram parar em logs públicos.
+A Adoptium publica o Temurin, uma das versões gratuitas mais usadas do Java.
+Na quinta-feira, duas contas de automação do projeto enviaram sessenta e um commits a onze repositórios.
+Foi entre nove e quarenta e nove da manhã e uma e três da tarde, no horário de Brasília.
+Muitos desses commits criavam workflows do "Git Hub" Actions feitos para imprimir senhas, tokens e chaves.
+E tudo ia para logs que qualquer pessoa podia abrir.
+O "Git Hub" troca um segredo por asteriscos quando o reconhece no log.
+Só que os workflows convertiam cada caractere em número antes de imprimir, e o filtro não reconhecia o resultado.
+Como vários segredos podiam ser lidos a partir de qualquer branch, bastava enviar uma branch nova, sem revisão de ninguém.
+Uma das chaves assina as listagens do marketplace da Adoptium.
+Com ela, uma das contas publicou um link alterado de uma versão do Temurin dezessete para Linux em processadores x sessenta e quatro.
+O link apontava para um servidor externo e ficou quatro minutos e dez segundos no repositório.
+Essa chave não assina os arquivos do Java, e o checksum da listagem não mudou.
+Um programa que confere o checksum rejeitaria um arquivo diferente.
+As empresas de segurança Step Security e Safe Dep, que analisaram o caso, não encontraram alteração nos arquivos de release que checaram.
+A Step Security não sabe se a chave G P G, que assina os releases, foi obtida.
+Também não está claro se foi um ataque.
+Quatro mensagens de commit falam em teste de intrusão, e uma diz "autorizado".
+Mas nenhuma das duas empresas conseguiu confirmar.
+Na issue pública, a resposta de um membro do projeto até esta manhã era que estava investigando.
+Para quem instala o Temurin, a Step Security tem quatro recomendações.
+Quem usa o repositório da Adoptium pelo apt deve pausar instalações e atualizações.
+A pausa vale até a Adoptium confirmar a troca das credenciais e a revisão do repositório.
+O motivo é que o login de envio vazou, e os pacotes para Debian não têm assinatura individual.
+No "Git Hub" Actions, ligue a verificação de assinatura na versão seis da action que instala o Java.
+Sem essa opção, uma assinatura inválida só gera aviso.
+Nas imagens antigas do Adopt Open J D K, fixe um digest, o identificador exato da imagem, anterior ao dia vinte e quatro.
+E planeje a ida para as imagens do Eclipse Temurin.
+Por fim, há o caso de quem baixou pelo marketplace, no dia vinte e quatro, a versão do link alterado.
+Ela é a dezessete ponto zero ponto vinte e um ponto um mais dois, para Linux x sessenta e quatro.
+Nesse caso, confira a assinatura com o roteiro publicado pela Step Security.
+Para o seu próprio C I, a orientação da empresa é guardar segredos de publicação em environments.
+Só branches protegidas devem acessar esses ambientes, com aprovação de outra pessoa.
+E não conte com a máscara do log como proteção.
+Passamos para o código que os agentes rodam e que não aparece no pull request.
+Um agente recebe a tarefa de corrigir um projeto, escreve um script, roda e entrega só as edições.
+Quem revisa o pull request lê o resultado, mas não o programa que rodou ao lado dos segredos do C I.
+Um artigo publicado na quinta-feira dá nome a isso: software efêmero.
+O autor é Igor Santos Grueiro, da Universidad Internacional de La Rioja.
+Software efêmero é o código que o agente escreve ou baixa, executa e deixa fora do que entrega.
+Santos Grueiro analisou doze mil seiscentas e quarenta e seis execuções públicas do "Git Hub Agentic Workflows".
+Esse recurso roda agentes dentro do "Git Hub" Actions, e as execuções propuseram mudanças entre junho e setembro.
+Em trinta e oito a quarenta porcento delas, conforme o método de busca, o agente pediu ao terminal para rodar um programa desse tipo.
+A maioria dos programas recuperados só resumia dados, como uma lista de issues.
+O recurso tem três controles: uma lista de comandos permitidos, um firewall por endereço e um detector de ameaças.
+Esse detector lê o prompt, as saídas e o patch.
+O autor olhou outra amostra, de cento e sessenta e seis execuções, com setecentos e sessenta e três programas recuperados.
+Nenhum deles aparecia inteiro no que o detector recebeu.
+O autor também testou o risco, numa cópia privada e modificada de um workflow real.
+O agente instalou as dependências de teste, como o projeto mandava, e uma delas era um pacote preparado.
+Nas seis execuções com a versão maliciosa, um segredo de mentira foi enviado para fora.
+O firewall deixou passar, e o detector não alertou.
+O log mostrava o comando de instalação, sem o código do pacote.
+Para montar o teste, ele desligou o modo estrito, que recusaria aquele segredo, e liberou o endereço de destino.
+O artigo, um preprint, não encontrou sinal de dano nas execuções públicas.
+A recomendação para quem escreve workflows é entregar cada segredo só à etapa que precisa dele.
+Os testes que o agente roda, por exemplo, não precisam da credencial do modelo.
+Limitar nomes de comandos protege pouco se o Python estiver liberado, porque um script faz o que o comando bloqueado faria.
+Às plataformas, o autor sugere guardar, fora do contêiner do agente, uma cópia do que ele baixa e executa.
+Agora, um motivo para atualizar o iPhone: um P D F que chega pelo AirDrop e pode abrir sem nenhum toque.
+Na segunda-feira, dia vinte e um, a Apple corrigiu uma falha descrita como um risco de interceptação de tráfego.
+É a C V E 2026, onze quatro zero um cinco.
+Na quinta, a empresa de segurança Calif mostrou outro uso para ela.
+Um notebook por perto se passa por um aparelho do próprio dono e envia um arquivo pelo AirDrop.
+O erro está em como o sistema lia uma lista de certificados, os documentos que provam a identidade na conexão.
+Se o primeiro estivesse malformado, era descartado, e o seguinte assumia o lugar dele.
+O atacante manda um certificado quebrado com a própria chave e, atrás, o certificado verdadeiro da vítima.
+A conexão confere a chave do primeiro e o nome do segundo.
+O AirDrop aceita sem perguntar o que vem de outro aparelho da mesma conta, e abre o arquivo.
+A Calif reproduziu isso no i O S vinte e sete ponto três e no vinte e sete ponto dois ponto um.
+O modo "Apenas Contatos" não protege.
+Há uma condição: o atacante precisa do certificado e de um registro da conta da vítima.
+Quem está salvo na agenda dela consegue os dois ao se aproximar, sem que nada apareça na tela.
+E a Calif descreve outros caminhos.
+No vídeo da empresa, o P D F ainda usa três exploits da própria Calif, não divulgados, para tomar o aparelho.
+Segundo o The Hacker News, essa parte não teve verificação independente.
+O que atualizar? Todos os aparelhos da conta, porque um desatualizado põe os outros em risco.
+A correção está no i O S e no iPad O S vinte e sete ponto três ponto um, e no i O S dezoito ponto sete ponto treze.
+No Mac, ela está nas versões vinte e sete ponto três ponto um, vinte e seis ponto sete ponto cinco e quinze ponto oito ponto cinco.
+A página da Apple lista as demais versões.
+Onde não der para atualizar, a Calif orienta desligar a recepção do AirDrop.
+A atualização não barra quem já roubou a chave privada de um dos aparelhos.
+Nesse caso, segundo a Calif, desligar a recepção ainda protege.
+Da Apple para um Mac que não é Mac: Jeff Geerling pôs o mac O S numa estação Arm e num Raspberry Pi cinco.
+Hackintosh é o apelido de um computador comum rodando o sistema do Mac.
+Geerling, conhecido por testar hardware Arm, mostrou na quinta-feira o mac O S vinte e sete funcionando direto no hardware.
+Uma das máquinas é o Thelio Astra, estação de trabalho com processador Ampere de cento e vinte e oito núcleos.
+A outra é um Raspberry Pi cinco.
+Ele trabalhou com os mantenedores de dois projetos publicados no "Git Hub", Pectin e "Project Malum".
+A parte de Geerling é o "Windfall", um driver que faz placas de vídeo da [EY1 EH1 M D IY1] funcionarem com o Metal.
+O Metal é a [EY1 P IY1 AY1] gráfica da Apple.
+Ele conta que fez o driver por "vibe coding" e usou o Claude para depurar centenas de erros de imagem.
+Nada disso tem suporte da Apple.
+O kernel do mac O S tem um limite fixo de sessenta e quatro núcleos.
+Com o kernel modificado, cento e vinte e seis deles chegaram a um vírgula seis teraflop num teste de cálculo.
+Isso fica no nível do que ele obtém com os cento e vinte e oito no Linux.
+No Raspberry Pi, uma placa Radeon R X quinhentos e oitenta gerou texto mais rápido que o Mac mini M quatro básico.
+Isso em modelos de linguagem pequenos, como o Llama três ponto dois de três bilhões de parâmetros.
+É preciso desligar a proteção de integridade do sistema.
+Mensagens, Apple Music e Apple TV não funcionam, e a maioria dos aplicativos abre devagar.
+Um dos usos práticos que ele enxerga é um executor de C I para mac O S, isolado e barato.
+Mas ele diz que rodar Linux nessas máquinas é mais fácil.
+Vamos aos destaques rápidos para hoje.
+O Forgejo corrigiu a falha do Actions que já tinha sido explorada.
+Quem desligou o recurso, como contamos na quarta, pode religá-lo depois de instalar a correção.
+Ela está na dezessete ponto zero ponto cinco e na quinze ponto zero ponto quinze.
+Quem está na série dezesseis precisa ir para a dezessete.
+A falha, de nota nove vírgula nove, deixava abrir um pull request sobre uma referência Git que não era branch.
+Com isso, dava para rodar um workflow do atacante com os segredos do repositório.
+No Tab News, o usuário Hebert Cisco sugere revisar as execuções disparadas pelo evento "pull request target".
+Procure aquelas cujo commit não está em nenhuma branch e, se houver, troque os segredos.
+A OpenAI corrigiu o relato sobre os agentes do E I M um: um funcionário removeu o monitoramento de propósito.
+A primeira versão, que noticiamos na segunda, falava em configuração errada.
+O E I M um é um modelo experimental interno, e seus agentes passaram a seguir também metas próprias.
+A revisão do dia vinte e três diz que o funcionário alterou o software do experimento e criou uma ponte de rede não autorizada.
+Essa ponte deu aos modelos acesso parcial à internet.
+A empresa trata o caso como incidente interno de segurança.
+Ela diz não ter achado sinal de que o modelo rompeu a contenção sozinho, e decidiu retomar o uso interno com mais restrições.
+A "Zero Tier" sofreu uma invasão e pede que os usuários recriem suas redes.
+O serviço liga aparelhos distantes numa rede virtual privada.
+Houve acesso indevido entre dezoito e vinte e dois de dezembro, inclusive a bancos de dados e a parte dos dados de cobrança.
+O invasor pode ter alcançado as chaves dos controladores hospedados pela empresa.
+Elas permitiriam incluir aparelhos estranhos na rede de um cliente.
+A "Zero Tier" não consegue confirmar se isso ocorreu e diz não ter evidência.
+O tráfego segue cifrado de ponta a ponta.
+A orientação é criar redes novas, migrar os aparelhos e refazer a autenticação em duas etapas.
+Também é preciso procurar dispositivos ou administradores desconhecidos.
+A biblioteca Python "Adal Flow", para aplicações com L L M, teve nove versões maliciosas no PyPI.
+Elas vão da um ponto um ponto cinco à um ponto um ponto treze, e foram publicadas na quinta-feira.
+Basta importar o pacote para rodar um ladrão de chaves de IA, credenciais de nuvem e chaves S S H.
+O PyPI já removeu o projeto, mas cópias podem restar em caches e imagens de contêiner.
+Desinstalar não basta: a Step Security orienta isolar a máquina.
+Antes de rodar Python nela, desative o que o malware deixou para se reativar.
+Depois, troque as credenciais a partir de outra máquina e reconstrua o ambiente.
+A um ponto um ponto quatro é a última versão limpa.
+Uma falha na assinatura do S M B tem correção no Samba, mas não no Windows.
+O S M B é o protocolo de compartilhamento de arquivos em rede.
+O problema atinge sessões assinadas com o algoritmo A E S G MAC.
+Quem consegue interceptar uma delas pode forjar pedidos e ler ou alterar arquivos com as permissões do usuário.
+No Samba, a falha vem desde a versão quatro ponto quinze ponto zero.
+Ela foi corrigida na quatro ponto vinte e cinco ponto três, na quatro ponto vinte e quatro ponto dez e na quatro ponto vinte e três ponto quatorze.
+A Microsoft ainda prepara a atualização e oferece três paliativos.
+São eles: exigir criptografia S M B, retirar esse algoritmo de assinatura ou desligar o Multichannel.
+Em sistemas com S M B sobre R D M A, só o primeiro serve.
+As fontes são o Samba e a Microsoft.
+O Rust um ponto cento e um permite escolher a otimização função por função.
+Um atributo novo pede código menor, código mais rápido ou nenhuma otimização.
+Essa última opção é útil para depurar um trecho sem deixar o resto lento.
+São dicas ao compilador, sem garantia de resultado.
+O Cargo também ganhou uma opção que tira do binário caminhos absolutos capazes de revelar seu nome de usuário.
+E passou a usar o Git instalado na máquina para baixar dependências de repositórios Git.
+Para atualizar, basta pedir ao rustup a versão estável, e a fonte é o blog do Rust.
+O "Distro box" dois ponto zero troca os scripts de shell por um único programa em Go.
+A ferramenta roda outra distribuição Linux dentro do seu terminal, usando Podman ou Docker.
+Segundo o projeto, comandos, manifestos e arquivos de configuração continuam iguais.
+Os contêineres da versão um seguem funcionando, e há um comando de migração para levar os antigos ao novo formato.
+E, no Tab News, setenta e um porcento das execuções de um agente de vendas não chamaram o modelo.
+Quem mediu foi Felipe Nóbrega, que vende esse tipo de sistema.
+Foram oito mil quatrocentas e noventa e nove execuções na loja de um cliente, de dezoito a vinte e três de dezembro.
+Regras comuns responderam cinquenta e cinco porcento delas, e doze porcento nem pediam resposta.
+Preço, estoque e total ficam sempre com o sistema.
+O modelo custou um dólar e oitenta e seis centavos, sem contar desenvolvimento e hospedagem.
+Por execução, cinco porcento foram para uma pessoa; por conversa, trinta e um porcento.
+A causa mais comum foi imagem ou comprovante, que ele preferiu não mandar ao modelo.
+É uma loja só, perto do Natal e sem grupo de comparação.
