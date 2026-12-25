@@ -146,7 +146,8 @@ Todo o meu ambiente Dev está aqui.
 
 ## OM Theme - Tema para VS Code
 
-Tema que criei enquanto usava o VS Code. As pessoas gostam bastante dele.
+É o tema Dracula, só que mais escuro. Fiz enquanto usava o VS Code e as pessoas
+gostam bastante dele: já passou de 275 mil instalações.
 
 - Link:
   **[Om Theme - VS Code](https://marketplace.visualstudio.com/items?itemName=omthemes.omthemes)**
