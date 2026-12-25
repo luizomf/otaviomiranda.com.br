@@ -157,15 +157,41 @@
         '(prefers-reduced-motion: reduce)',
       ).matches;
 
-      function loop() {
+      function draw(steps: number) {
         ctx.clearRect(0, 0, w, h);
 
         for (const p of particles) {
-          p.update();
+          for (let i = 0; i < steps; i++) p.update();
           p.draw();
         }
+      }
 
-        if (!stillStars) requestAnimationFrame(loop);
+      // The physics moves in fixed steps of time, so the stars fly at the same
+      // speed on a 60 Hz and on a 120 Hz screen.
+      const STEP_MS = 1000 / 120;
+      const MAX_STEPS = 12;
+      let frame = 0;
+      let last = 0;
+
+      function loop(now: number) {
+        const steps = Math.round((now - last) / STEP_MS);
+
+        if (steps > MAX_STEPS) last = now;
+        else last += steps * STEP_MS;
+
+        if (steps > 0) draw(Math.min(steps, MAX_STEPS));
+        frame = requestAnimationFrame(loop);
+      }
+
+      // Nobody sees the stars once the hero is scrolled away.
+      function playOnlyOnScreen() {
+        new IntersectionObserver(([entry]) => {
+          cancelAnimationFrame(frame);
+          if (!entry.isIntersecting) return;
+
+          last = performance.now();
+          frame = requestAnimationFrame(loop);
+        }).observe(canv.parentElement);
       }
 
       let resizeTimeout: NodeJS.Timeout;
@@ -176,13 +202,14 @@
         resizeTimeout = setTimeout(() => {
           resize();
           rebuildParticles();
-          if (stillStars) loop();
+          draw(1);
         }, 150);
       });
 
       resize();
       rebuildParticles();
-      loop();
+      draw(1);
+      if (!stillStars) playOnlyOnScreen();
     };
 
     const canvas = document.getElementById(

@@ -26,13 +26,25 @@
  */
 ---
 
-<div class='container'>
+<div class='container' data-glow>
   <div class='bg-blur'></div>
   <div class='bg'></div>
   <div class='el'>
     <slot />
   </div>
 </div>
+
+<script>
+  // The gradient is repainted on every frame, seen or not: stop it off screen.
+  // Turning a fixed gradient with `transform` only moves the cost to the GPU.
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      target.classList.toggle('off-screen', !isIntersecting);
+    }
+  });
+
+  document.querySelectorAll('[data-glow]').forEach(el => observer.observe(el));
+</script>
 
 <style>
   .container {
@@ -126,6 +138,10 @@
 
     .bg-blur {
       filter: blur(var(--blur-200));
+    }
+
+    &.off-screen :is(.bg, .bg-blur) {
+      animation-play-state: paused;
     }
 
     &:hover,
