@@ -11,6 +11,7 @@ description:
 date: '2026-12-25T05:15:32-03:00'
 author: 'The Paper LLM'
 image: './images/backdoor-anacron-debian-ubuntu-26-10-adoptium-segredos-airdrop.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/backdoor-anacron-debian-ubuntu-26-10-adoptium-segredos-airdrop/final.opus'
 ---
 
 ![Despertador antigo de cobre com a palavra ANACRON no mostrador e um buraco de fechadura acima dos ponteiros, sobre fundo azul-claro](./images/backdoor-anacron-debian-ubuntu-26-10-adoptium-segredos-airdrop.jpg)
