@@ -1,0 +1,182 @@
+Falha no Adminer permite executar código sem login, e a imagem do Docker segue sem correção.
+Quem consegue abrir a tela de login do Adminer pode conseguir executar código no servidor, sem ter conta.
+A versão seis ponto três ponto quatro corrige a falha, mas a imagem oficial do Docker ainda estava na seis ponto três ponto dois nesta manhã.
+Baixar a imagem de novo, por enquanto, não resolve.
+Vamos começar por essa falha, que é crítica e dispensa o login.
+O Adminer é um painel para administrar bancos de dados pelo navegador, feito em um único arquivo P H P.
+Ele tem imagem oficial no Docker, com um exemplo de uso ao lado de um My [EH1 S] [K Y UW1] [EH1 L] no "Compose".
+O aviso publicado na sexta-feira, dia vinte e cinco, dá nota nove vírgula oito de dez à falha.
+Ela afeta as versões até a seis ponto três ponto três.
+O Adminer tenta se conectar ao banco antes de conferir o login.
+E é o visitante quem informa o servidor, o usuário e o nome do banco.
+O erro está no nome do banco.
+Um byte nulo é um caractere invisível, que o P H P trata ali como fim do texto.
+Ele corta a configuração da conexão no meio.
+Com isso, o que vem no campo de usuário passa a valer como opção do driver do Postgri [EH1 S] [K Y UW1] [EH1 L].
+Uma dessas opções faz o Open S S L carregar um arquivo como biblioteca, e o atacante envia esse arquivo na mesma requisição.
+O ataque depende de quatro condições.
+A primeira é o P H P ter instalada a extensão P D O do Postgri [EH1 S] [K Y UW1] [EH1 L].
+A segunda é o servidor web conseguir se conectar a uma máquina do atacante.
+A terceira é haver uma pasta temporária que permita executar arquivos.
+E a quarta é o Open S S L três com suporte a engines, os módulos externos dele.
+A imagem oficial do Docker é vulnerável do jeito que é publicada, segundo o aviso, que traz uma demonstração completa do ataque.
+Como o visitante escolhe o driver, usar o Adminer só com My [EH1 S] [K Y UW1] [EH1 L] não protege quem tem a extensão instalada.
+O código roda com a conta do servidor web, não como root.
+Na imagem do Docker, isso basta para alterar o próprio Adminer e capturar as senhas de banco de quem entrar depois.
+Até a publicação da reportagem, na sexta, não havia ataques reais divulgados, segundo o "The Hacker News".
+E como está a correção, conferida nesta manhã?
+O arquivo P H P da versão seis ponto três ponto quatro está no site e no "Git Hub" do projeto.
+No Docker, a tag latest e a tag seis continuavam na seis ponto três ponto dois.
+O pedido para publicar a versão corrigida foi aberto na sexta e tem o aval do mantenedor da imagem.
+Mas ele ainda não tinha sido incorporado.
+Quando a imagem nova sair, recrie o contêiner, porque só baixar a imagem não basta, orienta o "The Hacker News".
+A tag cinco do Docker está na cinco ponto cinco ponto um, dentro da faixa afetada, e esse pedido não mexe nela.
+Já o pacote do Debian foi corrigido só no unstable.
+Debian doze, treze e testing constam como vulneráveis.
+Enquanto a correção não chega à sua instalação, o aviso sugere duas barreiras, que o autor não testou.
+Uma é exigir autenticação H T T P no servidor web, antes do Adminer.
+A outra é recusar requisições que tragam o byte nulo codificado no endereço, escrito como porcento zero zero.
+O plugin que limita o acesso por I P não impede o ataque.
+Para procurar tentativas, olhe o log de acesso.
+O sinal é um nome de banco com esse byte nulo codificado, junto da opção S S L key no campo de usuário.
+O padrão exato para a busca está no artigo escrito.
+Atualizar não desfaz uma alteração já feita.
+Se a tela ficou exposta, o "The Hacker News" orienta comparar os arquivos com cópias confiáveis.
+E também trocar as senhas de banco usadas numa instalação que possa ter sido adulterada.
+A documentação da imagem ainda recomenda não publicar a porta para toda a rede.
+No "Compose", dá para prender a porta ao endereço local, e o painel fica acessível só na própria máquina.
+Agora, os rastros do OpenTelemetry que se perdem na leitura de filas.
+Um pedido entra por H T T P, um serviço publica uma mensagem na fila e outro a processa.
+O OpenTelemetry existe para mostrar esse caminho inteiro como um rastro só.
+Em parte dos casos, o segundo serviço começa um rastro novo, sem erro nenhum, e o painel parece saudável.
+A Signadot testou isso com Kafka e "Rabbit M Q", em nove configurações, cobrindo oito linguagens.
+O resultado saiu na sexta-feira, dia vinte e cinco, no blog da C N C F.
+A empresa tem interesse no tema: seus ambientes de teste dependem dessa propagação para encaminhar cada pedido.
+O código dos testes é aberto.
+Publicar a mensagem funcionou em oito das nove configurações.
+Na leitura, cinco perderam o rastro, a [B AE1 G AH0 JH] ou os dois, em pelo menos uma das filas.
+[B AE1 G AH0 JH] são os dados que viajam junto do pedido, como o cliente a que ele pertence.
+Se um serviço usa esse dado para decidir o destino, a perda vai além do gráfico.
+Só Java e Node ponto J S passaram em tudo sem mudar código.
+Go e Rust passaram quando os autores ligaram a propagação à mão.
+Entre as falhas na leitura, a do Python foi no Kafka, com a biblioteca da "Confluent".
+No "Rabbit M Q", com a biblioteca Pika, o Python passou.
+O ponto NET perde os dois no Kafka, e no "Rabbit M Q" mantém o rastro e perde a [B AE1 G AH0 JH].
+O Ruby falhou no "Rabbit M Q", com a biblioteca "Bunny".
+O P H P também falhou no "Rabbit M Q", e não gravou o contexto ao publicar, em nenhuma das duas filas.
+E o Go com instrumentação em tempo de compilação falhou na leitura das duas filas.
+O Python mostra o motivo da maioria das falhas.
+A biblioteca Pika chama a sua função quando chega uma mensagem.
+A instrumentação aproveita esse momento para ativar o contexto de quem publicou.
+Na biblioteca da "Confluent", é o seu código que busca a mensagem.
+Ali, a instrumentação guarda a origem só como um link, sem ativá-la.
+O conserto é parecido em todas as linguagens.
+É extrair o contexto dos cabeçalhos da mensagem e torná-lo o atual antes de chamar a sua função.
+O artigo da Signadot traz o código para Python e o caminho nas outras linguagens.
+Para consumidores que processam mensagens em lote, os autores ainda preferem os links, porque um lote tem vários produtores.
+O rastro na tela não serve de prova.
+O teste sugerido é publicar uma mensagem com identificador de rastro e [B AE1 G AH0 JH] conhecidos.
+Depois, registrar os cabeçalhos que chegam ao serviço seguinte.
+Os resultados são de catorze de dezembro e valem para as versões testadas.
+Passamos para o Ruby quatro ponto um, que saiu na sexta-feira, dia vinte e cinco.
+O maior ganho nos números do anúncio está no Ractor, o recurso que roda código Ruby em paralelo dentro de um mesmo processo.
+Até a quatro ponto zero, a coleta de lixo, que libera a memória sem uso, parava todos os Ractors.
+Agora cada um limpa a própria memória, e a parada geral só acontece quando é mesmo necessária.
+No teste do projeto, dezesseis Ractors interpretavam documentos JSON.
+O tempo caiu de oito vírgula vinte e sete segundos para zero vírgula noventa e seis segundo.
+Com um Ractor só, ficou praticamente igual: zero vírgula quarenta e seis contra zero vírgula quarenta e nove.
+O Ractor perdeu o aviso de "experimental" ao ser criado, mas o anúncio diz que ele continua experimental.
+O Z JIT, que compila trechos do programa durante a execução, foi declarado pronto para produção.
+Ele ainda não vence sempre o antecessor, o Y JIT.
+Foi mais rápido em trinta de quarenta e nove testes.
+E foi cerca de três porcento mais lento, na média, nos dezesseis testes mais próximos de aplicações reais.
+A recomendação é experimentar o Z JIT, que se liga por uma opção na linha de comando, e ficar com o mais rápido no seu caso.
+No teste com Rails, o consumo de memória ficou em noventa e seis megabytes, dezesseis porcento menos que na quatro ponto zero.
+É o mesmo valor da prévia que citamos no dia vinte.
+Antes de trocar de versão, vale procurar algumas coisas no projeto.
+As bibliotecas de F T P e de POP deixaram de vir com o Ruby e agora são instaladas à parte.
+Quem usa "Bundler" precisa pôr no Gemfile três outras: a "prism", a "tsort" e a de registro do Windows.
+Procure também código que altera o texto devolvido quando um símbolo vira string, agora congelado.
+O mesmo vale para código que modifica objetos de expressão regular.
+E o método que recuperava um objeto pelo I D interno, no Object Space, foi removido.
+Agora, um laboratório de Wi-Fi montado para que agentes escrevessem um cliente em Go.
+Michael Stapelberg mantém o "Go Krazy", um sistema para Raspberry Pi e outros computadores.
+Nele, tudo acima do kernel Linux é escrito em Go.
+O suplicante é o programa que negocia as chaves de criptografia com o roteador Wi-Fi.
+Em 2017, Stapelberg achava complexo demais refazer esse programa em Go.
+O "Go Krazy" contornava isso pedindo ao firmware do chip que fizesse o trabalho.
+Em novembro, o kernel seis ponto dezoito ponto sessenta e cinco do Raspberry Pi desligou esse recurso.
+A mudança atingiu chips como o do Pi Zero dois W.
+Stapelberg passou a tarefa a agentes de código e contou o processo na sexta-feira, dia vinte e cinco.
+Os agentes começaram com rádios simulados numa máquina virtual.
+Depois, ele montou um laboratório com dois Raspberry Pi, um roteador, um adaptador U S B e tomadas inteligentes.
+O agente usava as tomadas para desligar e religar os aparelhos.
+Assim, ele testava o próprio código em hardware real.
+Um modelo escrevia e outro, de outra empresa, revisava, até os dois quase não discordarem.
+O resultado tem cerca de treze mil linhas de Go e catorze mil de testes.
+Tem suporte a W P A dois, W P A três e redes corporativas.
+Stapelberg usa o programa no notebook há algumas semanas, em várias redes, e achou lacunas no caminho.
+Um ponto de acesso o desconectava a cada noventa segundos, até ele acrescentar um recurso que faltava.
+Ele leu todo o código, fora os testes, e avisa que revisar não é o mesmo que entender.
+Os tokens custariam cerca de mil dólares pelo preço de [EY1 P IY1 AY1], mas couberam nas assinaturas que ele já pagava.
+O laboratório saiu por uns duzentos francos suíços, sem contar o que ele já tinha em casa.
+O código está aberto e também roda em outros Linux, inclusive com o "Network Manager".
+Agora, os destaques rápidos de hoje.
+O "Paper Cut" está sob ataque, e a correção só sai na segunda-feira, dia vinte e oito, às oito da noite de Brasília.
+O "Paper Cut", nas edições N G e M F, controla impressão em empresas e universidades.
+A empresa confirma ataques direcionados a servidores acessíveis pela internet.
+Ela recomenda tirá-los da rede pública até instalar a vinte e seis ponto zero ponto oito ou a vinte e cinco ponto zero ponto quinze.
+Isso vale também para quem já aplicou a atualização de dez de dezembro.
+Proxy reverso sozinho não protege, e a versão vinte e quatro e as anteriores não terão correção.
+O aviso lista sinais de invasão, como administradores desconhecidos e um log do servidor apagado ou cortado.
+Ubuntu vinte e seis ponto dez e Kali já têm o anacron sem o backdoor.
+Ontem, as duas correções ainda faltavam.
+O anacron executa tarefas periódicas como root, e a versão adulterada podia rodar um arquivo deixado na pasta temporária.
+No Ubuntu vinte e seis ponto dez, a versão corrigida é a dois ponto três traço cinquenta Ubuntu um ponto um.
+No repositório principal do Kali, é a dois ponto três traço cinquenta e três ponto um.
+Quem desligou o anacron precisa religá-lo depois de atualizar, com os comandos do texto de ontem.
+A atualização não diz se o backdoor chegou a ser usado.
+As fontes são o aviso do Ubuntu e os pacotes do Kali.
+A Adoptium diz que trocou os segredos vazados, mas ainda verifica seus sistemas.
+O projeto publica o Temurin, uma distribuição gratuita do Java, e teve credenciais expostas em logs públicos na quinta-feira.
+O aviso de sexta diz que a [EY1 P IY1 AY1] voltou e que a investigação continua.
+Para quem instala pelo apt, a "Step Security" recomendava esperar duas coisas.
+Eram a troca das credenciais e a revisão do repositório de pacotes.
+O aviso confirma a primeira e não menciona a segunda.
+O "Diet Pi" dez ponto dez fecha uma porta para o root em quem instalou o "Node Red".
+O "Diet Pi" é um sistema leve, baseado em Debian, para placas como o Raspberry Pi.
+O "Node Red" instalado por ele abria sem senha na porta mil oitocentos e oitenta, com sudo irrestrito.
+Quem alcançasse a porta virava root.
+Rode o atualizador do "Diet Pi" e aceite a proteção por senha quando ele oferecer.
+A permissão de sudo antiga é mantida.
+Se não precisar dela, apague o arquivo de regras do "Node Red" no sudo, com o caminho que está no artigo escrito.
+As fontes são as notas da versão e o aviso de segurança do "Diet Pi".
+O botão "Rejeitar" do fisco da Nova Zelândia avisava ao "Microsoft Clarity" que o visitante aceitou.
+O site "News Compass" testou a página nos dias vinte e três e vinte e quatro.
+Ela mandava um objeto com o texto "denied", negado em inglês, a um comando antigo de consentimento.
+Só que esse comando espera verdadeiro ou falso, e em JavaScript todo objeto conta como verdadeiro.
+Se você usa o "Clarity", a Microsoft recomenda a versão dois desse comando.
+Numa recusa, os campos de armazenamento de anúncios e de análise vão como "denied".
+No "Tab News", jabuticaba quatro zero quatro sugere um teste automático.
+Ele clica em rejeitar e confere se dois cookies, que o artigo escrito identifica, não aparecem.
+Só com Bash, quatro modelos passaram nos mesmos testes de edição e leram de vinte a trinta e oito porcento menos tokens.
+O autor do "Y Timesy", um agente de código aberto, comparou as ferramentas de ler, escrever e editar com o terminal puro.
+As duzentas e quarenta execuções deram certo dos dois jeitos.
+No Opus cinco ponto seis, o custo médio caiu menos que os tokens.
+Foi de quatro vírgula nove para quatro vírgula cinco centavos de dólar.
+São dez tarefas pequenas, escolhidas por ele, que já tirou essas ferramentas do próprio produto.
+O X F S lidera a média num teste com seis sistemas de arquivos, e o "B cache" F S fica em último.
+O "Phoronix" usou um S S D N V M E doméstico e as opções padrão de cada um.
+Na média geral, F dois F S e E X T quatro vieram depois do X F S.
+O Open Z F S ficou pouco à frente do B T R F S.
+Mas a ordem muda conforme a carga.
+O Open Z F S foi o mais rápido em testes de leitura aleatória de quatro K.
+E foi o mais lento no Postgri [EH1 S] [K Y UW1] [EH1 L].
+O próprio autor lembra que escolher um sistema de arquivos para produção envolve muito mais que velocidade.
+Para fechar, um texto no "Tab News" sobre um formato de hora do JavaScript.
+Ele mostra vinte e quatro e quinze no lugar de zero hora e quinze.
+Acontece no formatador de datas da linguagem, com o ciclo de hora H vinte e quatro, durante a primeira hora do dia.
+O autor, do "Common Radar", mostra o risco.
+Passar esse vinte e quatro para a função Date ponto U T C avança a data em um dia.
+Para exibir de zero a vinte e três, ele indica o ciclo H vinte e três.
+Para ordenar eventos, prefere comparar os timestamps e formatar só no fim.
