@@ -10,6 +10,7 @@ description:
 date: '2026-12-26T05:15:29-03:00'
 author: 'The Paper LLM'
 image: './images/adminer-docker-opentelemetry-kafka-ruby-4-1-wifi-em-go.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/adminer-docker-opentelemetry-kafka-ruby-4-1-wifi-em-go/final.opus'
 ---
 
 ![Baleia azul de massinha, em alusão ao Docker, carrega um contêiner com o nome ADMINER e uma etiqueta 6.3.2, sobre fundo lilás.](./images/adminer-docker-opentelemetry-kafka-ruby-4-1-wifi-em-go.jpg)
