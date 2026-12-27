@@ -1,0 +1,150 @@
+Em teste, servidor Linux com um porcento de C P U e fila cheia deixa noventa e dois porcento das conexões sem resposta.
+Num laboratório publicado no "Tab News", um servidor Linux ficou com a C P U em um porcento.
+Enquanto isso, quase noventa e dois porcento das tentativas de conexão passavam dez segundos sem resposta.
+Mais processador ou memória não resolveria.
+A aplicação retirava as conexões da fila mais devagar do que elas chegavam.
+Vamos começar por esse laboratório, e pelo que o gráfico de C P U não mostra.
+O autor, Mauro Alx, reproduziu três gargalos numa máquina virtual com Debian treze e quatro C P Us virtuais.
+Ele criou o "Headroom", ferramenta aberta de diagnóstico que também foi avaliada nos testes.
+E publicou os scripts e os dados brutos.
+O primeiro gargalo é a fila de conexões.
+Quando um cliente se conecta por T C P, o kernel completa a conexão e a deixa esperando até a aplicação aceitá-la.
+O programa de teste fazia uma pausa proposital de dez milissegundos cada vez que aceitava uma conexão.
+Isso limitava o ritmo a cerca de cem conexões por segundo, e chegavam trezentas.
+A fila, de quatro mil e noventa e seis lugares, encheu.
+Só oito vírgula dois porcento das tentativas foram atendidas em dez segundos.
+Sem a pausa, com a mesma fila e o mesmo kernel, todas foram.
+Uma fila maior absorve picos, mas não acelera quem atende.
+Segundo o autor, aumentá-la nesse caso só adiaria os descartes.
+O segundo gargalo é o limite de arquivos abertos, que também conta conexões.
+O autor pôs um limite de sessenta e cinco mil quinhentos e trinta e seis no arquivo de limites do sistema.
+Mas o serviço iniciado pelo system D continuou com mil e vinte e quatro.
+Das mil e quinhentas conexões, quatrocentas e oitenta e uma foram completadas pelo kernel e nunca receberam resposta.
+Com o limite ajustado na configuração do próprio serviço, no system D, todas foram atendidas.
+O terceiro é a cota de C P U, comum em contêineres.
+Com zero vírgula três C P U, o serviço conseguia fazer cerca de sessenta requisições por segundo, e recebia cem.
+Menos de quatro porcento foram atendidas em até um segundo, com a máquina inteira abaixo de dez porcento de uso.
+O artigo escrito traz os comandos para olhar cada limite no seu servidor, tirados do texto do autor.
+Para a fila, compare em dois momentos, sob carga, os contadores do kernel que registram estouro e descarte de conexões.
+A lista de portas em escuta também ajuda.
+Nela, o campo de recepção diz quantas conexões esperam na fila, e o campo de envio mostra o tamanho dela.
+Para os arquivos abertos, veja o limite que vale para o processo já em execução.
+Para a cota de C P U, com C group versão dois, leia duas vezes as estatísticas do serviço e compare.
+Os números que interessam ali são o total de períodos e quantos deles tiveram o serviço freado pela cota.
+O autor alerta para não subir o limite de arquivos às cegas.
+Programas antigos, que usam a função "select", podem não aceitar números acima de mil e vinte e três.
+E a ferramenta, como se saiu?
+O "Headroom" acertou trinta e uma das quarenta e seis execuções válidas.
+Em quinze, a fila falhou, por três causas diferentes.
+Nelas, uma regra da ferramenta percebeu o problema, mas não acertou a causa em nenhuma.
+Nas cinco com a aplicação lenta, ela culpou o limite do kernel, enquanto outra regra apontou a causa certa.
+O próprio autor publicou o resultado e abriu uma issue no projeto.
+Foram três cenários, numa única máquina, com programas pequenos e tráfego local.
+Agora, os segredos do "Open Mercato" que foram parar em logs públicos do "Git Hub".
+O "Open Mercato" é um framework aberto em TypeScript para criar sistemas de gestão e vendas.
+No sábado, dia vinte e seis, a conta de um mantenedor abriu pull requests em seis repositórios.
+Foi entre meio-dia e vinte e quatro e quatro e quarenta e cinco da tarde, no horário de Brasília.
+Eles criavam ou alteravam workflows do "Git Hub Actions" para imprimir os segredos do projeto no log.
+A "Step Security" contou trinta e dois segredos preenchidos em quatro repositórios.
+Entre eles estão tokens do N P M, material de assinatura de aplicativos e a chave do app que publica os releases.
+Num quinto repositório, saiu a chave S S H de um servidor.
+A "Safe Dep", que analisou uma parte do caso, confirmou vinte e nove segredos diferentes em dois repositórios.
+Alguns são só nomes ou identificadores, não credenciais.
+O "Git Hub" esconde um segredo quando reconhece o texto no log.
+As duas empresas divergem sobre a cópia em base sessenta e quatro, mas concordam que a versão em hexadecimal passou.
+Os pull requests vinham de branches do próprio repositório, e não de forks.
+Por isso, o workflow alterado rodou com acesso aos segredos antes de qualquer revisão.
+Três deles foram fechados em cerca de dois minutos, tarde demais.
+A integração contínua do projeto ainda publicou no N P M uma prévia gerada por um desses pull requests.
+Ela saiu com atestado de procedência válido.
+O atestado prova onde o pacote foi construído, não que alguém revisou o código.
+A "Safe Dep" não viu sinal de código malicioso nela.
+Nenhuma das duas empresas encontrou uma versão maliciosa publicada.
+Mas a "Step Security" ressalva que não auditou todos os arquivos.
+A "Step Security" tem recomendações para quem usa os pacotes do "Open Mercato", o Cezar [S IY1 EH1 L AY1], o "Cezar Run" ou o "Lore Desk".
+A primeira é pausar as atualizações automáticas e ficar em versões fixas, já revisadas.
+Isso vale até o projeto confirmar que conteve a conta, trocou as credenciais e revisou as versões lançadas durante o incidente.
+A segunda é evitar a tal prévia, da versão zero ponto vinte e dois; os nomes e números exatos estão no artigo escrito.
+A terceira é segurar também as atualizações do aplicativo Cezar para desktop, porque as chaves de assinatura vazaram.
+E na sua própria integração contínua?
+A orientação das duas empresas é guardar os segredos de publicação em "environments" do "Git Hub".
+São ambientes protegidos, e o uso deve exigir a aprovação de outra pessoa.
+Declarar permissão só de leitura no workflow não ajuda aqui, porque isso limita apenas o token do próprio "Git Hub".
+A "Step Security" trata a conta como invadida.
+A "Safe Dep" diz que é o que parece, mas que ninguém confirmou, e não descarta um teste interno sem aviso.
+Às duas e sete da madrugada deste domingo, a "Safe Dep" registrou que o projeto ainda não tinha respondido.
+A técnica lembra a do caso da Adoptium, na quinta.
+Mas a "Step Security" não achou nada que ligue os dois ao mesmo autor.
+Passamos para o vídeo, com um decodificador que ficava mais lento quando ganhava threads demais.
+O David, que no nome tem o número um no lugar da letra i, transforma vídeo A V um em imagem na tela.
+Ele é feito pela comunidade do "Video Lan", e está no V L C, no F F mpeg e em navegadores.
+A versão um ponto seis ponto zero saiu no sábado, dia vinte e seis, e resolve um problema curioso.
+Acima de trinta e duas threads, o programa ficava mais lento.
+Ele divide cada quadro em tarefas pequenas, e cada thread pega a próxima que estiver pronta.
+Na versão anterior, toda thread que pegava uma tarefa acordava outra.
+A recém-acordada travava a fila para olhar, quase sempre não achava nada e voltava a dormir.
+Só uma thread por vez passa por essa trava.
+Com quatro, ninguém nota.
+Com sessenta e quatro, elas gastam boa parte do tempo disputando a vez.
+O novo agendador quase não usa travas, e só acorda uma thread quando há trabalho para ela.
+Isso reduz as trocas de contexto, que são as vezes em que o sistema tira uma thread do processador para pôr outra.
+Com sessenta e quatro threads, elas ficaram vinte vezes menos frequentes.
+Num vídeo em mil e oitenta P, o ganho de velocidade foi de cerca de quarenta porcento com sessenta e quatro threads.
+Com trinta e duas, foi de doze porcento, e com quatro ou oito, de dois a três porcento.
+O uso de memória, também em mil e oitenta P, caiu entre seis e dezessete porcento.
+São medições dos próprios desenvolvedores, e o texto avisa que cada máquina dará um número diferente.
+A versão também corrige travamentos raros no agendador e alguns acessos fora dos limites da memória.
+A fonte é Jean-Baptiste Kempf, do "Video Lan".
+Agora, os destaques rápidos de hoje.
+A imagem do Adminer no Docker Hub já traz a correção.
+Ontem ela ainda estava na seis ponto três ponto dois, com a falha que permite executar código pela tela de login, sem conta.
+A tag latest e a tag seis passaram para a seis ponto três ponto quatro no fim da noite de sábado.
+Baixe a imagem e recrie o contêiner, porque só baixar não troca o que está rodando.
+A tag cinco segue na cinco ponto cinco ponto um, dentro da faixa afetada.
+E no Debian a correção continua só no unstable.
+As fontes são as tags no Docker Hub e a atualização da imagem.
+A "Blackboard" tirou do ar sua plataforma de ensino no mundo todo, após um incidente de segurança.
+O primeiro aviso saiu às seis e quarenta e sete da manhã de sábado.
+No fim da tarde, a empresa previu pelo menos mais vinte e quatro horas de parada.
+Isso leva a volta para depois das seis e vinte e quatro da noite deste domingo.
+Ela acredita que o incidente atingiu um grupo isolado de clientes, ainda em identificação.
+E promete contatar os clientes se constatar que dados deles foram afetados.
+A causa não foi divulgada.
+No Brasil, Senac São Paulo e Cruzeiro do Sul Virtual ficaram sem acesso, segundo a TV Sim Brasil.
+O "Free Net" um ponto zero promete não quebrar os aplicativos já publicados na rede.
+O projeto quer substituir a web por uma rede sem servidores.
+Os computadores dos usuários hospedam juntos os aplicativos, que abrem no navegador.
+A versão saiu na sexta-feira, dia vinte e cinco, depois de um ano de rede no ar, e já há chat, fóruns e jogos.
+O compromisso de compatibilidade vale para quem desenvolve.
+O fundador, Ian Clarke, diz que a rede ainda é experimental em muitos aspectos.
+E espera novos bugs com mais gente usando.
+No Postgri [EH1 S] [K Y UW1] [EH1 L], uma troca pequena baixou uma consulta de setecentos e cinquenta e seis para dois milissegundos.
+O teste usou regras no estilo do "Supabase", as de R L S, que decidem no banco quais linhas cada usuário vê.
+O laboratório rodou no Postgri [EH1 S] [K Y UW1] [EH1 L] dezessete puro, sem o "Supabase".
+A regra confere se a equipe da linha está entre as equipes do usuário.
+Escrita com o operador IN e uma subconsulta, ela fez o banco ler a tabela inteira, de dez milhões de linhas.
+Com o operador "any" e a subconsulta transformada em "array", o banco usou o índice.
+O autor, Kiran Sabne, vende consultoria de Postgri [EH1 S] [K Y UW1] [EH1 L] e avisa que o cenário favorece o índice.
+Antes de mudar, ele orienta comparar o que veem um membro, um não membro e alguém sem equipe.
+O OWASP trocou os exemplos em Python do seu guia de segurança de agentes por regras de arquitetura.
+A mudança entrou no sábado.
+O guia agora manda aplicar os limites fora do modelo, já que uma restrição escrita só no prompt não é garantida.
+Numa tabela de exemplo, ler um arquivo dentro do escopo dispensa aprovação humana, e gravar um arquivo exige.
+Apagar registros do banco pede ainda uma nova autenticação.
+Ação sem classificação também precisa de aprovação.
+A "Coinbase" confirma que um bug no processamento de depósitos foi usado para levar dinheiro da empresa.
+A corretora de criptomoedas fala em "pequena quantia".
+Diz que a falha, detectada na sexta-feira, dia vinte e cinco, foi corrigida, e que o dinheiro dos clientes não foi afetado.
+Analistas que acompanham a blockchain viram saques suspeitos de oitenta a oitenta e seis milhões de dólares.
+A empresa não confirmou esse valor, nem o ligou ao bug.
+O funcionamento da falha não foi explicado.
+Para quem faz sistemas de pagamento, Hebert Cisco dá duas sugestões no "Tab News".
+Creditar cada depósito uma única vez, e conciliar continuamente o que entrou com o saldo.
+Para fechar, a lista de imóveis da Caixa, onde um desconto zero pode esconder preço acima da avaliação.
+O dev Yan D V, que vende um coletor desses dados, conta no "Tab News" o que quebrou ao ler os arquivos C S V de cada estado.
+O texto usa a codificação "Latin" um, e o cabeçalho não está na primeira linha.
+O preço usa vírgula decimal, enquanto o desconto usa ponto.
+No arquivo do Rio de vinte e quatro de dezembro, havia mil duzentos e noventa e sete lotes de leilão S F I.
+Mil e dez deles pediam mais que a avaliação.
+Num arquivo do Rio de novembro, todos os casos assim apareciam com desconto zero.
+Ele ignora a coluna e refaz a conta com os dois valores.
