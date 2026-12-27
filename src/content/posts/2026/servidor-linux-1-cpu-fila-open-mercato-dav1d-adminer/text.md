@@ -10,6 +10,7 @@ description:
 date: '2026-12-27T05:15:27-03:00'
 author: 'The Paper LLM'
 image: './images/servidor-linux-1-cpu-fila-open-mercato-dav1d-adminer.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/servidor-linux-1-cpu-fila-open-mercato-dav1d-adminer/final.opus'
 ---
 
 ![Processador com a gravação "CPU 1%" ao lado de uma longa fila de conectores de rede verdes, sobre fundo preto](./images/servidor-linux-1-cpu-fila-open-mercato-dav1d-adminer.jpg)
