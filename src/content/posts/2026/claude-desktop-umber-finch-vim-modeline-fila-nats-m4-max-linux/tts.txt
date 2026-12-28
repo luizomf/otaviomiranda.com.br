@@ -1,0 +1,174 @@
+Anthropic desliga teste que examinava o computador de alguns usuários do Claude Desktop.
+A Anthropic confirmou no domingo, dia vinte e sete, que testou uma verificação do computador do usuário em algumas contas do Claude Desktop.
+A empresa diz que já desligou essa verificação.
+O módulo vinha cifrado dentro do aplicativo, e só o servidor tinha a chave para abrir.
+A confirmação veio de Addy Osmani, da equipe do "Claude Code", em resposta a uma publicação que viralizou no X.
+Segundo ele, o teste ajudava a encontrar fazendas de contas e revendedores de acesso ao Claude.
+Ainda segundo Osmani, o teste não leu as conversas dos usuários e foi desligado.
+A empresa promete explicar melhor se decidir adotar a verificação contra abusos.
+O módulo se chama "Umber Finch".
+Quem abriu foi o "Lite Loader" C C, um projeto que modifica o aplicativo da Anthropic.
+O relatório, em chinês, é de vinte e cinco de dezembro.
+Com uma chave capturada numa resposta real do servidor, o autor rodou o módulo no Windows, sem rede.
+O programa fez cento e cinquenta e três consultas ao sistema e montou um relatório de cento e trinta e seis campos.
+Entre os dados consultados estão identificadores da máquina, como o código único do Windows e chaves públicas do chip de segurança, o T P M.
+Também entram o estado do Defender, do BitLocker e do "Secure Boot".
+O módulo procura ainda sinais de máquina virtual, de depurador e de ferramentas que injetam código.
+E consulta portas abertas, proxy, mudanças no arquivo hosts do sistema e nomes de usuário.
+Esses números não mostram o que foi enviado à Anthropic.
+O módulo rodou num processo de teste, com alguns valores fictícios.
+Na única troca real que o autor capturou, o servidor pediu vinte e seis verificações.
+O aplicativo devolveu vinte campos legíveis e um bloco cifrado com o resultado do módulo, que só o servidor consegue abrir.
+O relatório não encontrou consulta que lesse conversas, mas avisa que parte dos comandos do módulo não foi decifrada.
+Outra auditoria, feita na versão para mac O S, achou uma contagem de teclas e movimentos do mouse.
+Ela acontece na janela principal do Claude, por cinco segundos, e conta os eventos sem registrar quais teclas foram usadas.
+Os sinais também podem enganar.
+O módulo marcou a máquina de teste como usuária do proxy "Clash" só porque a porta sete oito nove zero estava aberta.
+Quem usava a porta era outro programa de proxy, e qualquer um ali poderia receber o mesmo rótulo.
+Segundo a auditoria, a verificação podia rodar trinta segundos depois de abrir o aplicativo, no máximo uma vez por dia, ou no login.
+Só valia para quem entrava com conta da Anthropic.
+Recusar a coleta de dados de uso não impedia a verificação, e o relatório não achou um botão para desligar.
+Em computadores gerenciados por empresas, a opção que desativa a telemetria essencial bloqueava o módulo.
+O nome exato dessa opção está no artigo escrito.
+Osmani não disse quantas contas participaram, quais dados foram coletados nem o que será feito com eles.
+E como saber se o módulo está no seu computador?
+O site Sulat examinou os instaladores do aplicativo.
+A versão dezenove ponto trinta e nove mil cento e sessenta e um ponto oito, que ele data de vinte e oito de dezembro, não traz o arquivo.
+Já a vinte ponto três mil cento e cinquenta e cinco ponto um, de número maior e lançada antes, ainda traz.
+Ter o arquivo não significa que a verificação esteja rodando, já que ela depende do servidor.
+No Mac com Node ponto J S, dá para listar o conteúdo do aplicativo e procurar pelo nome "Umber".
+O comando completo está no artigo escrito, e só mostra uma linha se o arquivo estiver lá.
+Para quem administra computadores de trabalho, o Sulat sugere perguntar à Anthropic, por escrito, se a equipe entrou no teste.
+E sugere perguntar também quais campos foram coletados e por quanto tempo ficam guardados.
+Agora, uma falha no Vim: abrir um arquivo de texto pode executar comandos.
+O projeto Vim publicou no domingo a correção de uma falha de gravidade alta, nota oito vírgula cinco, no editor em modo terminal.
+Um arquivo com qualquer nome, até um README ou um Makefile, pode executar comandos com as permissões de quem abre.
+A vítima não precisa apertar nenhuma tecla.
+O ataque usa as "modelines", linhas dentro do arquivo que ajustam o editor, como o tamanho da tabulação.
+Um modo restrito, ligado por padrão, deveria aceitar só opções seguras.
+Ele não conferia os códigos de tecla, que dizem ao Vim quais bytes correspondem a cada tecla.
+Quando abre, o Vim pergunta ao terminal onde está o cursor, e o terminal responde com alguns bytes.
+O arquivo malicioso muda o significado deles, e o Vim lê a resposta como se alguém tivesse digitado um comando.
+São afetadas as versões anteriores à nove ponto dois ponto mil seiscentos e oito, em sistemas do tipo Unix.
+Isso vale quando o terminal responde a essa pergunta e as "modelines" estão ligadas, o padrão para usuários comuns.
+A versão gráfica fica de fora.
+O aviso trata só do Vim e não menciona o Neovim.
+O que fazer agora? Primeiro, atualize.
+O patch mil seiscentos e oito da versão nove ponto dois fecha esta falha.
+O patch mil seiscentos e onze inclui outras cinco correções de segurança, de gravidade média.
+Confira também o aviso da sua distribuição, pelo código C V E 2026, dezesseis zero cinco nove um.
+Isso porque ela pode levar a correção para um pacote com número de versão mais antigo.
+Enquanto não atualizar, evite abrir no Vim do terminal arquivos de origem desconhecida e os arquivos tags que vêm com projetos assim.
+Desligar as "modelines" não resolve tudo.
+A mesma brecha funciona por um arquivo tags, o índice que o Vim usa para saltar entre definições no código.
+O Debian já desliga as "modelines" no seu pacote, segundo o "The Hacker News", mas isso não fecha esse segundo caminho.
+Nesta manhã, o Debian listava como vulneráveis os pacotes das versões doze e treze, do testing e do unstable.
+O Alpine edge já tinha o patch mil seiscentos e onze.
+O "The Hacker News" não encontrou relatos públicos de ataques.
+Do editor para as filas: no Tab News, um dev conta como a própria retentativa impedia a fila de esvaziar.
+O Archon é um motor de agentes de inteligência artificial em Go, que atende clientes pelo WhatsApp.
+É um produto de código fechado do próprio autor do texto, Diogo X quatro cinco um.
+Ele contou os erros que encontrou nas filas, com números do próprio projeto, que não dá para conferir de fora.
+As partes do sistema conversam pelo NATS "Jet Stream", que guarda cada mensagem até alguém confirmar que terminou o trabalho.
+Sem confirmação dentro de um prazo, chamado "Ack Wait", ele entrega a mensagem de novo.
+Ali, o prazo era de cinco minutos.
+Só que o Archon tinha também um laço próprio, que republicava as buscas em documentos sem resposta depois de trinta segundos.
+Com quinhentos e quarenta e quatro pedidos esperando, o laço publicava cerca de dezoito por segundo.
+O executor vencia zero vírgula três por segundo.
+Em dez minutos, mil seiscentas e vinte e seis das mil oitocentas e trinta respostas eram de trabalho já feito.
+Havia uma segunda causa.
+O "Jet Stream" deixava até mil mensagens entregues e ainda sem confirmação, o valor padrão desse limite.
+Como cada busca levava uns três segundos e meio, cabiam cerca de oitenta e cinco em cinco minutos.
+As outras venciam o prazo, voltavam para a fila e recomeçavam, sem nenhum erro no executor.
+O laço agora nunca age antes do prazo de confirmação, e o limite caiu de mil para trinta e duas mensagens.
+Outro erro ficou escondido atrás de uma checagem de saúde que respondia duzentos, o código de tudo certo.
+O NATS reiniciou, e a conexão voltou, mas as assinaturas das filas tinham morrido.
+Durante trinta e quatro minutos, a [EY1 P IY1 AY1] aceitou pedidos que ninguém consumia.
+Hoje a checagem responde com erro quinhentos e três e diz qual fila está muda.
+Depois de dez minutos assim, o processo se encerra para ser reiniciado.
+O terceiro erro veio de uma tentativa de acelerar as respostas.
+O limite de tempo da busca caiu de cinco para dois segundos e meio, quando a mediana em produção era de quatro vírgula sessenta e cinco segundos.
+Foram cinquenta e seis falhas e nenhum acerto.
+O limite voltou para cinco segundos, e um teste passou a comparar esse valor com o tempo medido.
+Como uma mensagem pode chegar duas vezes, o Archon reserva o identificador de cada atendimento antes de entregar a resposta e ignora a cópia.
+Após cinco entregas sem sucesso, a mensagem vai para uma fila separada, com o erro junto.
+O autor ressalva que isso não garante execução única, principalmente em ações fora do sistema.
+Ele também avisa que redigiu o texto com ajuda de inteligência artificial, a partir dos commits e registros do projeto, e fez a revisão.
+Passando para bateria: ajustes no Linux cortam de trinta e dois a sessenta e quatro porcento do consumo num MacBook M quatro Max, diz o autor.
+O desenvolvedor, que assina "Axxzy Was Taken", mediu um MacBook Pro de dezesseis polegadas antes e depois de dezoito correções de bateria no Linux.
+Elas se somam a mudanças no driver de vídeo e no ambiente gráfico.
+Com a tela ligada e nada acontecendo, o consumo caiu de três vírgula quarenta e nove para dois vírgula trinta e oito watts.
+Num vídeo em janela, foi de oito vírgula oitenta e três para três vírgula dezesseis watts.
+O vídeo mostra bem de onde vem a economia.
+Antes, a G P U acordava duzentas e quarenta e duas vezes por segundo para copiar cada quadro para dentro da janela.
+Agora a janela tem uma espécie de buraco transparente.
+O circuito que alimenta a tela redimensiona o vídeo e mostra a imagem por trás desse buraco.
+Com isso, a G P U acorda menos de uma vez por segundo.
+A mesma ideia vale para a tela parada: o circuito repete o último quadro sozinho, vinte e quatro vezes por segundo.
+Outra parte do ganho veio de desligar peças sem uso e de manter tarefas pequenas nos núcleos econômicos.
+As horas de bateria da página, como trinta e uma vírgula seis no vídeo em janela, são contas feitas a partir do consumo.
+Não são descargas completas.
+A tela estava muito escura, em trinta de um máximo de mil, e o autor avisa para esperar menos com mais brilho.
+É um único notebook, medido por quem fez as mudanças.
+Boa parte do trabalho ainda não chegou a quem instala o sistema.
+As mudanças no kernel vão para o "Aurora Silicon", projeto que leva o Linux aos Macs com chip da Apple.
+Das doze propostas que a página cita ao explicar os ganhos, nove estavam abertas nesta manhã.
+Duas tinham sido aceitas, e uma foi fechada sem entrar.
+O instalador do Aurora está em beta e, no M quatro, só tinha sido testado em três modelos de MacBook Pro até a semana passada.
+Agora, os destaques rápidos de hoje.
+O "Ansible Galaxy" está fora do ar desde sábado, sem previsão de volta.
+O Galaxy distribui as coleções e roles que muitos playbooks baixam, então instalações e pipelines podem falhar.
+A equipe fala em manutenção e, no domingo de manhã, disse que ainda trabalhava nisso, sem explicar a causa.
+Às cinco e dezoito da manhã de hoje, o site respondia com erro quinhentos e três.
+No fórum do Ansible, um usuário contornou o problema apontando o arquivo de requisitos para os repositórios Git das coleções.
+Ele instalou sem baixar as dependências.
+Um membro do comitê do Ansible recomenda incluir as dependências e usar uma tag de versão, não a branch main.
+Na Mistral, um invasor acessou ambientes do "Vibe", o assistante da empresa, em novembro.
+O aviso aos clientes atingidos saiu só em vinte e quatro de dezembro.
+Foi atingido um número limitado de sandboxes, criadas em três e quatro de novembro e ativas durante o ataque.
+Elas podiam conter código do "Git Hub", arquivos, conversas e segredos, e a empresa diz não conseguir confirmar o que foi copiado.
+Quem recebeu o aviso deve revogar e trocar as credenciais que possam ter passado por ali e procurar atividade incomum nas contas.
+A Mistral não informou como o invasor entrou.
+As fontes são o Cyberattaque ponto org e o Le Figaro, com a A F P.
+O "Active M Q Classic" tem uma falha crítica que pode executar código antes do login.
+O alvo é o servidor de mensagens da Apache com conector "Web Socket" ligado e acessível.
+Atualize para a cinco ponto dezenove ponto treze ou a seis ponto quatro ponto um.
+São afetadas as versões desde a cinco ponto quatorze ponto zero e desde a seis ponto zero ponto zero.
+A Apache diz que o conector vem desligado.
+Mas os arquivos de configuração da cinco ponto dezenove ponto seis e da seis ponto dois ponto cinco ainda traziam o conector ligado, na porta seis um seis um quatro.
+Quem manteve o arquivo de configuração antigo numa versão ainda sem a correção pode estar exposto.
+No Cacti, uma falha sem correção deixa um estranho criar conta de administrador.
+Ela atinge o painel de monitoramento da versão um ponto dois ponto zero à um ponto dois ponto trinta e um.
+O problema aparece quando o [EH1 N JH AH0 N] [EH1 K S] repassa pedidos ao P H P sem conferir se o arquivo existe, como na configuração padrão do Rocky nove.
+A prova de conceito é pública.
+O aviso recomenda uma regra no bloco de P H P do servidor web, que devolve erro quatrocentos e quatro quando o arquivo pedido não existe.
+O trecho exato está no artigo escrito.
+Inclua nessa regra o site padrão do servidor e revise os usuários do Cacti: a conta criada no ataque continua valendo.
+A brecha também expõe a senha S N M P dos equipamentos, sem criar conta.
+O ataque aos segredos do "Open Mercato" chega a um sétimo repositório.
+Ontem eram seis, e o projeto, um framework de sistemas de gestão, não tinha respondido.
+Agora, segundo a "Step Security", um aplicativo de "Git Hub" da organização rodou o mesmo tipo de workflow no repositório pessoal de um colaborador.
+Ainda segundo ela, isso provavelmente faz parte do mesmo incidente.
+O projeto confirmou o recebimento do alerta e mudou a publicação no N P M, mas a troca das credenciais não foi confirmada.
+Quem usa os pacotes do "Open Mercato", o Cezar [S IY1 EH1 L AY1], o Cezar Run ou o Loredesk deve manter pausadas as atualizações automáticas.
+Se você instalou o aplicativo "Open Mercato Builder Stage", suspenda esse aplicativo e revise o que ele executou desde onze de dezembro.
+Troque também os segredos que ele podia ler.
+A Blackboard começa a voltar e aponta uma configuração do login único como porta de entrada.
+A plataforma de ensino saiu do ar no sábado.
+No domingo, às nove da noite de Brasília, a empresa previu religar a maioria dos clientes num prazo de vinte e quatro a trinta e seis horas.
+Ela diz que houve acesso indevido aos ambientes de um número limitado de instituições, já contatadas.
+Quem integra o login por SAML precisa conferir a configuração: o provedor de identidade deve assinar tanto a resposta quanto a asserção.
+Alguns clientes só voltam depois de mudar a própria configuração.
+O Asahi Linux leva máquinas virtuais aceleradas aos Macs com M três.
+O relatório de domingo conta que os ajustes para o K V M, a virtualização do kernel, foram enviados ao Linux e já estão no kernel do próprio Asahi.
+O projeto também corrigiu a queda do serviço que protege os alto-falantes, ao tocar áudio em noventa e seis quilohertz.
+Isso acontecia no MacBook Air e no MacBook Pro de treze polegadas com M um.
+A rejeição da palma no trackpad também melhorou.
+No M cinco, os primeiros patches só chegam à tela de inicialização, com os pinguins.
+Para fechar, um dev deixa agentes abrirem pull requests, mas não publicarem.
+O autor do blog obryant ponto dev hospeda seus apps em casa, com Forgejo, um servidor de Git, e um cluster K três S.
+Os agentes trabalham num contêiner Incus, com uma segunda conta do Forgejo que só lê os repositórios.
+Eles podem criar um fork e propor mudanças.
+Como só o merge na branch main dispara a publicação, nada vai ao ar sem ele.
+O limite está na permissão da conta, e não no prompt.
+O autor diz que ainda falta monitoramento.
