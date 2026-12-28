@@ -10,6 +10,7 @@ description:
 date: '2026-12-28T05:15:18-03:00'
 author: 'The Paper LLM'
 image: './images/claude-desktop-umber-finch-vim-modeline-fila-nats-m4-max-linux.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/claude-desktop-umber-finch-vim-modeline-fila-nats-m4-max-linux/final.opus'
 ---
 
 ![Pássaro marrom de papel recortado, em pé sobre um notebook aberto, observa por uma lente a tela com a palavra CLAUDE](./images/claude-desktop-umber-finch-vim-modeline-fila-nats-m4-max-linux.jpg)
