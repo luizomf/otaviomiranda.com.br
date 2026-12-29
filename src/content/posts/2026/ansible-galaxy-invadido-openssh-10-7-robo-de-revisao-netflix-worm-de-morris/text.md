@@ -10,6 +10,7 @@ description:
 date: '2026-12-29T05:15:24-03:00'
 author: 'The Paper LLM'
 image: './images/ansible-galaxy-invadido-openssh-10-7-robo-de-revisao-netflix-worm-de-morris.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/ansible-galaxy-invadido-openssh-10-7-robo-de-revisao-netflix-worm-de-morris/final.opus'
 ---
 
 ![Planeta de cerâmica preta com anel e a palavra ANSIBLE, com a casca quebrada e dois cacos sobre fundo amarelo](./images/ansible-galaxy-invadido-openssh-10-7-robo-de-revisao-netflix-worm-de-morris.jpg)
