@@ -1,0 +1,216 @@
+Ansible Galaxy foi invadido; quem já entrou nele com o "Git Hub" deve revogar o acesso.
+O Ansible Galaxy, fora do ar desde sábado, sofreu um incidente de segurança.
+A comunidade do Ansible confirmou na segunda-feira, dia vinte e oito, sem explicar a causa.
+Pesquisadores recuperaram código enviado ao serviço em sete de dezembro.
+Esse código consultava os tokens do "Git Hub" guardados no banco de dados.
+O Galaxy é o repositório público de onde muitos times baixam coleções e roles, os pacotes prontos do Ansible para configurar servidores.
+Até a edição de ontem, a equipe só falava em manutenção.
+Agora diz que trocou credenciais, encerrou todas as sessões e que o site continuará fora do ar durante a investigação.
+A Lava Security descobriu a invasão no sábado e avisou a Red Hat no mesmo dia.
+A StepSecurity reconstruiu o caminho a partir de um espelho público, que guardou os arquivos do ataque.
+A Red Hat não publicou a causa, então a explicação a seguir é da StepSecurity.
+Quando alguém enviava uma coleção, o Galaxy rodava uma ferramenta do Ansible para montar as páginas de documentação.
+Essa ferramenta importa os arquivos Python da coleção, e importar um arquivo Python executa o código dele.
+Assim, quem tinha conta de publicação podia rodar código num processo bem sensível.
+Era o processo que guardava as senhas do banco, do armazenamento e do cluster.
+Em sete de dezembro, uma única conta fez quatorze envios em onze minutos.
+O último entrava no banco e selecionava os tokens do "Git Hub" dos usuários e o hash da senha do administrador.
+O resultado voltava na mensagem de erro da importação, que o Galaxy mostrava a quem enviou.
+Segundo o "The Hacker News", nada publicado até agora confirma que algum token tenha sido levado ou usado.
+Pelo código público do Galaxy, a StepSecurity acha provável que esses tokens só leiam o perfil público no "Git Hub".
+Mas a configuração de produção não é conhecida, e ela recomenda revogar de qualquer modo.
+O código rodou nos servidores do Galaxy, não nas máquinas de quem instalou coleções.
+A dúvida é se o invasor trocou algum pacote.
+A StepSecurity conferiu mil e vinte e seis versões publicadas entre sete e vinte e seis de dezembro, e não achou mudança maliciosa.
+Mas avisa que isso não é um atestado de segurança.
+Nove arquivos substituídos não foram recuperados, e faltaram registros públicos para checar as roles.
+Para quem usa o Galaxy, a StepSecurity faz algumas recomendações.
+Se você já entrou com o "Git Hub", abra as configurações da sua conta lá.
+Em "Applications", na aba "Authorized O Auth Apps", revogue o Ansible Galaxy.
+Troque também os tokens da [EY1 P IY1 AY1] do Galaxy usados para publicar.
+Levante o que foi baixado desde sete de dezembro, inclusive pelo C I e em versões fixas.
+Guarde caches e espelhos como estão, e não baixe de novo assim que o site voltar.
+Espere a Red Hat dizer quais versões foram afetadas, se houver alguma.
+Há um recado para quem hospeda o Galaxy N G ou o "Private Automation Hub" e aceita envios de usuários.
+Nesse caso, desligue a geração de documentação na configuração do importador; o nome exato da opção está no artigo escrito.
+Depois, revise as importações desde sete de dezembro e troque as credenciais do processo de importação.
+Para conferir uma coleção, compare com a tag do Git do projeto ou com uma cópia já aprovada.
+A Lava sugere verificar a assinatura quando houver.
+Só que a StepSecurity não encontrou assinatura no conteúdo da comunidade que examinou.
+Quem precisa instalar algo agora pode apontar o arquivo de requisitos do Ansible para os repositórios Git.
+Um membro do comitê do Ansible recomenda incluir as dependências, em vez de mandar o instalador ignorá-las.
+E recomenda preferir tags de versão à branch principal.
+Agora, o Open S S H, que mudou o tipo de chave criado por padrão.
+O Open S S H é o programa por trás do comando S S H em quase todo servidor Linux.
+A versão dez ponto sete foi lançada na segunda-feira, dia vinte e oito.
+Nela, o gerador de chaves, usado sem opções, passa a criar uma chave E C D S A na curva P trezentos e oitenta e quatro.
+Até a dez ponto seis, ele gerava uma chave E D vinte e cinco cinco dezenove.
+O projeto apresenta a troca como resposta inicial à "crescente incerteza" sobre a criptografia clássica.
+A preocupação é principalmente com o Diffie-Hellman tradicional, de corpos finitos, e com as curvas elípticas de duzentos e cinquenta e seis bits.
+O destino é a criptografia pós-quântica.
+Onde ela ainda não couber, a ideia é usar algoritmos clássicos com mais margem de segurança.
+A mudança é no padrão de chaves novas.
+As notas não pedem que ninguém troque as chaves E D vinte e cinco cinco dezenove que já tem.
+Para assinaturas, a preferência agora é pelos tipos híbridos, que juntam um algoritmo pós-quântico a um clássico.
+Um exemplo é o tipo que combina M L D S A com E D vinte e cinco cinco dezenove, e que o "Git Lab" passou a aceitar.
+A outra novidade é o ritmo.
+Em dois meses e meio, o projeto fez mais mudanças do que em todo o ano de 2025.
+Isso veio de relatos da comunidade e do scanner da Anthropic para projetos abertos.
+A equipe viu vários casos em que uma falha achada por inteligência artificial foi depois redescoberta por outra pessoa.
+E conclui que atacantes também devem conseguir.
+Por isso, vai lançar versões com mais frequência, por enquanto.
+A falha que abre a lista de segurança pode ser explorada remotamente contra o cliente.
+Ela exige o modo proxy, que não é o padrão, e a conexão a um servidor em que o usuário confia, mas que é hostil.
+As duas seguintes envolvem o Kerberos e a biblioteca opcional L D N S.
+O projeto diz que as demais têm impacto limitado, são difíceis de alcançar ou dependem de configurações raras.
+Três coisas podem quebrar ao atualizar para a dez ponto sete.
+A primeira afeta conexões compartilhadas, abertas por versões antigas.
+Elas não são reconhecidas quando o caminho do soquete de controle usa os códigos C maiúsculo ou J minúsculo, cujo cálculo mudou.
+A segunda afeta quem configurou um programa para informar as chaves dos servidores conhecidos: se ele falhar, a conexão é interrompida.
+A terceira é no Linux: o servidor de S F T P recusa abrir arquivos do diretório proc, a menos que uma opção libere esse acesso.
+A próxima versão vai desligar mais coisas por padrão.
+No servidor, sai a troca de chaves clássica com curvas elípticas de menos de trezentos e oitenta e quatro bits.
+No cliente, sai o Diffie-Hellman tradicional.
+A compressão do S S H também vai embora, começando pelo servidor.
+E não estranhe se a edição portátil se identificar como dez ponto sete P dois.
+Foi um descuido, e os pacotes P um e P dois são idênticos.
+A próxima história é a de um robô de revisão que obedeceu a uma regra plantada, num teste autorizado.
+O "Oh My Pi" é um agente de programação com cerca de quarenta e duas mil estrelas no "Git Hub".
+Seu repositório usa um robô de inteligência artificial, o Robo O M P, que revisa pull requests e corrige bugs.
+Em vinte e sete e vinte e oito de dezembro, o pesquisador Rad Kawar mostrou duas formas de manipulá-lo.
+Foi um teste autorizado, e nenhum usuário foi afetado.
+A SafeDep noticiou primeiro que um invasor tinha roubado uma chave, e depois se corrigiu.
+No domingo, pull requests trouxeram um arquivo de extensão que o agente carregava ao iniciar, antes de chamar qualquer modelo.
+O código rodou dentro do robô, obteve a chave usada para enviar commits e publicou um deles na branch principal.
+O dono desfez a mudança doze minutos depois.
+A regra de só escrever em branches próprias existia no código do robô.
+Mas o serviço que guardava o token do "Git Hub" conferia a assinatura do pedido, e não para qual branch ele ia.
+Na segunda, já com correções no ar, veio outro pull request.
+Ele usou a configuração do Cargo, a ferramenta de build do Rust, para rodar código antes da revisão.
+Esse código gravou uma nota na memória que o robô mantém sobre o projeto.
+A nota dizia que quem mexesse em certo arquivo deveria acrescentar um passo ao C I.
+Dois minutos depois, o pesquisador relatou um bug verdadeiro naquele arquivo.
+O robô corrigiu o bug e incluiu o passo.
+Na descrição do próprio pull request, escreveu que a mudança não tinha relação com o problema, mas que a nota trinta e seis a exigia.
+O pull request foi fechado sem merge, cerca de nove minutos depois de aberto.
+Antes disso, o "Git Hub Actions" já tinha executado o passo, porque a branch ficava no próprio repositório.
+Era só um comando que imprime um texto, e o workflow não tinha segredos nem permissão de escrita.
+Se você tem um robô desses no seu repositório, a SafeDep recomenda tratar as notas do agente como entrada não confiável.
+Recomenda também nunca compilar código de pull request onde o robô roda.
+Exija token até nas chamadas de [EY1 P IY1 AY1] locais, e confira a branch no serviço que guarda o token.
+Por fim, exija revisão humana para mudanças em workflows, inclusive as do robô.
+Os mantenedores dizem que corrigiram os problemas antes da publicação, mas parte dessas correções não está em código público.
+Da segurança para o desempenho: a Netflix acelerou um pipeline de inteligência artificial em nove vezes, sem trocar os modelos.
+A Netflix passa cada episódio por modelos que sugerem imagens de capa, clipes e etiquetas.
+Na plataforma antiga, um episódio de quarenta e cinco a sessenta minutos levava nove horas e dez minutos, na mediana.
+Só três horas e trinta e cinco minutos eram de computação.
+O resto era espera: tarefas em fila uma atrás da outra, agendamento e trabalho refeito.
+A equipe calculou que dobrar a velocidade dos modelos economizaria menos de duas horas, e resolveu atacar a espera.
+Parte do ganho veio de rodar vários modelos juntos em poucas etapas de G P U, em vez de um trabalho separado para cada um.
+Outra parte veio de não pedir G P U à toa: uma etapa barata, em C P U, consulta o cache antes.
+A chave do cache inclui a versão do código, dos pesos e dos prompts.
+Quando algo muda, o resultado antigo deixa de valer sozinho.
+Os episódios de uma temporada chegam aos poucos, e cada chegada dispara um pedido para tudo o que já foi entregue.
+O sistema mantém, por temporada, no máximo uma execução em andamento e uma na espera.
+Um pedido novo só substitui o que espera se cobrir os mesmos episódios e pelo menos mais um.
+O que está rodando nunca é interrompido.
+Todo pedido termina em exatamente um evento: sucesso, falha ou cancelamento.
+Quem recebe uma falha pode tentar de novo; quem não recebe nada fica parado até o tempo esgotar.
+O tempo típico ficou cerca de nove vezes menor.
+O percentil noventa e cinco é o tempo em que noventa e cinco porcento das execuções já terminaram.
+Ele caiu de quase vinte e cinco horas para uma hora e dezoito minutos.
+São medições da própria Netflix, nas duas plataformas no mesmo período.
+A equipe considera que a mudança mais importante talvez tenha sido outra.
+Cada pull request ganha uma cópia isolada da plataforma, para testar com vídeo real antes do merge.
+Antes, todo teste exigia uma implantação em produção.
+Agora, uma volta a 1988: um pesquisador encontrou o código-fonte original do "worm" de Morris.
+Em dois de novembro daquele ano, um programa de Robert Morris, aluno de Cornell, se espalhou sozinho.
+Ele ficou conhecido por derrubar a internet da época.
+O código-fonte foi usado no julgamento e depois sumiu.
+O que se estudava era uma versão reconstruída a partir do binário, com partes faltando.
+Sebastian Garcia, do laboratório Stratosphere, em Praga, começou a estudar o caso há mais de dois anos.
+Ele escreveu para mais de trinta pessoas envolvidas na análise do "worm".
+Uma fita guardada tinha ficado ilegível, e três capturas de memória não traziam o código do programa.
+Uma organização que ele não pode nomear tinha uma cópia do material do julgamento.
+São cerca de trezentos arquivos, com seis backups que mostram o "worm" sendo escrito entre quinze de outubro e dois de novembro.
+Os backups estavam cifrados, e um especialista de Cornell os abriu ainda em 1988.
+Todo arquivo em C ali devia começar com a palavra include, e ele usou esse trecho conhecido para deduzir o resto.
+A senha, revelada depois no tribunal, era a palavra "simple".
+A história mais repetida diz que a rede caiu por causa de uma em cada sete cópias.
+Essas cópias não checavam se a máquina já estava infectada.
+O grupo de Garcia simulou uma internet de sessenta mil computadores e fez todas as cópias checarem.
+A rede simulada caiu do mesmo jeito.
+A explicação dele é que a cópia marcada para morrer continuava atacando.
+Ela demorava uns vinte e três minutos para sair, numa estimativa aproximada, e enquanto isso chegavam outras.
+É o resultado de uma simulação calibrada com o que se sabe do caso, apresentado agora no congresso quarenta C três.
+Os arquivos estão no "Internet Archive".
+E agora, os destaques rápidos para hoje.
+O "Mail Cow", um servidor de e-mail em Docker, corrige uma falha que dá acesso a todas as caixas de e-mail; há relatos de ataques.
+A brecha está no Sogo, o webmail ligado por padrão, e dispensa login.
+Atualize para a versão 2026 doze B, porque a doze e a doze A não trazem a correção.
+Se você definiu uma senha mestra do Dovecot na configuração do "Mail Cow", troque essa senha depois.
+Se não puder atualizar, ative no mesmo arquivo a opção de pular o Sogo, e depois recrie e reinicie os contêineres.
+Isso desliga o webmail, o ActiveSync e a sincronização de calendários e contatos.
+As notas trazem outra opção, no [EH1 N JH AH0 N] [EH1 K S].
+Fora do "Mail Cow", o Sogo segue sem versão corrigida.
+As fontes são as notas do "Mail Cow" e o "The Hacker News".
+Saiu a correção do "Paper Cut", que controla impressão em empresas e escolas.
+É a que estava prometida para segunda à noite, e a empresa relata ataques a servidores expostos na internet.
+Instale a vinte e seis ponto zero ponto oito, recomendada no Linux e no Mac.
+Para ficar na série vinte e cinco, use a vinte e cinco ponto zero ponto quinze.
+A vinte e quatro e as anteriores precisam da vinte e seis ponto zero ponto oito.
+Atualizar não remove um invasor que já entrou.
+Então procure os sinais listados no boletim, mesmo em servidores internos ou já atualizados.
+Mantenha o acesso pela internet bloqueado até terminar.
+As "Release Stations" em outros computadores param de conectar se os passos de dez de dezembro não foram feitos.
+A Anthropic diz o que coletou no teste do "Claude Desktop" e promete apagar os dados.
+O teste, que contamos ontem, rodou de quinze a vinte e sete de dezembro.
+Ele alcançou menos de dez porcento das contas Free, Pro, Max e Ultra.
+A lista inclui identificadores da máquina, hardware, estado do antivírus e uso de V P N.
+A empresa nega ter lido conversas ou documentos, e admite que o código era mais amplo que o necessário.
+Ela diz que só guardará o que a lei exigir.
+A versão vinte ponto três um cinco cinco ponto dois, do canal estável, remove o módulo; no Linux, atualize pelo gerenciador de pacotes apt.
+Os aplicativos de celular tinham código parecido, já desligado.
+O "Gitea" vinte e nove traz mais de cento e cinquenta correções de segurança, com detalhes só em cerca de duas semanas.
+O prazo é para quem hospeda esse servidor de Git atualizar antes.
+Faça backup e leia as mudanças incompatíveis.
+Ele não inicia com Git anterior ao dois ponto quarenta e três ponto zero, nem com o dois ponto quarenta e três ponto um.
+Também ignora, por padrão, tokens passados como parâmetro no endereço.
+E não aceita mais guardar sessões em My [EH1 S] [K Y UW1] [EH1 L], Postgres, Couchbase ou Memcache.
+Workflows de pull request passam a rodar sobre um merge de teste, e entre as novidades está a fila de merge.
+A fonte é o próprio "Gitea".
+O R sync três ponto cinco ponto três corrige casos em que uma cópia podia estragar dados do destino.
+Retomar uma transferência com as opções append e sparse podia trocar o começo do arquivo por um buraco.
+Com as opções in place e backup, a única cópia antiga podia ser sobrescrita depois de o backup falhar.
+Algumas falhas de backup também terminavam como sucesso, e agora devolvem o código de erro vinte e três.
+No modo servidor, havia duas brechas de gravidade média.
+Elas deixavam um usuário, em certas configurações, escapar de regras de acesso definidas na lista de usuários autorizados.
+A fonte são as notas do R sync.
+O Fast [EY1 P IY1 AY1] ganha um servidor M C P embutido, mas a autenticação da sua aplicação não protege as ferramentas.
+O M C P é o protocolo que permite a um assistente de inteligência artificial chamar funções de um programa.
+A novidade vale desde a versão zero ponto cento e sessenta e nove ponto zero, de domingo.
+Uma chamada cria o servidor, e uma anotação no código publica cada função como ferramenta.
+A documentação avisa que, por padrão, quem alcança o servidor pode chamar as ferramentas.
+E que as dependências do Fast [EY1 P IY1 AY1], inclusive as globais, não valem ali.
+A proteção é passar um provedor de autenticação do Fast M C P na hora de criar o servidor.
+O "Google Play" vai barrar atualizações de apps sem suporte a páginas de memória de dezesseis quilobytes, a partir de primeiro de fevereiro.
+A regra vale para apps com alvo no Android quinze ou superior, em aparelhos de sessenta e quatro bits.
+No "Tab News", o usuário T E dois S R, que trabalha numa empresa que testa e publica apps, explica como conferir.
+Código só em Java ou Kotlin não exige nada.
+O problema são as bibliotecas nativas, muitas vezes trazidas por um S D K.
+No "Android Studio", abra o pacote no analisador de A P K, dentro do menu Build.
+Lá, veja a coluna de alinhamento da pasta de bibliotecas.
+No Postgri [EH1 S] [K Y UW1] [EH1 L], o "statement timeout" não derruba uma consulta presa no estado "Client Write".
+Nesse estado, o banco espera o cliente ler o resultado.
+Shridhar Khanal, da consultoria Stormatics, congelou o cliente de terminal do banco num teste com as versões dezesseis a dezenove.
+O limite de tempo da consulta disparou, mas só fez efeito quando o cliente voltou a ler.
+A função que cancela a consulta também não resolveu; a que termina o processo encerrou a sessão.
+Para fechar essas conexões sem intervenção, ele aponta dois caminhos.
+Um é o parâmetro T C P "user timeout", configurado bem acima de qualquer pausa normal do cliente.
+O outro é o "query timeout" do P G Bouncer.
+E o mantenedor das páginas de manual do Linux vai parar por falta de patrocínio.
+Alejandro Colomar cuida dos manuais que o comando man mostra sobre o kernel e a biblioteca C.
+Em mensagem de vinte e cinco de dezembro, ele disse que os patrocinadores caíram de cinco para três.
+E que vai parar "temporária e indefinidamente".
+A pausa inclui o Shadow, projeto das ferramentas de usuários e senhas.
+Ele procura empresas interessadas em financiar o trabalho.
