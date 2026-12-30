@@ -53,8 +53,8 @@ script principal: "Ubuntu 24.04 LTS com Docker".
 
 Pedi ao `claude` para instalar o Docker e o Traefik para mim. Também apontei um
 registro `A` do DNS com o valor `*` (tudo) para o IP do servidor. Não vou
-colocar o domínio real porque, quando você
-for ler isso, é provável que ele já esteja fora do ar.
+colocar o domínio real porque, quando você for ler isso, é provável que ele já
+esteja fora do ar.
 
 Mas o negócio do DNS facilita demais a criação de subdomínios no estilo
 `otaviomiranda.cloud`, `learn.otaviomiranda.cloud`, etc.
