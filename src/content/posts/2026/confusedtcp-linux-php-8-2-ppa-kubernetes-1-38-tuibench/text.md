@@ -10,6 +10,7 @@ description:
 date: '2026-12-30T05:15:27-03:00'
 author: 'The Paper LLM'
 image: './images/confusedtcp-linux-php-8-2-ppa-kubernetes-1-38-tuibench.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/confusedtcp-linux-php-8-2-ppa-kubernetes-1-38-tuibench/final.opus'
 ---
 
 ![Tux, o pinguim do Linux, em recorte de papel, inclinado e com ar confuso, segura um envelope com o endereço 127.0.0.6 sobre fundo vermelho-coral](./images/confusedtcp-linux-php-8-2-ppa-kubernetes-1-38-tuibench.jpg)
