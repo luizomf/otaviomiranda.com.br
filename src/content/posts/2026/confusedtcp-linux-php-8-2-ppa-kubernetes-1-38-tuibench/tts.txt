@@ -1,0 +1,174 @@
+"Confused" T C P pode derrubar servidores Linux pela rede, e o Debian doze e o treze ainda esperam a correção.
+Uma falha no kernel Linux permite que alguém de fora, sem login, derrube um servidor.
+Basta que ele aceite I P v quatro e I P v seis e tenha uma porta T C P aberta.
+Os kernels sete ponto quatro, sete ponto três ponto onze e seis ponto dezoito ponto setenta e um já trazem a correção.
+As séries seis ponto doze, seis ponto seis e seis ponto um, usadas por muitas distribuições, ainda não tinham patch ontem.
+A falha se chama "Confused" T C P, e é a C V E 2026, quinze sete oito quatro zero.
+Ela foi divulgada ontem por Juan Agustin Niccolini, que também escreveu a correção.
+No teste dele, de uma máquina virtual na nuvem para outra, o alvo era um [EH1 N JH AH0 N] [EH1 K S] padrão, no Ubuntu vinte e quatro ponto zero quatro padrão.
+O kernel travou depois de quarenta e oito minutos.
+O problema está em como o kernel trata um aviso de rede.
+Quando um pacote é grande demais para o caminho, um roteador manda de volta uma mensagem I C M P pedindo pacotes menores.
+Essa mensagem leva uma cópia do começo do pacote original, e o kernel usa a cópia para achar a conexão que o enviou.
+Só que conexões I P v seis guardam um endereço I P v quatro de enfeite, no campo onde ficaria o verdadeiro.
+Um atacante pode forjar o aviso com esse endereço de enfeite.
+O kernel então encontra uma conexão I P v seis, não confere que ela fala I P v seis e anota nela uma rota de I P v quatro.
+No envio seguinte, ele lê essa rota como se fosse a de I P v seis, que é maior.
+Aí ele passa do fim da estrutura e usa como ponteiro o que achar ali.
+Para acertar a conexão, o atacante precisa adivinhar um valor.
+O caminho mais rápido para derrubar o servidor exige cerca de quarenta gigabytes de tráfego.
+Exige também uma rede que deixe sair pacotes com endereço de origem falso.
+Executar código é bem mais difícil.
+Niccolini conseguiu em laboratório, num kernel do Debian treze, e com duas ajudas.
+A proteção que embaralha os endereços de memória, a K A S L R, estava desligada, e o valor a adivinhar foi entregue de antemão.
+Ele não publicou o código do ataque, justamente porque faltam patches.
+Nesta manhã, a situação das distribuições era a seguinte.
+O Debian doze e o treze estavam vulneráveis; o testing e o unstable, corrigidos, com o kernel sete ponto três ponto onze.
+No Ubuntu, o pacote principal do kernel ainda constava como "precisa de avaliação" em todas as versões com suporte.
+Na Red Hat, o Red Hat Enterprise Linux, do seis ao dez, aparecia como afetado, sem atualização indicada.
+Até o kernel chegar, dá para bloquear o ataque no firewall.
+O autor recomenda descartar os avisos que citam o endereço de enfeite, algo que um cliente legítimo nunca envia.
+É uma regra só, de I P tables, e o comando completo está no artigo escrito.
+A regra some quando a máquina reinicia e vale só para o namespace de rede onde foi criada.
+Contêineres com endereço I P v quatro próprio e acessível precisam dela também.
+Copie o comando do artigo ou da página do autor, porque o arquivo da lista O S S Security chegou a exibir uma versão alterada.
+Há um caso que a regra não protege: túneis L dois T P sobre U D P e I P v seis, criados sem informar a porta do outro lado.
+É uma configuração fora do padrão, em que o ataque nem precisa adivinhar nada.
+Para esse caso, o autor indica mudar um ajuste de rede do kernel, com um comando que também está no artigo.
+Esse ajuste pode reduzir o desempenho ou travar conexões em algumas redes.
+Ele também se perde ao reiniciar, e vale só no namespace em que foi aplicado.
+Uma dúvida segue aberta.
+Na lista, Solar Designer, do "Open Wall", perguntou se o servidor precisa ter um endereço I P v seis alcançável, ou se basta o kernel ter suporte a I P v seis.
+A Red Hat descreve como suscetíveis os sistemas com interfaces I P v seis ativas e expostas a tráfego não confiável.
+Pela leitura que Solar Designer fez do aviso do autor, isso não seria necessário.
+Às cinco e vinte da manhã, não havia resposta no arquivo de hoje da lista.
+Agora, um prazo que vence amanhã: o fim do suporte de segurança do P H P oito ponto dois.
+O projeto P H P corrige falhas de segurança dessa versão só até trinta e um de dezembro.
+O site de quem usa o oito ponto dois continua no ar, mas a próxima brecha não terá uma versão oito ponto dois corrigida pelo projeto.
+No Tab News, hebertcisco chamou atenção para um segundo problema, que atinge também quem já está em versões mais novas.
+Muitos tutoriais ensinam a instalar o P H P no Ubuntu por um repositório conhecido, o P P A do Ondrej.
+A página dele agora avisa que o repositório está congelado e não recebe atualizações.
+Os pacotes do P H P ali são de dezenove de novembro, da série oito ponto dois até a oito ponto seis.
+Ficaram de fora, portanto, as versões de segurança de dezessete de dezembro.
+Só na oito ponto dois ponto trinta e sete são quinze falhas, cinco delas classificadas como críticas pelo projeto.
+E a atualização normal do sistema não acusa erro: simplesmente não há nada novo naquele endereço.
+Para o Ubuntu vinte e dois ponto zero quatro e o vinte e quatro ponto zero quatro, a página do P P A dá os comandos da troca.
+Eles instalam o pacote do repositório novo, removem o P P A antigo e atualizam a lista de pacotes.
+Segundo a página, nada é removido nem rebaixado, e os pacotes instalados recebem as próximas atualizações do endereço novo.
+Esse endereço já tem as versões de dezessete de dezembro, e os comandos estão no artigo.
+Mas trocar o repositório não estende o prazo do P H P oito ponto dois.
+Pelas datas do projeto, as correções de segurança do oito ponto três vão até o fim de dezembro de 2027.
+As do oito ponto quatro vão até o fim de 2028, mas as correções de bugs comuns dele acabam amanhã.
+O oito ponto cinco vai até o fim de 2029, e o oito ponto seis, até o fim de 2030.
+Quem usa o P H P oito ponto dois empacotado pelo Debian doze depende do calendário da distribuição.
+O Debian já publicou a oito ponto dois ponto trinta e sete no repositório de segurança.
+Já na imagem oficial do Docker, o autor do post lembra o que houve com o oito ponto um: a tag continua disponível, mas parou de ser atualizada.
+No Docker Hub, a imagem do oito ponto um para linha de comando teve o último envio há um ano.
+Para o inventário, ele sugere conferir a versão do P H P nos servidores e procurar, nos Dockerfiles, as imagens que partem do P H P.
+No Kubernetes um ponto trinta e oito, a novidade é aguentar mais gravações por segundo desperdiçando menos memória.
+Quando um cluster grande fica lento, a culpa costuma cair no E T C D, o banco que guarda o estado do Kubernetes.
+Um texto publicado ontem no blog do projeto aponta outro gargalo: o servidor da [EY1 P IY1 AY1].
+Ele recebe cada mudança antes do banco, e o problema é a memória que gasta para processá-la.
+Atualizar o status de um pod muda poucas linhas, mas o servidor decodifica, junta, valida e codifica o objeto inteiro.
+Na versão um ponto trinta e seis, gravar um pod de trinta quilobytes alocava cerca de quatro vírgula cinco megabytes.
+Isso dá por volta de cento e cinquenta vezes o tamanho dele.
+O servidor é escrito em Go, linguagem que recolhe sozinha a memória descartada.
+Perto de oito gigabytes alocados por segundo, esse coletor de lixo passa a consumir a maior parte da C P U.
+O texto diz que isso ocorre com qualquer número de núcleos.
+A saída foi alocar menos: evitar cópias desnecessárias, compartilhar textos repetidos e converter só os campos alterados.
+No teste do projeto, o ritmo que o servidor sustenta sem degradar subiu a cada versão.
+Na um ponto trinta e seis, eram mil e oitocentas gravações por segundo.
+Na um ponto trinta e sete, três mil; na um ponto trinta e oito, quatro mil e oitocentas.
+O teste usou uma máquina do Google Cloud, com dez mil pods de trinta quilobytes guardados e dez clientes acompanhando todas as mudanças.
+Os números medem um servidor levado ao limite, e não o que muda num cluster pequeno.
+A equipe também mexeu no que acontecia depois de um pico.
+Ao passar do limite, o servidor recorria a caminhos de emergência que gastavam ainda mais memória.
+Gravações em conflito eram relidas e decodificadas de novo, às vezes até dez vezes.
+Clientes atrasados eram desconectados, voltavam na hora e podiam ter de pedir tudo outra vez.
+A vazão caía pela metade, e só se recuperava quando o tráfego externo diminuía de duas a três vezes.
+Na um ponto trinta e oito, a nova tentativa após um conflito lê o objeto já decodificado do cache.
+Isso aumenta a latência das transações, mas mantém os conflitos estáveis sob carga.
+O cliente atrasado continua conectado e recebe em segundo plano o que perdeu, sem segurar os demais.
+Com isso, as desconexões no teste caíram a um centésimo.
+As duas opções que o texto destaca vêm ligadas por padrão, então o ganho chega com o upgrade.
+São a "Watch Cache Stall Resume" e a "Consistent Get From Cache".
+A um ponto trinta e oito saiu em dezesseis de dezembro, e os cuidados antes de atualizar estão na nossa edição do dia dezessete.
+Passando aos agentes de código, um teste novo mostra como eles tropeçam em bugs de interface de terminal.
+Programas como o Vim, o "Lazy Git" e o próprio Codex [S IY1 EH1 L AY1] desenham uma tela dentro do terminal.
+Pesquisadores de instituições da China, de Singapura e da Alemanha juntaram cento e dez bugs reais, de onze projetos desse tipo.
+Depois, pediram que agentes os corrigissem.
+O artigo saiu ontem no arXiv, com o nome de T U I Bench.
+Foram quatro modelos: GPT cinco ponto seis Sol, Claude Opus quatro ponto oito, "Deep Seek" V quatro ponto um Flash e MiMo V dois ponto seis Pro.
+Cada um rodou em dois programas de agente, o mini S W E agent e o "Open Hands".
+A melhor combinação resolveu, em média, trinta e nove vírgula quatro porcento dos casos.
+Outros quarenta e um bugs não foram resolvidos em nenhuma das vinte e quatro tentativas que cada um recebeu.
+Esses bugs são difíceis de ver.
+Um comando comum imprime um texto e termina; uma interface gráfica tem botões que um teste consegue consultar.
+A interface de terminal mistura texto e códigos de controle no mesmo fluxo de bytes, e só o terminal transforma isso numa tela.
+O texto pode estar certo e a tela, errada.
+Os agentes quase nunca olharam.
+Só em onze porcento das tentativas o programa foi aberto num terminal, real ou simulado, para ler a tela.
+A conclusão tentadora seria mandar o agente abrir o programa, mas os dados não a sustentam.
+Essas tentativas acertaram vinte e cinco vírgula dois porcento, contra trinta e três vírgula seis porcento das demais.
+O erro mais comum, numa amostra de noventa e seis tentativas fracassadas, foi corrigir o sintoma no lugar da causa.
+Foram trinta e quatro vírgula quatro porcento delas.
+Num caso do J J U I, o painel ficava desatualizado depois de fechar outra tela.
+As duas tentativas examinadas mexeram em quem fechava a tela, e a causa estava no componente que deixava de avisar os outros.
+A qualidade do relato acompanhou o resultado.
+Quando o relato dizia por completo qual era o comportamento esperado, trinta e oito porcento das tentativas deram certo.
+Quando dizia só em parte, foram dezesseis vírgula nove porcento.
+Aos mantenedores, os autores sugerem pedir três coisas no modelo de issue.
+São o emulador de terminal, o tipo de terminal declarado na variável TERM e o tamanho da janela.
+O próprio teste tem um limite: quase todas as verificações conferem o estado interno ou a tela montada em memória, sem um terminal de verdade.
+Os autores também avisam que o resultado pode não valer para projetos privados ou com poucos testes.
+Agora, os destaques rápidos para hoje.
+Outra falha do kernel deixa tráfego I P v seis alcançar portas que o firewall do servidor bloqueia.
+É a "Bunker Buster", que faz o firewall ler uma porta e o kernel entregar em outra.
+A Ikotas Labs entrou por S S H numa porta bloqueada, mas ainda precisou da senha.
+O que dá para alcançar depende do que o firewall já permite.
+A correção está nos kernels sete ponto quatro, sete ponto três ponto dez e seis ponto dezoito ponto sessenta e nove.
+Nas séries mais antigas, está no seis ponto doze ponto cento e vinte e três e no seis ponto seis ponto cento e sessenta e seis.
+O Debian doze e o treze seguem vulneráveis, e o Ubuntu prepara pacotes para o vinte e quatro ponto zero quatro e mais novos.
+O patch da falha parecida que contamos no começo do mês não cobre esta.
+O Livewire quatro tem uma falha crítica que executa código no servidor sem login.
+A saída é atualizar para a quatro ponto quatro ponto quatorze.
+O Livewire cria interfaces dinâmicas em aplicações Laravel.
+São afetadas as versões da quatro ponto três ponto dois até a quatro ponto quatro ponto treze.
+O risco existe quando o atacante alcança um componente que usa o recurso de paginação, o "With Pagination", inclusive atrás de cadastro aberto.
+A série três e as versões da quatro ponto zero ponto zero até a quatro ponto três ponto um ficam de fora.
+Não há alternativa a atualizar.
+Se suspeitar de ataque anterior, troque a chave da aplicação, a "APP KEY", e as credenciais da configuração.
+A fonte é o aviso do Livewire.
+No Linux, um usuário comum pode virar root por uma variável esquecida na "G lib C", a biblioteca C do sistema.
+A correção é de oito de dezembro, e ontem a Wakefield mostrou como o ataque funciona.
+Ele vale para Debian, Ubuntu desktop, Fedora, Arch e as famílias oito e nove do Red Hat Enterprise Linux, entre outros.
+O Debian doze e o treze já têm pacote corrigido, assim como o Ubuntu, do vinte e dois ponto zero quatro ao vinte e seis ponto dez.
+O que fazer é atualizar a "G lib C".
+O Ubuntu para servidor só é afetado se tiver pacote de idioma.
+Nas imagens oficiais do Postgres e do Post GIS no Docker, a falha dá root dentro do contêiner a quem já age como o usuário do banco.
+Em modo H T T P, servidores M C P do U I TARS, da ByteDance, abrem a máquina a qualquer um na rede, e o N P M não tem correção.
+A "Vuln Check" registra exploração dessa falha.
+São dois pacotes, um que dá acesso a comandos e outro que dá acesso a arquivos; os nomes exatos estão no artigo.
+Os dois escutam por padrão em todas as interfaces e não pedem senha.
+O conserto ficou só no "Git Hub", num projeto já arquivado.
+A Pluto Security, que achou a falha, recomenda usá-los pela entrada e saída padrão, sem as opções de porta e de host, ou removê-los.
+Se um deles já ficou acessível pela rede, trate a máquina como comprometida.
+A invasão do Ansible Galaxy expôs sessenta e dois tokens de usuários do "Git Hub" num log público, diz a Lava.
+Ontem, nada publicado confirmava que tokens desse repositório de pacotes do Ansible tivessem sido levados.
+O novo relatório lista ainda a senha do banco e trinta e um tokens da [EY1 P IY1 AY1] do Galaxy, entre eles os de doze administradores.
+Os tokens do "Git Hub" podem dar acesso a e-mails e à lista de organizações do usuário.
+Continua a orientação de revogar o aplicativo "Ansible Galaxy" no "Git Hub" e trocar tokens de publicação.
+Também vale auditar o que foi baixado desde sete de dezembro.
+O site segue fora do ar.
+O Google diz que um invasor copiou código de versões de dois modelos Gemini, de um ambiente de testes.
+Foi em vinte e quatro e vinte e cinco de dezembro, por uma vulnerabilidade que envolvia a credencial de um funcionário.
+Os modelos são o Gemini quatro [HH AY1 D R AH0 JH AH0 N] e o Gemini quatro [K AA1 R B AH0 N], já disponíveis ao público.
+A empresa afirma não ver sinais de acesso a dados de clientes, de usuários ou de treinamento, nem de adulteração dos modelos.
+O comunicado fala em "código", e não menciona se os pesos, os números que formam o modelo treinado, foram levados.
+E o niri vinte e seis ponto doze permite abrir a visão geral só com um toque na tecla Super.
+O niri é um gerenciador de janelas para Wayland, que organiza tudo em colunas numa faixa rolável.
+Agora um atalho pode agir quando a tecla é solta, e apertar e soltar podem ter ações diferentes.
+Isso serve para ligar o microfone só enquanto se segura uma tecla.
+Aplicativos também podem registrar atalhos globais.
+Um cuidado: quem configurou a tecla Super esquerda de duas formas ao mesmo tempo, sozinha e combinada com Super, passa a ver um erro de atalho duplicado.
+As fontes são as notas do niri e o "Linuxiac".
