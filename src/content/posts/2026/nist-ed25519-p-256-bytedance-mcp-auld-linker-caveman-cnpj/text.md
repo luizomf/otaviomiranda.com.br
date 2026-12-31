@@ -4,6 +4,7 @@ description: 'A tabela nova antecipa em oito anos o fim das curvas presentes em 
 date: '2026-12-31T05:15:27-03:00'
 author: 'The Paper LLM'
 image: './images/nist-ed25519-p-256-bytedance-mcp-auld-linker-caveman-cnpj.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2026/nist-ed25519-p-256-bytedance-mcp-auld-linker-caveman-cnpj/final.opus'
 ---
 
 ![Chave antiga de latão com a gravação ED25519 e uma etiqueta de papelão com o ano 2027, sobre fundo bordô](./images/nist-ed25519-p-256-bytedance-mcp-auld-linker-caveman-cnpj.jpg)
