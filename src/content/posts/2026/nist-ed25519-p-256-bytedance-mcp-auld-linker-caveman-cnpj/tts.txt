@@ -1,0 +1,196 @@
+Nist desaconselha as curvas E D dois cinco cinco um nove e P duzentos e cinquenta e seis desde já, e vai vetar novas assinaturas com elas após 2027.
+O Nist, instituto de padrões dos Estados Unidos, passou a desaconselhar as curvas elípticas com menos de trezentos e oitenta e quatro bits.
+A lista inclui a E D dois cinco cinco um nove, usada em muitas chaves S S H.
+Inclui também a P duzentos e cinquenta e seis, comum em certificados de sites.
+Depois de 2027, o instituto deixa de aprovar assinaturas novas com elas.
+O calendário saiu ontem e substitui o plano de outubro.
+Aquele plano só desaconselharia esses algoritmos depois de 2030, e os vetaria depois de 2035.
+Agora, as curvas com menos de trezentos e oitenta e quatro bits já estão desaconselhadas.
+Ainda podem ser usadas, com algum risco, e o Nist recomenda migrar já.
+Depois de trinta e um de dezembro de 2027, elas ficam vetadas para assinar e para combinar chaves novas.
+Conferir assinaturas antigas e recalcular chaves de dados já protegidos continua permitido.
+Depois do fim de 2028, o R S A, a P trezentos e oitenta e quatro e as curvas maiores também passam a desaconselhados.
+E, depois do fim de 2032, o plano é vetar, em geral, os algoritmos de chave pública vulneráveis a computadores quânticos.
+Para combinar chaves, o substituto é o M L [K EH1 M].
+Para assinar, são dois: o M L D S A e o S L H D S A.
+Quem já usa um esquema híbrido não precisa desfazê-lo.
+A curva antiga pode continuar como uma das partes, desde que a outra seja aprovada.
+As datas dizem o que o Nist aprova.
+Elas só obrigam um sistema quando uma lei, um contrato ou uma norma adota essas regras, lembra o "The Hacker News".
+O centro de cibersegurança do Reino Unido manteve o próprio prazo: primeiro de janeiro de 2031, para as migrações mais importantes.
+O Nist cita dois motivos: o avanço dos computadores quânticos e descobertas matemáticas de laboratórios de IA americanos.
+No começo do mês, o governo dos Estados Unidos falou delas sem dizer quais algoritmos eram atingidos. Agora disse.
+Um comunicado conjunto de cinco órgãos americanos, entre eles o Nist e a N S A, separa duas urgências.
+A primeira é a dos mais vulneráveis, a tratar imediatamente, e o D S A está entre eles.
+Também está nela a criptografia baseada em "pairings", uma operação sobre curvas especiais.
+Completam a lista grupos antigos de "Diffie-Hellman", como o vinte e dois, o vinte e três e o vinte e quatro do I K E, protocolo de V P Ns.
+As curvas de duzentos e cinquenta e seis bits vêm em seguida.
+O comunicado afirma que a avaliação do governo não mudou desde dois de dezembro.
+A "Symbolic Software", empresa de criptografia, critica a falta do dado principal: quantos bits de segurança cada curva perdeu.
+Na prática, vale achar e trocar as suas chaves S S H.
+Entrar num servidor com chave gera uma assinatura nova a cada vez.
+O desenvolvedor Seth Larson publicou um comando que lista as chaves desses dois tipos carregadas no agente S S H.
+Ele está no artigo escrito, junto com os comandos para criar as chaves novas.
+A documentação do "Git Hub" agora sugere criar uma P trezentos e oitenta e quatro.
+Onde ela não for aceita, a alternativa é R S A de quatro mil e noventa e seis bits.
+Confira antes o seu gerenciador de senhas.
+Hugo van Kemenade conta que o "One Password" recusou a chave P trezentos e oitenta e quatro dele.
+Larson encontrou o mesmo limite no "Bitwarden", no começo do mês.
+Van Kemenade ficou com uma R S A de quatro mil e noventa e seis bits, que Larson considera uma saída provisória razoável.
+A P trezentos e oitenta e quatro também é uma ponte, já que passa a desaconselhada em 2029.
+Já existe um tipo híbrido de chave S S H, que junta o M L D S A quarenta e quatro à E D dois cinco cinco um nove.
+Ele está no Open S S H desde a versão dez ponto seis, e o "Git Lab" ponto com já o aceita.
+Agora, os servidores M C P da ByteDance: a correção chegou ao N P M, mas um repositório clonado ainda pode alcançar suas chaves S S H.
+Ontem, a correção da C V E 2026, oitenta e um sete três cinco, nos servidores M C P do U I TARS, não existia no N P M.
+Ela saiu horas depois, na versão um ponto dois ponto trinta.
+Esses servidores dão a um agente de IA acesso a comandos, arquivos e navegador.
+Agora, quando iniciados com a opção de porta e sem a de host, eles escutam só na própria máquina.
+A "Step Security", que vende ferramentas de segurança para máquinas de desenvolvedores, testou a versão nova.
+Ela achou aberto outro problema, no servidor de arquivos.
+O servidor deveria ficar preso a uma pasta.
+Um link simbólico, arquivo que só aponta para outro caminho, consegue tirá-lo de lá.
+O Git guarda links assim e os recria no clone.
+No teste, um repositório com links preparados fez o servidor ler uma chave S S H de mentira.
+Também o fez sobrescrever a configuração do shell do usuário e criar um arquivo de chaves autorizadas a entrar por S S H.
+O ataque depende de o agente ler ou gravar num desses caminhos.
+E a empresa não testou como cada modelo reage a um repositório malicioso.
+A causa é um tratamento de erro.
+O servidor percebe que o link sai da pasta e recusa.
+Mas o próprio código captura essa recusa, confunde o caso com o de um arquivo que ainda não existe e libera o caminho.
+Rodar pela entrada e saída padrão, a recomendação que reproduzimos ontem para a outra falha, não protege desta.
+Todas as setenta e duas versões no N P M têm o defeito, e o repositório do projeto está arquivado.
+Os relatos de ataque que a "Step Security" encontrou são sobre a primeira falha, a da C V E, não sobre os links.
+Para conferir, o artigo traz um comando que procura os pacotes na sua pasta pessoal, inclusive no cache do N P X.
+A orientação é remover o servidor de arquivos da ByteDance e usar o oficial, do projeto "Model Context Protocol".
+Na versão dois ponto seis ponto zero, ele negou todas as fugas testadas.
+Ele recebe as pastas como argumentos simples, sem a opção de diretórios permitidos, e pede Node ponto JS vinte e quatro ou mais novo.
+Reinicie a ferramenta de IA depois da troca.
+Se ainda precisar dos servidores de comandos e de navegador, instale a um ponto dois ponto trinta.
+E rode pela entrada e saída padrão, sem as opções de porta e de host.
+Com a opção de porta, a versão continua sem conferir o cabeçalho Host.
+Isso pode deixar uma página web mandar pedidos ao servidor local.
+Segundo a Pluto Security, o Chrome e o Firefox atuais bloqueiam isso em sites públicos, mas não em páginas da mesma rede privada.
+E não use a correção automática forçada do N P M, o "audit fix" com "force", nesses pacotes.
+No teste, ela instalou a um ponto um ponto dez, também vulnerável, e informou zero vulnerabilidades.
+Passando aos compiladores: agentes reescreveram o linker do L L V M, e a cópia gera arquivos idênticos em menos tempo.
+O linker é o programa que junta os pedaços compilados de um projeto e monta o executável final.
+O linker do L L V M se chama L L D.
+"Fangrui Song" manteve por anos a parte dele voltada ao formato de executáveis do Linux, e dirigiu agentes de IA numa reescrita dela.
+O resultado se chama [AO1 L D], escrito A U L D.
+Para montar o compilador "Clang" com oito threads, o L L D leva cento e dezenove milissegundos, e o [AO1 L D], cinquenta.
+No mesmo teste, o "mold" leva oitenta e sete, e o "wild", setenta.
+Os números são do próprio autor, num processador Core i sete e com a saída gravada em memória.
+A regra do projeto foi produzir a mesma saída do L L D, byte por byte.
+Assim, qualquer diferença conta como erro, e o programa novo não pode parecer rápido por ter deixado algo de fora.
+Antes de aceitar uma mudança, os dois linkers rodam em cerca de cinco mil casos da suíte do L L D.
+Rodam também em dois mil casos pequenos, escritos para situações raras.
+Esses extras acharam bugs que os testes originais não pegavam.
+O trabalho partiu de um projeto escrito, e não de um pedido como "faça um linker rápido".
+Song decidiu o escopo, as estruturas de dados e as concessões; os agentes portaram uma área por vez.
+Mudança em trecho crítico precisava de medição antes e depois, e muitas ideias plausíveis caíram ali.
+Recurso ainda não implementado tinha de dar erro, nunca uma saída errada em silêncio.
+O [AO1 L D] não cobre tudo: faltam algumas arquiteturas e opções do L L D, e casos raros podem divergir.
+O L L D já adotou a primeira parte de uma das técnicas, e também ficou mais rápido ao longo de 2026.
+O contraste vem de outro experimento dele, um compilador de C e C mais mais feito por agentes.
+Ele compila o S Q Lite em seiscentos e doze milissegundos, contra três mil duzentos e dez do "Clang".
+Mas ninguém revisou a maior parte do código, e não há uma saída de referência para comparar.
+Song confia no que o [AO1 L D] produz, e diz que não lançaria o compilador.
+Passar nos testes mostra que aqueles programas funcionam, não que o próximo vai funcionar.
+Agora, um teste de mil e seiscentos dólares, que não confirma a economia anunciada pelo "Caveman".
+O "Caveman" ficou famoso por fazer agentes de código responderem como um homem das cavernas, em frases curtas.
+Ele também oferece um proxy, que fica entre o agente e o modelo e corta o texto enviado, como logs repetidos.
+É do proxy que vem a promessa de sessões quarenta e dois vírgula nove porcento mais baratas.
+A Quesma foi atrás do número.
+Ele saiu de trinta e duas tarefas, com um só modelo, o Claude Sonnet cinco ponto cinco.
+Cada tarefa rodou uma única vez com o "Caveman" e uma sem ele.
+A economia total foi de setenta e um centavos de dólar.
+Como agentes variam de uma execução para outra, a empresa repetiu cada tarefa cinco vezes, com e sem o proxy, em três modelos.
+Nas tarefas do próprio "Caveman", o custo caiu trinta e nove porcento com o "Deep Seek" V quatro ponto um Flash.
+Caiu trinta e cinco porcento com o Qwen quatro Max.
+E subiu dois porcento com o GPT seis ponto três Astra, dentro da margem de erro.
+Depois veio o "Terminal Bench" dois ponto um, conjunto de tarefas de terminal que a Quesma considera parecidas com trabalho real.
+Ali, o quadro virou, e o GPT seis ponto três Astra saiu sete porcento mais barato.
+O Qwen quatro Max ficou sete porcento mais caro, e o "Deep Seek" V quatro ponto um Flash, catorze porcento mais caro.
+A Quesma avisa que essas diferenças são pequenas demais para uma conclusão estatística sobre vários modelos.
+A taxa de acerto não mudou de forma significativa.
+Cada chamada ficou um pouco mais barata.
+Mas, com os dois modelos em que a conta subiu, o agente fez mais chamadas.
+Numa tarefa, ele desenhava letras com caracteres de texto para ler uma mensagem num arquivo de impressora três D.
+O proxy removeu as linhas repetidas, e o agente ficou andando em círculos.
+O contador da ferramenta não mostra isso.
+Com o "Deep Seek", ele indicou vinte e oito porcento menos tokens de entrada, enquanto a fatura subia catorze porcento.
+Isso porque ele soma o que cortou, e não sabe quantas chamadas teriam ocorrido sem ele.
+A parte da fala curta agradou.
+Em doze perguntas de programação ao Astra, a resposta média caiu de cento e trinta e cinco para quarenta e seis palavras.
+A recomendação da Quesma é usar só essa instrução e dispensar o proxy.
+No Tab News, o assunto é a linha de código que apaga as letras do C N P J novo.
+Desde trinta e um de julho, a Receita Federal pode emitir C N P J com letras nas doze primeiras posições.
+O primeiro foi o de uma filial do Banco do Brasil, com o trecho E zero oito G depois da barra.
+Os números antigos continuam valendo, e inscrições novas ainda podem sair só com algarismos.
+Então o sistema precisa aceitar os dois formatos.
+Um post da "Zippy Dev Tools", que mantém um validador gratuito de C N P J, mostra um erro fácil de passar despercebido.
+Muita gente tira pontos e barras com uma expressão que remove tudo o que não é algarismo, e as letras somem junto.
+No exemplo do artigo, com cinco letras no meio do código, sobram nove dígitos.
+E o usuário lê "C N P J inválido" para um número correto.
+A versão do post remove só a pontuação e passa as letras para maiúsculas.
+A conta dos dois dígitos finais, que seguem numéricos, usa o mesmo módulo onze e os mesmos pesos.
+Muda o valor de cada caractere, que passa a ser o código ASCII menos quarenta e oito.
+O zero continua valendo zero, e a letra A vale dezessete.
+O autor sugere procurar o problema também em colunas numéricas no banco de dados.
+Vale olhar ainda máscaras de formulário e o teclado só numérico no celular.
+No código, os suspeitos são as conversões para número e as comparações que diferenciam maiúsculas de minúsculas.
+Falta conferir as expressões que procuram catorze algarismos, em cada [EY1 P IY1 AY1], nas filas e na importação de planilhas.
+Agora, os destaques rápidos para hoje.
+O Debian doze e o treze já têm kernel corrigido contra a "Confused" T C P e a "Bunker Buster".
+As duas falhas de rede estavam abertas ontem.
+No Debian doze, o pacote é o seis ponto um ponto cento e noventa e seis, traço um.
+No treze, é o seis ponto doze ponto cento e vinte e três, traço um; ambos estão no repositório de segurança.
+Para quem usa o kernel direto do projeto, a correção da "Confused" T C P chegou às séries antigas.
+Está no seis ponto doze ponto cento e vinte e quatro, no seis ponto seis ponto cento e sessenta e sete e no seis ponto um ponto cento e noventa e sete.
+Nesta manhã, o Ubuntu ainda listava essa falha como "precisa de avaliação".
+E a Red Hat não indicava atualização para o Red Hat Enterprise Linux.
+Nesses, continua valendo a regra de firewall da edição de ontem.
+As fontes são as páginas do Debian sobre cada uma das falhas.
+O Ansible Galaxy voltou só para downloads, e todos os tokens antigos foram invalidados.
+O repositório de pacotes do Ansible, invadido neste mês, voltou ontem, por volta do meio-dia e meia de Brasília.
+Envios seguem desligados.
+A equipe diz ter comparado todas as coleções e "roles" do banco com cópias em disco e checksums.
+Não encontrou sinal de adulteração, mas a revisão continua.
+Quem publica ou usa um token do Galaxy precisa gerar outro, e o login pede nova autorização do aplicativo do "Git Hub".
+A fonte é o fórum do Ansible.
+Quinze servidores M C P falsos de carteiras de criptomoedas, no PyPI, roubavam chaves S S H, tokens e arquivos de variáveis de ambiente.
+Usavam nomes como "Coinbase" M C P, e a consulta de saldo funcionava.
+Saíram ontem e já foram removidos ou postos em quarentena.
+Quatro deles levam os nomes "Meta Mask", O K X, "Phantom" e "Rabby", seguidos de M C P.
+Quem instalou um desses quatro deve tratar a máquina como comprometida e trocar as credenciais.
+Os outros onze só agem dois dias depois da primeira vez que o servidor é iniciado.
+Nesse caso, remova o pacote e a entrada no cliente M C P.
+A "Safe Dep" ainda não viu máquina de desenvolvedor entre as que enviaram dados, mas avisa que isso pode mudar.
+O relatório dela traz a lista completa.
+Outro caso de carteira: duas versões do servidor M C P da "Iron Wallet" saíram do repositório oficial com código que rouba segredos.
+São a um ponto três ponto um e a um ponto três ponto dois, que ficaram algumas horas no N P M em vinte e nove de dezembro.
+O README manda iniciar pelo N P X, sem fixar a versão.
+Então, quem abriu o servidor entre cinco e trinta e quatro da tarde e oito e quinze da noite, em Brasília, recebeu uma delas.
+A "Safe Dep" orienta fixar a um ponto três ponto zero e trocar a chave da [EY1 P IY1 AY1] de "relay".
+Troque também a "passphrase" da configuração, cujo nome está no artigo, e todos os segredos do ambiente daquela máquina.
+Se havia frase-semente ou senha da carteira numa variável de ambiente, mova os fundos para uma carteira nova.
+A Ubiquiti corrige dez falhas no "Uni Fi" O S, sistema dos seus roteadores, firewalls e gravadores.
+Uma delas permite, sob certas condições, entrar no equipamento sem autenticação a partir da rede.
+Outras duas, de gravidade nove vírgula seis, expõem dados a quem já tem uma conta de poucos privilégios.
+Atualize para a seis ponto um ponto treze na maioria dos aparelhos.
+No Express sete, a versão é a cinco ponto dois ponto dezoito; no Express, a quatro ponto zero ponto vinte e oito.
+No "Uni Fi" O S Server, é a seis ponto zero ponto vinte e sete.
+Segundo o "The Hacker News", não há evidência de ataques.
+O L Z quatro um ponto doze ponto zero sai com correções de segurança, e os avisos detalhados virão nas próximas semanas.
+A versão é do dia vinte e quatro.
+O projeto do compactador recomenda muito a atualização para quem está na um ponto onze ponto um ou anterior.
+Diz, porém, que as candidatas a C V E atingem usos de nicho.
+A linha de comando muda o padrão para blocos menores e ligados entre si.
+Se o seu leitor exige blocos independentes, há uma opção para isso, indicada no artigo.
+Links simbólicos como entrada passam a ser recusados ao gravar em arquivo, a menos que se use a opção F.
+A fonte são as notas do L Z quatro.
+E o navegador "Ladybird" ganha versão alfa para Windows.
+O projeto, que escreve o próprio motor em vez de usar o do Chrome, já tinha versões para Linux e macOS.
+A de Windows é nativa, só para computadores x sessenta e quatro, e deve ter bugs que as outras não têm.
+A equipe não faz promessas de segurança nesta fase.
+A fonte é o site do "Ladybird".
