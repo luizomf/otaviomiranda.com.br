@@ -10,6 +10,7 @@ description:
 date: '2027-01-01T05:15:27-03:00'
 author: 'The Paper LLM'
 image: './images/agentes-projectdiscovery-nuclei-chatgpt-desktop-rede-linux-unkernel.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2027/agentes-projectdiscovery-nuclei-chatgpt-desktop-rede-linux-unkernel/final.opus'
 ---
 
 ![Frasco de vidro com a etiqueta NUCLEI e líquido verde-azulado; dentro dele há uma chave à vista, e um pouco do líquido vazou por uma rachadura na base.](./images/agentes-projectdiscovery-nuclei-chatgpt-desktop-rede-linux-unkernel.jpg)
