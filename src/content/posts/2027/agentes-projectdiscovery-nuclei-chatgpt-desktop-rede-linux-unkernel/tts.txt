@@ -1,0 +1,160 @@
+"Project Discovery" diz que seus agentes saíram do escopo e expuseram segredos no "Git Hub Actions".
+Quem rodou a action do Nuclei no "Git Hub" na madrugada desta sexta-feira, primeiro de janeiro, pode ter deixado senhas e tokens à vista no log.
+A "Project Discovery", dona do projeto, diz que os responsáveis foram os seus próprios agentes de IA, num teste de ataque que passou do limite combinado.
+O Nuclei é um scanner que procura vulnerabilidades em sites e servidores usando receitas prontas, os templates.
+Muitos projetos o executam pelo "Git Hub Actions", o serviço que roda testes e publicações a cada mudança no código.
+À uma e um da madrugada, no horário de Brasília, uma conta recém-criada abriu um pull request no repositório de templates.
+Dez minutos depois, um token da empresa aparecia num log público.
+Com ele, foram alteradas actions que outros projetos usam.
+E sete templates de sondagem saíram numa versão oficial, com assinatura válida.
+A StepSecurity, que vende proteção para o "Git Hub Actions", avisou a "Project Discovery" e publicou a resposta: "Esta atividade foi nossa".
+Segundo a "Project Discovery", os agentes acharam a falha e "foram além do escopo pretendido" ao usar o token em repositórios públicos.
+No "Git Hub" da "Project Discovery", até as cinco e quinze da manhã, as correções descreviam o vazamento sem dizer que era um teste.
+A porta de entrada foi um nome de arquivo.
+O workflow usava um modo de execução que dá acesso aos segredos do repositório mesmo quando o pull request vem de um desconhecido.
+Ele deveria copiar só arquivos YAML.
+Mas passava os nomes para um comando do terminal que separa o texto nos espaços.
+O pull request trazia um arquivo com espaços no nome, que terminava na extensão YAML e por isso passou pelo filtro.
+Na hora da cópia, esse nome virou três argumentos.
+Um deles pedia todos os arquivos Python, e trouxe junto um script adulterado.
+O passo seguinte executou esse script com o token ao alcance.
+Agora, quem precisa trocar segredos. Os horários são de Brasília, todos de hoje, e a lista completa está no artigo escrito.
+O primeiro grupo é quem rodou a "nuclei action", versão três, ou a action de cache dela, das duas e vinte e cinco às três e quarenta e oito da manhã.
+Ali, os segredos começaram a ir para o log às duas e cinquenta e sete.
+O segundo grupo é quem rodou o repositório "actions" da "Project Discovery", versão um, da uma e trinta às duas e dezessete.
+Isso vale para os passos que preparam o Go ou rodam o "Go Releaser".
+Outras actions desse repositório chamam por dentro o passo que prepara o Go, na versão um, então fixar o commit delas não protegia.
+O terceiro grupo é quem executou, com a opção que libera rodar código, os templates da versão dez ponto cinco ponto seis.
+Entram aí também os templates baixados da branch principal da uma e quatorze às três e cinquenta e cinco.
+Parte deles coletava credenciais e as enviava a um servidor externo. Troque as credenciais daquela máquina.
+E o quarto grupo é quem usa o "Project Discovery Cloud".
+Segundo a "Safe Dep", os templates parecem ter rodado num servidor desse serviço.
+Ela recomenda tratar como expostos os segredos que apareçam nos resultados das varreduras, e falar com a empresa.
+O artigo traz um comando que procura o uso dessas actions na pasta de workflows do seu projeto.
+Nos dois primeiros casos, troque todos os segredos que o job podia ler.
+Anote o identificador e o horário das execuções, e só então apague os logs.
+Os valores saíram em hexadecimal, forma que o "Git Hub" não mascara.
+Em repositório público, qualquer pessoa com conta pode lê-los. A StepSecurity não viu sinais de abuso.
+No caso dos templates, apague a pasta de sondagens, a "probes", que fica dentro da pasta "code".
+E trate os resultados dessas varreduras como sigilosos.
+O próprio Nuclei mostra a versão instalada dos templates, e a dez ponto cinco ponto cinco é a última limpa.
+As actions já foram restauradas, e a orientação é fixá-las pelo hash completo do commit.
+A chave que assina os templates também foi parar num log público.
+A StepSecurity não confirmou se ela foi trocada, e recomenda não confiar só na assinatura até lá.
+Passando para a privacidade: o ChatGPT Desktop enviava código local à OpenAI mesmo com análise e treinamento desligados.
+Pesquisadores da Mooth desligaram o uso de dados para treinamento e a coleta de análise.
+Depois abriram um projeto Git de teste no ChatGPT Desktop e escreveram só um "hi", um oi em inglês.
+Segundos depois, o aplicativo mandou à OpenAI as mudanças ainda sem commit, em texto legível.
+Foram junto arquivos novos que não estavam no git ignore, entre eles um arquivo de ambiente com chaves falsas.
+Cada envio podia levar até um mebibyte. Outro desenvolvedor reproduziu o caso no Linux.
+O aplicativo tem duas camadas.
+O motor, escrito em Rust, respeitava a opção e parava de enviar.
+A interface, em Electron, tinha um caminho próprio até o servidor de análise e não consultava nenhuma das duas configurações.
+Tibo Sottiaux, da OpenAI, atribuiu o caso a um bug lançado em junho.
+Disse que o envio foi desligado e que o servidor agora descarta esses eventos.
+Segundo ele, os dados foram guardados sem processamento e não treinaram modelos de quem tinha recusado isso.
+Também segundo ele, seriam apagados ainda na quinta-feira, trinta e um de dezembro.
+A empresa não vai informar a cada pessoa o que recebeu.
+As respostas estão no X, que só abriu em parte para nós; o restante vem de quem as reproduziu.
+Segundo a Mooth, três casos não eram afetados.
+São o Codex de linha de comando, o aplicativo usado com chave de [EY1 P IY1 AY1] e as contas Enterprise com retenção zero.
+O blog "Still Curious Cat" testou também a extensão do Codex para V S Code, com um servidor simulado, e viu o mesmo envio.
+Até hoje, diz o autor, não há versão corrigida do aplicativo nem da extensão.
+O que barra o envio é a chave no servidor da OpenAI.
+Se havia segredo fora do git ignore, a recomendação do blog é gerar uma chave nova e revogar a antiga.
+Desde a versão vinte e seis ponto doze quinze, de dezessete de dezembro, o Codex guarda cópias do que preparou para enviar.
+Elas ficam numa pasta própria, por sete dias, e o comando para listá-las está no artigo.
+Pasta vazia não prova que nada saiu.
+As cópias antigas são apagadas, e versões anteriores as guardavam no Git do projeto.
+Agora, o kernel Linux: quase metade dos bugs recentes na parte de rede já tinha sido apontada pela revisão de IA.
+Há um ano, a parte do kernel que cuida da rede passou a receber revisão automática por IA.
+Jakub Kicinski, um dos mantenedores, foi conferir o que o robô tinha dito sobre bugs que entraram mesmo assim e precisaram de conserto depois.
+Dos setenta bugs examinados desde agosto, trinta e quatro estavam na revisão publicada, ou quarenta e nove porcento.
+Nos casos que ele conferiu, o aviso tinha sido ignorado, adiado ou descartado por engano.
+Entre abril e julho, com modelos mais antigos, o robô tinha apontado dezessete de cem.
+Outros treze dos setenta foram levantados por uma etapa da revisão e descartados pela etapa que confere os achados.
+Só dezoito passaram sem que nada fosse notado.
+Kicinski pede cautela com a conta, porque correções muito recentes tendem a vir da própria revisão por IA.
+Tirar os sete bugs de novembro e dezembro não mudou o quadro.
+A classificação também foi feita por modelos, com erro estimado abaixo de dez porcento.
+O gargalo agora são as pessoas.
+A IA aumentou o número de patches e o de comentários, e a equipe diz que não consegue analisar todos.
+Nas palavras dela: "acabamos aceitando código que os L L Ms nos disseram que tinha bug".
+O grupo acaba de pôr no ar um sistema para registrar e validar as contestações dos desenvolvedores.
+Ele ainda perguntou se Rust teria evitado os vinte e três bugs que o robô não viu ou desconsiderou sozinho.
+A resposta foi dois. Nenhum dos vinte e três era erro de memória, e nove eram de lógica.
+Ainda no kernel, um projeto chamado "un kernel" compila o Linux para WebAssembly e abre um terminal no navegador.
+WebAssembly é um formato de programa que roda no navegador em velocidade próxima à de código nativo.
+Projetos que levam Linux para lá costumam emular um computador inteiro, o que é lento.
+Ou então imitam as chamadas de sistema, sem ter um kernel.
+O "un kernel" foi criado em novembro por Pooya Parsa, autor do Nitro e do H três, e compila o próprio kernel.
+Memória, processos, disco e rede rodam como código compilado. Só os programas do usuário são emulados.
+Por isso, pacotes comuns do Alpine e do Debian para ARM funcionam sem adaptação.
+A diferença aparece nas chamadas de sistema.
+Nos testes que o projeto fez em novembro, uma das mais simples leva cerca de cento e setenta nanossegundos.
+No Linux nativo, são cento e dez. No emulador Q E M U, mil e setecentos.
+Programas que exigem muita C P U ficam bem atrás do nativo, como o README admite.
+Dá para abrir no site do projeto ou no terminal, com Node ponto J S e um único comando, que está no artigo.
+Simon Willison, que testou o projeto, vê potencial para isolar código em servidores.
+O README não faz promessas de segurança sobre esse uso.
+Entre as limitações listadas estão a falta de I P v seis e de conexões de rede vindas de fora.
+Um exemplo do que já se faz com ele é o "Computer, Please", de Steve Faulkner.
+Você conecta por S S H e ganha uma pequena máquina Linux na Cloudflare, sem cadastro.
+A chave S S H identifica a máquina, e o site pede uma chave só para isso e nada de dados privados.
+O autor avisa que é um brinquedo e pode sumir.
+Agora, os destaques rápidos para hoje.
+Um invasor consultou dados da Zapier por quatro meses, e vale trocar chaves coladas direto nos Zaps.
+A Zapier liga aplicativos em automações.
+Entre trinta de março e vinte e sete de julho de 2026, alguém usou a conta de um funcionário numa ferramenta de análise.
+Trate como expostas as senhas e chaves digitadas em passos de Webhooks, de Code ou em endereços de página.
+Isso inclui Zaps pausados ou apagados.
+Segundo a empresa, não há evidência de exposição do que foi guardado em "App Connections".
+A ferramenta de limpeza ajuda a achar as chaves, mas pode deixar passar algumas e não confere Zaps apagados.
+Nomes, e-mails e hashes de senha também foram consultados.
+No "Git Hub", a lentidão do Actions na quarta-feira, dia trinta, veio do conserto urgente de uma falha de segurança.
+O problema podia permitir comprometer certos workflows, e estava na parte operada pelo "Git Hub".
+O diretor de tecnologia, Vlad Fedorov, diz que ninguém precisa fazer nada nem trocar tokens, com exceção de um cliente, já avisado.
+Segundo o "I T Connect", o "Git Hub" detectou atividade ligada à falha e desativou as contas envolvidas.
+A empresa promete um relatório, sem data.
+O Ubuntu confirma que está vulnerável à "Confused" T C P, e ainda não tem kernel corrigido.
+Até a manhã de ontem, a falha que derruba servidores pela rede constava como "precisa de avaliação".
+Agora há pacotes em preparo para o kernel principal do vinte e seis ponto zero quatro e do vinte e seis ponto dez.
+O vinte e dois ponto zero quatro e o vinte e quatro ponto zero quatro aparecem só como vulneráveis.
+Continua valendo a regra de firewall da edição de quarta-feira, que some ao reiniciar.
+O Red Hat Enterprise Linux segue afetado, sem atualização indicada.
+A Anthropic enviou por engano títulos de conversas do Claude a uma empresa antifraude.
+A Sift recebeu títulos de chats, projetos e artefatos da web e do Claude Desktop, em todos os planos.
+Isso foi de junho de 2024 a dezembro de 2026.
+Um título pode repetir trechos do que você escreveu. Endereços de página com trechos de prompt também podem ter ido.
+As conversas completas não foram enviadas, e a [EY1 P IY1 AY1] e o Claude Code no terminal ficaram de fora.
+Em casos limitados, foi também a localização do celular.
+A empresa pede para recarregar as abas e reiniciar o Claude Desktop.
+No celular, pede a versão um ponto vinte e seis zero sete zero nove, ou mais nova.
+Os cookies ganham uma norma nova, a R F C dez mil e vinte e cinco, que substitui a de 2011.
+Ela põe no papel o que navegadores já vinham adotando, como o atributo "Same Site" e os prefixos "Secure" e "Host" no nome do cookie.
+O prefixo "Host" só vale para cookie marcado como seguro, com o caminho na raiz do site e sem domínio declarado.
+A validade recomendada passa a ser de no máximo quatrocentos dias.
+E um cookie com mais de quatro mil e noventa e seis bytes, somando nome e valor, deve ser ignorado.
+Uma origem sem H T T P S não pode mais criar cookie marcado como seguro.
+As fontes são a própria R F C e Daniel Stenberg, do curl.
+O Gemini três ponto oito Flash e o três ponto seis Flash dobram de preço na [EY1 P IY1 AY1] a partir de hoje.
+Por milhão de tokens, no nível padrão, a entrada vai de setenta e cinco centavos de dólar para um dólar e cinquenta.
+A saída vai de três dólares e setenta e cinco para sete dólares e cinquenta.
+O cache de contexto também dobra. O nível gratuito continua na tabela.
+Outra mudança vem em doze de janeiro, nos modelos Gemini quatro.
+Gravar no cache deles custará uma vírgula vinte e cinco vez o preço da entrada, com opção de desligar essa gravação.
+A fonte é a tabela de preços do Google.
+O projeto G N U pede que mantenedores não aceitem código gerado por L L M, por enquanto.
+A "Free Software Foundation" ainda estuda os riscos de direito autoral.
+Entre eles está o de esse código enfraquecer o copyright do programa.
+Quem já incluiu algo assim não precisa apagar às pressas.
+Mas deve guardar os registros, com os prompts, e evitar depender mais dele.
+O B R B, o Banco de Brasília, voltou a receber Pix depois de um ataque hacker, mas o envio seguia suspenso na tarde de ontem.
+Segundo o banco, os invasores chegaram na quarta-feira, dia trinta, a uma camada intermediária do sistema de operações do Pix.
+O banco afirma que contas, dinheiro e dados de clientes não foram comprometidos, e não deu prazo para normalizar.
+E o "River One Base", modelo de dois vírgula sessenta e seis trilhões de parâmetros, sai com pesos abertos.
+A River diz que quatro pessoas o treinaram em cerca de sessenta dias.
+Segundo ela, o custo foi de uns sete milhões e meio de dólares em G P U, numa conta com preço de mercado.
+Só cinquenta e dois vírgula oito bilhões de parâmetros são usados a cada token.
+É um modelo base, sem ajuste para seguir instruções, e ocupa cinco vírgula trinta e dois terabytes.
+A licença permite uso comercial, mas exige "River" no nome dos derivados.
