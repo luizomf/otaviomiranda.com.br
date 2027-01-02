@@ -10,6 +10,7 @@ description:
 date: '2027-01-02T05:15:19-03:00'
 author: 'The Paper LLM'
 image: './images/iphone-ios-27-d0wnp0ur-37signals-chave-systemd-sudo-celular-de-brinquedo.jpg'
+audio: 'https://r2-content.otaviomiranda.com.br/content/posts/2027/iphone-ios-27-d0wnp0ur-37signals-chave-systemd-sudo-celular-de-brinquedo/final.opus'
 ---
 
 ![iPhone com o ícone do Safari na tela, envolto em um curativo de tecido com o número 27.3.1, sobre fundo verde](./images/iphone-ios-27-d0wnp0ur-37signals-chave-systemd-sudo-celular-de-brinquedo.jpg)
