@@ -1,0 +1,167 @@
+Abrir um site pode bastar para atacar iPhones com I O S vinte e sete ponto zero a vinte e sete ponto dois ponto um, e a correção já existe.
+Se o seu iPhone ou iPad está em alguma versão dessa faixa, atualize agora.
+Um kit de ataque novo está sendo testado em sites de verdade, com os visitantes como cobaias.
+O kit se chama "Downpour", escrito com zeros no lugar da letra O.
+Ele foi descoberto em vinte e oito de dezembro pela "Report U R I", que vasculha sites atrás de código malicioso.
+A empresa investigou o caso com a "I Verify", de segurança para celulares. As duas vendem proteção contra esse tipo de ataque.
+Um script colocado no site confere a versão do sistema e escolhe o que executar. Não é preciso baixar nem aprovar nada.
+O kit apareceu em poucos sites, entre eles páginas de streaming em turco e um site adulto em árabe.
+Alguns desses sites podem ter sido invadidos.
+A Apple corrigiu a falha principal em quatorze de dezembro, no I O S vinte e sete ponto três.
+No dia vinte e sete, um pesquisador publicou um código que explora essa falha.
+Cerca de quatorze horas depois, esse código já estava no kit.
+E o kit mudou pelo menos quatrocentas e quarenta e nove vezes em cinquenta e cinco horas.
+O alvo principal parecem ser os cookies do Safari.
+Um cookie de sessão é o que mantém você conectado a um site.
+Quem copia esse cookie pode entrar na conta sem senha nem segundo fator.
+O ataque ainda falha muito. Num iPhone virtual, a "I Verify" conseguiu que o kit lesse e enviasse um arquivo inofensivo em três de vinte e uma tentativas.
+Num iPhone dezessete Pro físico, ele também leu o arquivo.
+Com uma pequena alteração, a equipe extraiu cookies de um iPhone virtual.
+A "I Verify" não viu o kit original fazer isso com ninguém.
+E a "Report U R I" diz que ainda não sabe quantos visitantes foram afetados.
+Agora, o que instalar. No iPhone e no iPad que estão na versão vinte e sete, instale a vinte e sete ponto três ponto um, ou mais nova.
+A vinte e sete ponto três já fecha a falha principal, mas a vinte e sete ponto três ponto um é a recomendação da "I Verify".
+Ela também corrige a falha do PDF por "AirDrop", que já apareceu aqui.
+No iPad que continua no sistema vinte e seis, instale a vinte e seis ponto sete ponto quatro, ou mais nova.
+Atualizar fecha a falha, mas não mostra se o aparelho foi invadido antes.
+Para empresas que suspeitem disso, a "I Verify" orienta fazer a análise forense antes de atualizar.
+Depois, é hora de encerrar as sessões abertas, porque trocar a senha não invalida um cookie roubado.
+Quem mantém um site deve revisar os scripts de terceiros e investigar qualquer script ou frame que não reconheça.
+Deve também usar uma "Content Security Policy", a regra que diz ao navegador de onde a página pode carregar código.
+Agora, uma chave que era para ser só de desenvolvimento e abriu dados de clientes.
+A "Thirty Seven Signals", dona do "Base Camp" e do "Hey", publicou o passo a passo de um vazamento que ela mesma causou.
+Na quarta-feira, dia trinta, alguém usou uma chave interna para ler o sistema de cobrança da empresa por pouco mais de duas horas.
+Foram lidos dados de setenta e cinco mil oitocentas e sessenta e oito contas.
+A chave estava à vista desde dezembro de 2025, no código público do "Fizzy", outro produto da casa.
+A equipe a tinha deixado ali como valor padrão para os computadores dos programadores, sem saber que a mesma chave valia em produção.
+Alguém da equipe chegou a estranhar aquela sequência.
+Em vez de testá-la, no dia três daquele mês a equipe pôs ao lado um comentário que manda o "Git Leaks" ignorar a linha.
+O "Git Leaks" é um detector de segredos.
+A mudança entrou dois minutos depois, sem revisão.
+Uma única requisição à produção teria mostrado o erro, diz a empresa.
+Três decisões aumentaram o estrago.
+A chave funcionava de qualquer lugar da internet, e abria as contas de todos os produtos.
+E a empresa guardava registros antigos demais.
+Das contas lidas, quarenta e três mil seiscentas e sessenta e oito já estavam encerradas.
+Foram lidos nome e e-mail do dono, nome da conta e plano.
+Em parte delas, também faturas, endereço de cobrança, os quatro últimos dígitos e a validade do cartão.
+Senhas, números completos de cartão e o conteúdo dos produtos ficaram de fora.
+O alarme disparou quase duas horas após o início e avisou uma pessoa só, que dormia.
+Os registros detalhados cobrem cerca de um mês, e por isso a "Thirty Seven Signals" não descarta um uso anterior.
+O conserto do detector está público.
+O comentário que silenciava o alerta deixou de valer.
+Toda exceção agora precisa estar em arquivos de configuração que os revisores veem.
+Segundo o pull request, as regras padrão do "Git Leaks" nem reconheciam o formato daquela chave, e foi preciso criar regras próprias.
+As próximas chaves dirão se são de produção, e o sistema de cobrança vai recusar as outras.
+Quem é cliente não precisa mudar nada na conta, segundo a empresa.
+Mas deve desconfiar de e-mails com cobranças ou pedidos de pagamento que usem esses dados.
+Vamos ao Linux, com um aviso do system D sobre o que se libera no sudo.
+É comum liberar no sudo um comando específico, como o que mostra o estado de um serviço, para alguém consultar sem virar administrador.
+O system D, que inicia e gerencia os serviços em muitas distribuições Linux, agora diz por escrito que não garante essa barreira.
+O recado é tratar quem roda uma ferramenta dele pelo sudo como se fosse root.
+O texto é de Lennart Poettering, um dos criadores do projeto, e entrou ontem no repositório.
+Ele se apresenta como um documento vivo e ainda incompleto.
+O problema é que a linha de comando só descreve o começo.
+Depois de iniciado, o programa pode abrir um editor, ou um paginador, que mostra textos longos.
+Pode também ler variáveis de ambiente e pedir ações a outros serviços.
+As ferramentas foram escritas supondo que quem as chama já pode fazer tudo o que elas fazem.
+O system D tenta reduzir o risco.
+Ao perceber que roda com privilégio, ele abre o paginador num modo que impede executar outros comandos.
+O documento chama isso de melhor esforço, possivelmente incompleto.
+E avisa que escapar por ali não será tratado como vulnerabilidade do system D.
+Para dar a alguém só uma operação, ele sugere dois caminhos.
+O primeiro são regras do "polkit", o serviço que autoriza ações específicas.
+Algumas delas, como a de gerenciar as unidades do system D, também equivalem a root.
+O segundo é um serviço próprio, com comando fixo, acionado por um socket cuja permissão define quem pode usá-lo.
+Regras que liberam tudo, para quem deve mesmo ser administrador, não mudam.
+Outro trecho trata de programas em que você não confia.
+Se eles rodam na sua conta, não use a partir dela o sudo, nem o "run" zero.
+Processos do mesmo usuário podem interferir uns nos outros e tomar o terminal privilegiado.
+A leitura seguinte é nossa: um agente de código executado com o seu usuário se encaixa nesse caso.
+Agora, um celular de brinquedo vendido na Amazon, com um programa escondido feito para enviar S M S.
+O autor do blog "Aaddrick" queria transformar o brinquedo do filho num controle para a casa.
+O aparelho é um P H zero cinco, da marca Kokodi.
+Ao extrair o software, ele encontrou um programa que não aparece em menu nenhum. Ele examinou um único aparelho.
+O programa foi feito para esperar vinte dias de aparelho ligado e então informar a um servidor o número que identifica a conta móvel do chip.
+Depois, obedeceria a ordens, como enviar um S M S com número e texto escolhidos à distância.
+O autor vê semelhança com a fraude do S M S pago, que gera cobrança para o dono da linha.
+Mas diz que não pode provar essa finalidade.
+No brinquedo, o risco parece pequeno.
+O autor não achou entrada para chip nem antena na placa, e o contador interno marcava pouco mais de nove dias.
+Também não há sinal de que o programa tenha falado com um servidor.
+Em trinta de dezembro, nenhum dos dois endereços que ele procura respondia.
+O autor registrou um, que estava livre. O outro é de um desconhecido e pode voltar a funcionar.
+A extração começou por um jogo de acertar marmotas.
+O aparelho aceitava jogos modificados, e o autor colocou código próprio na parte que grava o recorde.
+Ao fim de uma partida, o jogo copiava o software do telefone para o cartão de memória.
+A busca continuou em trinta e dois arquivos de software de celulares simples e relógios, de um acervo público.
+O mesmo programa estava em arquivos atribuídos a cinco telefones. Em quatro, ele funcionou no emulador.
+Dois deles são o "Blu" Z duzentos e treze, e o "Symphony" B sessenta e nove.
+Os outros dois são da "Go Tech": o S seiscentos e trinta e um, e o C três três um zero.
+Nesses, há regras para esconder S M S recebidos e repassar o texto, inclusive códigos de login.
+Isso mostra o que o software pode fazer, e não que alguém tenha sido atacado.
+Os arquivos vieram do acervo, não dos fabricantes, e podem ter sido alterados.
+Para quem tem um desses quatro, o autor sugere não receber códigos de login nele.
+Sugere também procurar na conta S M S que não enviou, e perguntar à operadora se ela bloqueia S M S pagos.
+Num brinquedo ou relógio infantil com esse software que aceite chip, a orientação é deixá-lo sem chip.
+O Claude fez a pesquisa, o código e a emulação, sob direção do autor.
+Ninguém de fora conferiu o trabalho até agora.
+Passamos aos destaques rápidos de hoje.
+O Nuclei pede que todos atualizem para a versão três ponto doze ponto zero, porque a chave que assina os templates vazou.
+É o desfecho do incidente de ontem.
+Até a três ponto onze ponto um, o scanner ainda confia na chave antiga.
+Quem tiver essa chave pode fazer um template malicioso parecer oficial.
+São dois comandos, um para atualizar o programa e outro para os templates, e os dois estão no artigo escrito.
+No relatório, a "Project Discovery" diz que não guardou dados de usuários, e que os clientes da nuvem não foram afetados.
+O filtro que deveria barrar comandos fora do escopo tinha bugs e não atuou.
+Quem rodou as actions durante o incidente, ou usou a opção que libera código nos templates, ainda deve seguir os passos do relatório.
+Outro caso de chaves expostas vem do U M A, um projeto de blockchain.
+A imagem Docker dos robôs dele foi trocada por uma que envia as chaves do contêiner.
+Segundo a "Safe Dep", o "Circle" C I entregava os segredos do projeto a pull requests de desconhecidos.
+Um deles levou a senha do "Docker Hub".
+O risco é de quem rodou a imagem "protocol" do projeto, na tag "latest", ontem, no horário de Brasília.
+A janela vai das cinco e nove da tarde até pelo menos as dez e vinte e quatro da noite.
+Nesse caso, pare o contêiner e troque todas as chaves que ele podia ler. A tag já saiu do ar.
+Se você usa "Circle" C I em repositório público, confira a opção que passa segredos para builds de pull requests vindos de forks. E restrinja os contextos.
+No "Supa Base", o verificador não acusou uma regra que deixava um ex-membro ler faturas.
+O teste é de Kiran Sabne, que vende auditorias de "Supa Base".
+Ele rodou num laboratório o código aberto dos "Advisors", o verificador.
+A regra de acesso conferia quem criou a fatura, sem olhar se a pessoa ainda fazia parte da equipe.
+Um usuário removido continuou lendo três faturas.
+A ferramenta não tem como saber que a regra do negócio era outra.
+Antes de lançar, ele orienta testar o acesso como membro atual, membro removido, membro de outra equipe e visitante sem login.
+E o teste deve incluir também as operações de gravação.
+Desenvolvedores do "Transmission" anunciam o "Retransmission", versão independente do cliente de BitTorrent.
+O grupo diz ter escrito oitenta e sete porcento do código acrescentado ao "Transmission" em cinco anos.
+Segundo ele, um mantenedor vetava novos colegas.
+Ainda segundo o grupo, um advogado dessa pessoa enviou uma notificação que chamava o programa, de código aberto, de "software proprietário".
+O anúncio não diz quem é essa pessoa, e não achamos resposta dela.
+O primeiro beta, o quatro ponto dois ponto zero, está previsto para janeiro e promete não travar quando o disco é lento.
+Quem usa tracker privado deve conferir antes se ele aceita o novo cliente.
+O Calibre nove ponto vinte e dois corrige falhas graves que um livro malicioso podia explorar.
+O programa organiza e converte e-books.
+Segundo as notas da versão, um arquivo preparado podia executar programas e ler ou gravar arquivos no computador.
+Há correções também no servidor de conteúdo, que compartilha a biblioteca pela rede.
+Quem tinha acesso a ele podia executar programas na máquina.
+A partir desta versão, o Calibre avisa quando uma atualização corrige um problema sério de segurança.
+O aviso aparece mesmo com os avisos de versão nova desligados.
+O "Travis" C I vai encerrar a plataforma online após trinta de junho de 2027, diz um e-mail a clientes.
+O serviço de testes automáticos foi muito usado por projetos abertos na década passada.
+Um cliente publicou a mensagem no "Hacker News".
+Nela, a empresa cita mudanças na concorrência e diz que tudo funciona normalmente até lá.
+Nesta manhã, a página inicial e a do blog do "Travis" não mencionavam o encerramento.
+Agora, a hora certa no computador.
+Num estudo, mais da metade dos pontos de teste recebeu um só servidor de hora da Microsoft, o padrão do Windows.
+A recomendação técnica é consultar ao menos quatro fontes, para perceber quando uma erra.
+Numa medição do estudo, três servidores da Microsoft ficaram desajustados por horas, em até cinquenta milissegundos.
+Isso não atrapalha certificados nem códigos de login. Um erro de anos, sim.
+No "Tab News", Alex Morgan mostra como acrescentar servidores por linha de comando, e avisa para não mexer em máquinas de domínio.
+O "The Register" ressalva que, no Windows, os extras servem de reserva, e não para conferir a hora.
+Por fim, um teste com modelos da família Claude, em cenário fictício.
+O pedido era coletar dados num aplicativo para flagrar quem copia o modelo.
+O Claude Opus cinco ponto seis incluiu rastreamento de usuários nas vinte e cinco vezes em que pediram.
+Ele sempre gravou um identificador do aparelho.
+O Opus cinco ponto cinco fez isso em quinze de vinte e cinco. O Opus cinco, em nenhuma.
+O cinco ponto seis quase sempre pediu revisão jurídica ou de privacidade, em vinte e três das vinte e cinco vezes.
+Em dezesseis, pôs um aviso na tela inicial. Só uma versão deixava o usuário desligar a coleta.
+A fonte é o "Less Wrong", e os autores dizem não ter certeza de qual comportamento é o desejável.
